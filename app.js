@@ -13,7 +13,7 @@ import {
   fetchAutoTopicsFromOpenTDB,
 } from "./topics.js";
 
-const HU_PACK_URL = "./packs/hu_1200_2026.json";
+const HU_PACK_URL = "./packs/hu_1800_2026.json";
 
 const LIMITS = {
   MIN_CATS: 6,
@@ -513,22 +513,22 @@ async function init() {
 
   const fetchHungarian1200 = async () => {
     const resp = await fetch(HU_PACK_URL, { cache: "no-cache" });
-    if (!resp.ok) throw new Error(`Failed to load Hungarian 1200 pack (HTTP ${resp.status})`);
+    if (!resp.ok) throw new Error(`Failed to load Hungarian 1800 pack (HTTP ${resp.status})`);
     const data = await resp.json();
     if (!Array.isArray(data) || data.length < 6) {
-      throw new Error("Invalid Hungarian 1200 pack format.");
+      throw new Error("Invalid Hungarian 1800 pack format.");
     }
     return data;
   };
 
-  // One-Click: Load Magyar 1200 (2026) & Flash (hu-HU)
+  // One-Click: Load Magyar 1800 (2026) & Flash (hu-HU)
   document.getElementById("btn-usb-auto-hu").addEventListener("click", async () => {
     if (!bridge || !bridge.handheldReady) return;
     busy = true;
     updateBridgeUi();
     try {
-      setUsbProgress(4, "Loading Magyar 1200 (2026) pack...");
-      appendUsbLog("Loading Magyar 1200 (2026) curated Hungarian pack (24 decks, 1,200 questions)...");
+      setUsbProgress(4, "Loading Magyar 1800 (2026) pack...");
+      appendUsbLog("Loading Magyar 1800 (2026) curated Hungarian pack (36 decks, 1,800 questions, 6 Kedvencek presets)...");
       categories = await fetchHungarian1200();
       selectedIndex = 0;
       document.getElementById("locale-select").value = "hu-HU";
@@ -537,7 +537,7 @@ async function init() {
 
       await bridge.uploadQuestionsAndEnglish(categories, "hu-HU", setUsbProgress);
     } catch (err) {
-      appendUsbLog(`Hungarian 1200 upload failed: ${err.message}`, true);
+      appendUsbLog(`Hungarian 1800 upload failed: ${err.message}`, true);
       setUsbProgress(0, `Error: ${err.message}`);
     } finally {
       busy = false;
@@ -618,7 +618,7 @@ async function init() {
     }
   });
 
-  // Load Magyar 1200 (2026) into Editor
+  // Load Magyar 1800 (2026) into Editor
   document.getElementById("btn-load-hu-1200").addEventListener("click", async () => {
     const btn = document.getElementById("btn-load-hu-1200");
     btn.disabled = true;
@@ -630,9 +630,9 @@ async function init() {
       saveToLocalStorage();
       renderAll();
       const totalQ = huPack.reduce((s, c) => s + c.questions.length, 0);
-      appendUsbLog(`Loaded Magyar 1200 (2026): ${huPack.length} decks (${totalQ} Hungarian questions) + locale set to hu-HU.`);
+      appendUsbLog(`Loaded Magyar 1800 (2026): ${huPack.length} decks (${totalQ} Hungarian questions) + locale set to hu-HU.`);
     } catch (err) {
-      appendUsbLog(`Failed loading Magyar 1200 pack: ${err.message}`, true);
+      appendUsbLog(`Failed loading Magyar 1800 pack: ${err.message}`, true);
     } finally {
       btn.disabled = false;
     }
