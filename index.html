@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TP Digital Choice — Custom Question Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="pie-logo" aria-hidden="true">
+          <span class="w w1"></span><span class="w w2"></span><span class="w w3"></span>
+          <span class="w w4"></span><span class="w w5"></span><span class="w w6"></span>
+        </div>
+        <div>
+          <h1>Trivial Pursuit: Digital Choice</h1>
+          <p class="subtitle">Custom English Question Studio &amp; <code>appbase.bin</code> Patcher</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge">English (<code>en-US</code>)</span>
+        <span class="badge badge-muted">USB <code>3078:C081</code></span>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="editor" role="tab">Question Editor</button>
+      <button class="tab" data-tab="patcher" role="tab">Export &amp; .bin Patcher</button>
+      <button class="tab" data-tab="guide" role="tab">English &amp; Device Guide</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: QUESTION EDITOR -->
+    <section id="tab-editor" class="tab-panel active">
+      <div class="stats-bar">
+        <div class="stat">
+          <span class="stat-label">Mini-Categories</span>
+          <span class="stat-value" id="stat-cats">0</span>
+          <span class="stat-hint">6–96 allowed</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Total Questions</span>
+          <span class="stat-value" id="stat-qs">0</span>
+          <span class="stat-hint">max 50 / category</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Est. Binary Size</span>
+          <span class="stat-value" id="stat-bytes">0 B</span>
+          <span class="stat-hint">region starts <code>0x042220</code></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Validation</span>
+          <span class="stat-value" id="stat-valid">OK</span>
+          <span class="stat-hint" id="stat-issues">All limits satisfied</span>
+        </div>
+      </div>
+
+      <div class="editor-grid">
+        <aside class="panel sidebar">
+          <div class="panel-head">
+            <h2>Categories</h2>
+            <button id="btn-add-cat" class="btn btn-primary btn-sm">+ Add</button>
+          </div>
+          <div class="sidebar-tools">
+            <button id="btn-load-sample" class="btn btn-ghost btn-sm">Load Sample</button>
+            <label class="btn btn-ghost btn-sm file-label">
+              Import CSV/JSON
+              <input id="input-import" type="file" accept=".csv,.json,text/csv,application/json" hidden />
+            </label>
+          </div>
+          <ul id="cat-list" class="cat-list"></ul>
+        </aside>
+
+        <section class="panel main-editor">
+          <div id="cat-empty" class="empty-state hidden">
+            Select or create a mini-category on the left to start editing questions.
+          </div>
+          <div id="cat-form">
+            <div class="cat-meta">
+              <div class="field">
+                <label for="cat-name">Category Name <span class="limit" id="cat-name-count">0/12</span></label>
+                <input id="cat-name" type="text" maxlength="20" placeholder="e.g. Classic Film" />
+                <small class="field-err" id="cat-name-err"></small>
+              </div>
+              <div class="field">
+                <label for="cat-master">Master Category (<code>cats.def</code>)</label>
+                <select id="cat-master">
+                  <option value="1">1 — Sports &amp; Leisure (Orange)</option>
+                  <option value="2">2 — People &amp; Places (Blue)</option>
+                  <option value="3">3 — History (Yellow)</option>
+                  <option value="4">4 — Entertainment (Pink)</option>
+                  <option value="5">5 — Science &amp; Nature (Green)</option>
+                  <option value="6">6 — Wild (Purple)</option>
+                </select>
+              </div>
+              <button id="btn-del-cat" class="btn btn-danger btn-sm align-end">Delete</button>
+            </div>
+
+            <div class="panel-head sub-head">
+              <h3>Questions <span class="muted" id="cat-q-count">(0 / 50)</span></h3>
+              <button id="btn-add-q" class="btn btn-primary btn-sm">+ Add Question</button>
+            </div>
+
+            <div id="q-list" class="q-list"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- TAB 2: EXPORT & PATCHER -->
+    <section id="tab-patcher" class="tab-panel">
+      <div class="two-col">
+        <div class="panel">
+          <h2>1. Export Trivia Pack</h2>
+          <p class="muted">
+            Save your editable English trivia bank for backups, spreadsheets, or loading into
+            the desktop companion app (<code>Create My Own Questions</code>).
+          </p>
+          <div class="btn-group-stack">
+            <button id="btn-export-json" class="btn btn-primary">Download JSON Pack</button>
+            <button id="btn-export-csv" class="btn btn-secondary">Download CSV Spreadsheet</button>
+            <button id="btn-export-en-lng" class="btn btn-secondary">Download <code>en-US.lng</code></button>
+          </div>
+          <hr class="sep" />
+          <h3>Binary Format Summary</h3>
+          <ul class="info-list">
+            <li>Categories: <strong id="sum-cats">0</strong> (handheld requires 6–96)</li>
+            <li>Total Q/A pairs: <strong id="sum-qs">0</strong></li>
+            <li>Pointer table bytes: <strong id="sum-ptrs">0 B</strong></li>
+            <li>Question record bytes: <strong id="sum-recs">0 B</strong></li>
+            <li>Combined size: <strong id="sum-total">0 B</strong> / 270,560 B max</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h2>2. Client-Side <code>appbase.bin</code> Patcher</h2>
+          <p class="muted">
+            Drop your own local <code>appbase.bin</code> (542,720 bytes) below. Processing runs
+            <strong>100% in your browser</strong> — your file never leaves your computer.
+          </p>
+          <div class="dropzone" id="bin-dropzone">
+            <p id="bin-status">Drop <code>appbase.bin</code> here or click to select</p>
+            <input id="input-bin" type="file" accept=".bin" hidden />
+          </div>
+          <div class="field inline-field">
+            <label for="patch-mode">Pointer base address</label>
+            <select id="patch-mode">
+              <option value="0x400000" selected>0x400000 + offset (verified in appbase.bin)</option>
+            </select>
+          </div>
+          <div class="btn-group-stack">
+            <button id="btn-patch-bin" class="btn btn-primary" disabled>
+              Build &amp; Download Patched <code>appbase_custom_en.bin</code>
+            </button>
+          </div>
+          <div id="patch-log" class="log-box hidden"></div>
+          <p class="disclaimer">
+            <strong>Safety note:</strong> Always keep a backup of your original
+            <code>appbase.bin</code>. The firmware bytes <code>0x000000</code>–<code>0x04211f</code>
+            are preserved unchanged; only the question-bank region (<code>0x042220+</code>) is rebuilt.
+            No proprietary Hasbro firmware or copyrighted question banks are hosted in this repository.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GUIDE -->
+    <section id="tab-guide" class="tab-panel">
+      <div class="two-col">
+        <div class="panel">
+          <h2>Setting the Device to English</h2>
+          <p class="muted">
+            The original Windows installer (<code>TPDigitalChoiceSetup.exe</code>) supports US, UK,
+            Australian, and Canadian English out of the box:
+          </p>
+          <ol class="steps-list">
+            <li>
+              <strong>Desktop app language:</strong> Set the registry value
+              <code>HLanguage</code> to <code>en-US</code> (or <code>en-GB</code> / <code>en-AU</code> /
+              <code>en-CA</code>) under:<br />
+              <code>HKCU\Software\Hasbro\Trivial Pursuit Choice</code>
+            </li>
+            <li>
+              <strong>Handheld UI strings:</strong> Place <code>en-US.lng</code> (downloadable in the
+              Export tab) inside:<br />
+              <code>%APPDATA%\Hasbro\Trivial Pursuit Choice\languages\en-US.lng</code>
+            </li>
+            <li>
+              <strong>Category names:</strong> Ensure <code>cats.def</code> contains the English row
+              (Sports &amp; Leisure, People &amp; Places, History, Entertainment, Science &amp; Nature, Wild).
+            </li>
+          </ol>
+        </div>
+
+        <div class="panel">
+          <h2>Hardware &amp; Binary Format Notes</h2>
+          <ul class="info-list">
+            <li><strong>USB ID:</strong> <code>USB\VID_3078&amp;PID_C081</code> (Bulk-Only Mass Storage, <code>UStorage Drive</code>)</li>
+            <li><strong>MCU / Firmware:</strong> Sitronix 6502 (<code>Trivial Pursuit 0.01</code>, <code>SITRONIXTM</code>)</li>
+            <li><strong>Image Size:</strong> <code>542,720</code> bytes (<code>0x084800</code>)</li>
+            <li><strong>Pointer Table:</strong> Starts at <code>0x042220</code> (80 × 16-byte blocks in stock dummy image; room from <code>0x042120</code> for up to 96)</li>
+            <li><strong>Block Layout:</strong> 1-byte question count + <code>N</code> × 3-byte little-endian pointers (<code>0x400000 + file_offset</code>)</li>
+            <li><strong>Q/A Record:</strong> <code>0x75</code> (<code>'u'</code>) + ASCII question + <code>0x1D</code> + <code>0x75</code> + ASCII answer + <code>0x1D</code></li>
+            <li><strong>Unused space:</strong> Padded with <code>0xFF</code> to <code>0x084800</code></li>
+          </ul>
+          <hr class="sep" />
+          <h3>Enforced Handheld Limits</h3>
+          <ul class="info-list">
+            <li>Category name: max <strong>12 characters</strong> (no word &gt; 12 chars)</li>
+            <li>Question + Answer combined: max <strong>160 characters</strong></li>
+            <li>Questions per category: max <strong>50</strong></li>
+            <li>Mini-categories on handheld: <strong>6 minimum, 96 maximum</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      100% client-side clean-room tool for preserving and customizing
+      <em>Trivial Pursuit: Digital Choice</em> (2008). Not affiliated with Hasbro.
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
