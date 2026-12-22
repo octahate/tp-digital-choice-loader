@@ -26,6 +26,17 @@ const TP_USB = {
 };
 
 export const LOCALES = {
+  "hu-HU": {
+    label: "Magyar (HU)",
+    masters: [
+      { name: "Sport &^Szabadidő", color: 1 },
+      { name: "Földrajz &^Emberek", color: 2 },
+      { name: "Történelem", color: 3 },
+      { name: "Szórakozás", color: 4 },
+      { name: "Tudomány &^Természet", color: 5 },
+      { name: "Vegyes", color: 6 },
+    ],
+  },
   "en-US": {
     label: "English (US)",
     masters: [
@@ -72,7 +83,39 @@ export const LOCALES = {
   },
 };
 
-export function makeEnglishLngLines(localeCode = "en-US") {
+export function makeLngLines(localeCode = "hu-HU") {
+  if (localeCode === "hu-HU") {
+    return [
+      "Custom HU, V28, 22 December 2026",
+      "hu-HU",
+      "Azonnali játék",
+      "Kedvencek",
+      "Válassz",
+      "Folytatás",
+      "Új játék",
+      "További",
+      "kategóriákhoz",
+      "látogasd meg",
+      "az oldalt:",
+      "tp-choice-loader",
+      "JÁTÉKRA KÉSZ",
+      "Időmérő nélkül?",
+      "Időmérővel?",
+      "Könnyű",
+      "Nehéz",
+      "IDŐMÉRŐ",
+      "Játék indítása",
+      "Minden kérdés volt már",
+      "Újra játszod?",
+      "Másik ^kategória?",
+      "Játék ^vége",
+      "Játék ^folytatása",
+      "Játék vége",
+      "Biztos vagy benne?",
+      "IGEN",
+      "NEM",
+    ];
+  }
   return [
     "Pre-production, V28, 20 February 2008",
     localeCode,
@@ -105,28 +148,46 @@ export function makeEnglishLngLines(localeCode = "en-US") {
   ];
 }
 
-export function toAsciiBytes(str) {
+export function makeEnglishLngLines(localeCode = "en-US") {
+  return makeLngLines(localeCode);
+}
+
+/**
+ * Encode a JS string into the Sitronix 6502 built-in ISO-8859-1 (Latin-1) ROM font.
+ * Native ROM glyphs include á é í ó ö ú ü (Á É Í Ó Ö Ú Ü).
+ * The two Hungarian double-acute letters missing from Latin-1 map cleanly:
+ *   ő -> ö (0xF6), Ő -> Ö (0xD6), ű -> ü (0xFC), Ű -> Ü (0xDC).
+ */
+export function toLatin1Bytes(str) {
   const out = [];
   for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
     let code = str.charCodeAt(i);
-    if (code > 127) {
-      const ch = str[i];
-      if (ch === "\u2018" || ch === "\u2019") code = 0x27;
-      else if (ch === "\u201c" || ch === "\u201d") code = 0x22;
-      else if (ch === "\u2013" || ch === "\u2014") code = 0x2d;
-      else if (ch === "\u2026") {
-        out.push(0x2e, 0x2e, 0x2e);
-        continue;
-      } else {
-        // Basic Latin-1 accents -> ASCII fallback
-        const norm = ch.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-        code = norm.length > 0 && norm.charCodeAt(0) < 128 ? norm.charCodeAt(0) : 0x3f;
-      }
+
+    if (ch === "\u0151") code = 0xf6;      // ő -> ö
+    else if (ch === "\u0150") code = 0xd6; // Ő -> Ö
+    else if (ch === "\u0171") code = 0xfc; // ű -> ü
+    else if (ch === "\u0170") code = 0xdc; // Ű -> Ü
+    else if (ch === "\u2018" || ch === "\u2019" || ch === "\u201a") code = 0x27;
+    else if (ch === "\u201c" || ch === "\u201d" || ch === "\u201e" || ch === "\u00ab" || ch === "\u00bb") code = 0x22;
+    else if (ch === "\u2013" || ch === "\u2014") code = 0x2d;
+    else if (ch === "\u00a0") code = 0x20;
+    else if (ch === "\u2026") {
+      out.push(0x2e, 0x2e, 0x2e);
+      continue;
+    } else if (code > 0xff || (code >= 0x80 && code < 0xa0)) {
+      const norm = ch.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      code = norm.length > 0 && norm.charCodeAt(0) < 0x100 ? norm.charCodeAt(0) : 0x3f;
     }
-    if (code === 0x1d || code === 0x00) code = 0x20;
+
+    if (code === 0x1d || code === 0x00 || code === 0x0a || code === 0x0d) code = 0x20;
     out.push(code);
   }
   return new Uint8Array(out);
+}
+
+export function toAsciiBytes(str) {
+  return toLatin1Bytes(str);
 }
 
 /** Wrapper around the compiled tp_engine.wasm binary */
@@ -206,9 +267,11 @@ export class TPWasmEngine {
    * Build the exact 2 MB Sitronix flash image inside WASM linear memory.
    * Preserves firmware (0x000000..0x03FFFF) & Instant Play region (0x04221E..0x083D17)
    * already present in g_flash.
-   * Returns { lastQaSector, qaEndOffset, sectorCount, activeMicros }.
+   * Also populates Favorites (Kedvencek) 6-color preset bundles automatically when
+   * every one of the 6 master categories has at least one mini-category.
+   * Returns { lastQaSector, qaEndOffset, totalQs, activeMicros, favoritesCount, magicOk }.
    */
-  buildFlashImage(categories, localeCode = "en-US") {
+  buildFlashImage(categories, localeCode = "hu-HU", customFavorites = null) {
     const locale = LOCALES[localeCode] || LOCALES["en-US"];
     if (categories.length < 6 || categories.length > 96) {
       throw new Error(`Handheld requires 6–96 mini-categories (currently ${categories.length}).`);
@@ -216,10 +279,10 @@ export class TPWasmEngine {
 
     this.ex.flash_begin_build();
 
-    // 1. Write 28 English UI strings (en-US.lng)
-    const lngLines = makeEnglishLngLines(localeCode);
+    // 1. Write 28 UI strings (.lng)
+    const lngLines = makeLngLines(localeCode);
     for (let i = 0; i < lngLines.length; i++) {
-      const b = toAsciiBytes(lngLines[i]);
+      const b = toLatin1Bytes(lngLines[i]);
       this.writeScratch(b, 0);
       const rc = this.ex.flash_set_lng_line(i, b.length);
       if (rc < 0) throw new Error(`Failed setting language line ${i} (rc=${rc})`);
@@ -229,7 +292,7 @@ export class TPWasmEngine {
     const colorToSlot = new Map();
     locale.masters.forEach((m, slot) => {
       colorToSlot.set(m.color, slot);
-      const b = toAsciiBytes(m.name);
+      const b = toLatin1Bytes(m.name);
       this.writeScratch(b, 0);
       const rc = this.ex.flash_set_master(slot, m.color, b.length);
       if (rc < 0) throw new Error(`Failed setting master ${slot} (rc=${rc})`);
@@ -237,6 +300,7 @@ export class TPWasmEngine {
 
     // 3. Write each mini-category and its Q/A pairs (starting at 0x083d18)
     let totalQs = 0;
+    const microsBySlot = [[], [], [], [], [], []];
     for (const cat of categories) {
       if (!cat.questions || cat.questions.length === 0) {
         throw new Error(`Category "${cat.name}" has no questions.`);
@@ -245,8 +309,8 @@ export class TPWasmEngine {
         throw new Error(`Category "${cat.name}" has ${cat.questions.length} questions (max 50).`);
       }
       const masterSlot = colorToSlot.has(Number(cat.master)) ? colorToSlot.get(Number(cat.master)) : 0;
-      const subBytes = toAsciiBytes((cat.sub || "Custom").trim() || "Custom");
-      const nameBytes = toAsciiBytes(cat.name.trim());
+      const subBytes = toLatin1Bytes((cat.sub || "Alap").trim() || "Alap");
+      const nameBytes = toLatin1Bytes(cat.name.trim());
       this.writeScratch(subBytes, 0);
       this.writeScratch(nameBytes, subBytes.length);
 
@@ -254,8 +318,8 @@ export class TPWasmEngine {
       if (mi < 0) throw new Error(`Failed starting category "${cat.name}" (rc=${mi})`);
 
       for (const item of cat.questions) {
-        const qb = toAsciiBytes((item.q || "").trim());
-        const ab = toAsciiBytes((item.a || "").trim());
+        const qb = toLatin1Bytes((item.q || "").trim());
+        const ab = toLatin1Bytes((item.a || "").trim());
         if (!qb.length || !ab.length) {
           throw new Error(`Empty question or answer in "${cat.name}".`);
         }
@@ -271,6 +335,37 @@ export class TPWasmEngine {
 
       const endRc = this.ex.flash_end_micro();
       if (endRc < 0) throw new Error(`Failed committing "${cat.name}" (rc=${endRc})`);
+      microsBySlot[masterSlot].push(mi);
+    }
+
+    // 4. Write Favorites (Kedvencek) 6-deck preset bundles
+    let favList = customFavorites;
+    if (!favList) {
+      const minPerSlot = Math.min(...microsBySlot.map((arr) => arr.length));
+      if (minPerSlot >= 1) {
+        favList = [];
+        const maxBundles = Math.min(minPerSlot, 6);
+        for (let b = 0; b < maxBundles; b++) {
+          favList.push({
+            name: localeCode === "hu-HU" ? `${b + 1}. Pakli` : `Game ${b + 1}`,
+            microIndices: microsBySlot.map((arr) => arr[b]),
+          });
+        }
+      }
+    }
+
+    let favoritesCount = 0;
+    if (Array.isArray(favList) && typeof this.ex.flash_add_favorite === "function") {
+      for (const fav of favList) {
+        if (!fav || !fav.name || !Array.isArray(fav.microIndices) || fav.microIndices.length === 0) continue;
+        const nb = toLatin1Bytes(fav.name.trim());
+        const idxs = new Uint8Array(fav.microIndices.slice(0, 6));
+        this.writeScratch(nb, 0);
+        this.writeScratch(idxs, nb.length);
+        const rc = this.ex.flash_add_favorite(nb.length, idxs.length);
+        if (rc < 0) throw new Error(`Failed adding favorite "${fav.name}" (rc=${rc})`);
+        favoritesCount++;
+      }
     }
 
     const lastQaSector = this.ex.flash_finalize();
@@ -281,6 +376,7 @@ export class TPWasmEngine {
       qaEndOffset: this.ex.get_qa_end_offset(),
       totalQs,
       activeMicros: this.ex.inspect_active_micros(),
+      favoritesCount,
       magicOk: this.ex.inspect_flash_magic() === 1,
     };
   }

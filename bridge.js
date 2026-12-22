@@ -75,7 +75,7 @@ export class TPBridgeClient {
    * 2. Builds exact 2 MB English flash image inside tp_engine.wasm.
    * 3. Flashes ONLY Sector 1, Sector 7, Sectors 11..N (+1 blank), and Sector 34 (A5 5A 54 50).
    */
-  async uploadQuestionsAndEnglish(categories, localeCode = "en-US", onProgress = () => {}) {
+  async uploadQuestionsAndEnglish(categories, localeCode = "hu-HU", onProgress = () => {}) {
     if (!this.handheldReady) {
       throw new Error("Handheld is not connected through the local bridge.");
     }
@@ -85,12 +85,13 @@ export class TPBridgeClient {
     const origSec7 = await this.readFlash(0x040000, 0x10000);
     this.wasm.flashView.set(origSec7, 0x040000);
 
-    this.onLog(`Step 2/4: Building 2 MB English (${localeCode}) flash layout in WebAssembly (tp_engine.wasm)...`);
+    this.onLog(`Step 2/4: Building 2 MB (${localeCode}) flash layout in WebAssembly (tp_engine.wasm)...`);
     onProgress(18, "Building flash image in WASM...");
     const build = this.wasm.buildFlashImage(categories, localeCode);
     this.onLog(
       `  WASM build OK: ${build.activeMicros} mini-categories, ${build.totalQs} questions, ` +
-      `Q&A ends 0x${build.qaEndOffset.toString(16)} (Sector ${build.lastQaSector}), magic A55A5450=${build.magicOk}`
+      `${build.favoritesCount || 0} Favorites presets, Q&A ends 0x${build.qaEndOffset.toString(16)} ` +
+      `(Sector ${build.lastQaSector}), magic A55A5450=${build.magicOk}`
     );
 
     const sectors = [1, 7];
@@ -109,7 +110,7 @@ export class TPBridgeClient {
     }
 
     onProgress(100, "Upload complete!");
-    this.onLog(`Step 4/4: Done! Unplug USB and power-cycle your handheld — it is now set to ${localeCode}.`);
+    this.onLog(`Step 4/4: Done! Unplug USB and power-cycle your handheld — language is set to ${localeCode}.`);
     await this.pollStatus(true);
     return { ...build, sectorsWritten: sectors };
   }

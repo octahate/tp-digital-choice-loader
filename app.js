@@ -4,14 +4,16 @@
 
 import {
   TPWasmEngine,
-  makeEnglishLngLines,
-  toAsciiBytes,
+  makeLngLines,
+  toLatin1Bytes,
 } from "./usb.js";
 import { TPBridgeClient } from "./bridge.js";
 import {
   CLASSIC_TOPICS_OFFLINE,
   fetchAutoTopicsFromOpenTDB,
 } from "./topics.js";
+
+const HU_PACK_URL = "./packs/hu_1200_2026.json";
 
 const LIMITS = {
   MIN_CATS: 6,
@@ -46,10 +48,11 @@ function clone(obj) {
 function validateCategoryName(name) {
   const trimmed = (name || "").trim();
   if (!trimmed) return "Category name cannot be empty.";
-  if (trimmed.length > LIMITS.MAX_CAT_NAME) {
-    return `Max ${LIMITS.MAX_CAT_NAME} characters (currently ${trimmed.length}).`;
+  const byteLen = toLatin1Bytes(trimmed).length;
+  if (byteLen > LIMITS.MAX_CAT_NAME) {
+    return `Max ${LIMITS.MAX_CAT_NAME} characters (currently ${byteLen}).`;
   }
-  const longWord = trimmed.split(/\s+/).find((w) => w.length > LIMITS.MAX_CAT_NAME);
+  const longWord = trimmed.split(/\s+/).find((w) => toLatin1Bytes(w).length > LIMITS.MAX_CAT_NAME);
   if (longWord) return `Word "${longWord}" exceeds ${LIMITS.MAX_CAT_NAME} characters.`;
   return "";
 }
@@ -59,8 +62,9 @@ function validateQuestion(item) {
   const a = (item.a || "").trim();
   if (!q) return "Missing question text.";
   if (!a) return "Missing answer text.";
-  if (q.length + a.length > LIMITS.MAX_QA_COMBINED) {
-    return `Combined Q+A exceeds ${LIMITS.MAX_QA_COMBINED} chars (${q.length + a.length}).`;
+  const combined = toLatin1Bytes(q).length + toLatin1Bytes(a).length;
+  if (combined > LIMITS.MAX_QA_COMBINED) {
+    return `Combined Q+A exceeds ${LIMITS.MAX_QA_COMBINED} chars (${combined}).`;
   }
   return "";
 }
@@ -81,8 +85,8 @@ function computeStats() {
     qaBytes += 151;
     for (const item of cat.questions) {
       if (validateQuestion(item)) issues++;
-      qaBytes += toAsciiBytes((item.q || "").trim()).length + 1;
-      qaBytes += toAsciiBytes((item.a || "").trim()).length + 1;
+      qaBytes += toLatin1Bytes((item.q || "").trim()).length + 1;
+      qaBytes += toLatin1Bytes((item.a || "").trim()).length + 1;
     }
   }
 
@@ -208,6 +212,7 @@ function updateBridgeUi() {
   }
 
   document.getElementById("btn-reprobe").disabled = busy || !online;
+  document.getElementById("btn-usb-auto-hu").disabled = busy || !ready || !wasm;
   document.getElementById("btn-usb-upload").disabled = busy || !ready || !wasm || !packValid;
   document.getElementById("btn-usb-auto-classic").disabled = busy || !ready || !wasm;
   document.getElementById("btn-usb-backup-sec7").disabled = busy || !ready || !wasm;
@@ -506,19 +511,55 @@ async function init() {
     }
   });
 
+  const fetchHungarian1200 = async () => {
+    const resp = await fetch(HU_PACK_URL, { cache: "no-cache" });
+    if (!resp.ok) throw new Error(`Failed to load Hungarian 1200 pack (HTTP ${resp.status})`);
+    const data = await resp.json();
+    if (!Array.isArray(data) || data.length < 6) {
+      throw new Error("Invalid Hungarian 1200 pack format.");
+    }
+    return data;
+  };
+
+  // One-Click: Load Magyar 1200 (2026) & Flash (hu-HU)
+  document.getElementById("btn-usb-auto-hu").addEventListener("click", async () => {
+    if (!bridge || !bridge.handheldReady) return;
+    busy = true;
+    updateBridgeUi();
+    try {
+      setUsbProgress(4, "Loading Magyar 1200 (2026) pack...");
+      appendUsbLog("Loading Magyar 1200 (2026) curated Hungarian pack (24 decks, 1,200 questions)...");
+      categories = await fetchHungarian1200();
+      selectedIndex = 0;
+      document.getElementById("locale-select").value = "hu-HU";
+      saveToLocalStorage();
+      renderAll();
+
+      await bridge.uploadQuestionsAndEnglish(categories, "hu-HU", setUsbProgress);
+    } catch (err) {
+      appendUsbLog(`Hungarian 1200 upload failed: ${err.message}`, true);
+      setUsbProgress(0, `Error: ${err.message}`);
+    } finally {
+      busy = false;
+      updateBridgeUi();
+    }
+  });
+
   // One-Click: Load All 6 Classic Categories (120 Q) & Upload
   document.getElementById("btn-usb-auto-classic").addEventListener("click", async () => {
     if (!bridge || !bridge.handheldReady) return;
     categories = clone(CLASSIC_TOPICS_OFFLINE);
     selectedIndex = 0;
+    const localeEl = document.getElementById("locale-select");
+    if (localeEl.value === "hu-HU") localeEl.value = "en-US";
     saveToLocalStorage();
     renderAll();
 
-    const locale = document.getElementById("locale-select").value;
+    const locale = localeEl.value;
     busy = true;
     updateBridgeUi();
     try {
-      appendUsbLog("Loaded all 12 classic Trivial Pursuit English categories (120 questions). Starting flash...");
+      appendUsbLog(`Loaded all 12 classic Trivial Pursuit English categories (120 questions). Starting flash (${locale})...`);
       await bridge.uploadQuestionsAndEnglish(categories, locale, setUsbProgress);
     } catch (err) {
       appendUsbLog(`Auto-upload failed: ${err.message}`, true);
@@ -577,10 +618,32 @@ async function init() {
     }
   });
 
+  // Load Magyar 1200 (2026) into Editor
+  document.getElementById("btn-load-hu-1200").addEventListener("click", async () => {
+    const btn = document.getElementById("btn-load-hu-1200");
+    btn.disabled = true;
+    try {
+      const huPack = await fetchHungarian1200();
+      categories = huPack;
+      selectedIndex = 0;
+      document.getElementById("locale-select").value = "hu-HU";
+      saveToLocalStorage();
+      renderAll();
+      const totalQ = huPack.reduce((s, c) => s + c.questions.length, 0);
+      appendUsbLog(`Loaded Magyar 1200 (2026): ${huPack.length} decks (${totalQ} Hungarian questions) + locale set to hu-HU.`);
+    } catch (err) {
+      appendUsbLog(`Failed loading Magyar 1200 pack: ${err.message}`, true);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
   // Offline Classic 12 loader
   const loadClassicOffline = () => {
     categories = clone(CLASSIC_TOPICS_OFFLINE);
     selectedIndex = 0;
+    const localeEl = document.getElementById("locale-select");
+    if (localeEl.value === "hu-HU") localeEl.value = "en-US";
     saveToLocalStorage();
     renderAll();
     appendUsbLog("Loaded 12 classic Trivial Pursuit English categories (120 questions).");
@@ -703,13 +766,15 @@ async function init() {
 
   // Exports
   document.getElementById("btn-export-json").addEventListener("click", () => {
+    const locale = document.getElementById("locale-select").value;
     downloadBlob(
       new Blob([JSON.stringify(categories, null, 2)], { type: "application/json" }),
-      "tp_digital_choice_en.json"
+      `tp_digital_choice_${locale}.json`
     );
   });
 
   document.getElementById("btn-export-csv").addEventListener("click", () => {
+    const locale = document.getElementById("locale-select").value;
     const rows = ["category,master_id,question,answer"];
     for (const cat of categories) {
       for (const item of cat.questions) {
@@ -718,13 +783,13 @@ async function init() {
     }
     downloadBlob(
       new Blob([rows.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" }),
-      "tp_digital_choice_en.csv"
+      `tp_digital_choice_${locale}.csv`
     );
   });
 
   document.getElementById("btn-export-en-lng").addEventListener("click", () => {
     const locale = document.getElementById("locale-select").value;
-    const content = makeEnglishLngLines(locale).join("\r\n") + "\r\n";
+    const content = makeLngLines(locale).join("\r\n") + "\r\n";
     downloadBlob(new Blob([content], { type: "text/plain" }), `${locale}.lng`);
   });
 
@@ -771,10 +836,11 @@ async function init() {
         `Built tp_custom_${locale}_2mb.bin (2,097,152 bytes via tp_engine.wasm)\n` +
         `  Locale:           ${locale} (28 UI strings + 6 master categories)\n` +
         `  Mini-Categories:  ${res.activeMicros}\n` +
+        `  Favorites Sets:   ${res.favoritesCount || 0}\n` +
         `  Total Questions:  ${res.totalQs}\n` +
         `  Q&A Region:       0x083d18 .. 0x${(res.qaEndOffset - 1).toString(16)} (Sectors 11..${res.lastQaSector})\n` +
         `  Sector 34 Magic:  0x1FFFFC = A5 5A 54 50 (${res.magicOk ? "VALID" : "MISSING"})\n` +
-        `  Base Firmware:    ${loadedBaseBin ? `Preserved from ${loadedBaseBin.length.toLocaleString()} B base file` : "0xFF (Q&A + English sectors only)"}`;
+        `  Base Firmware:    ${loadedBaseBin ? `Preserved from ${loadedBaseBin.length.toLocaleString()} B base file` : "0xFF (Q&A + UI sectors only)"}`;
 
       downloadBlob(
         new Blob([outCopy], { type: "application/octet-stream" }),

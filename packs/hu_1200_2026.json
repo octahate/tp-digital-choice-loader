@@ -1,0 +1,4970 @@
+[
+  {
+    "name": "Sport 1",
+    "master": 1,
+    "sub": "Sport",
+    "questions": [
+      {
+        "q": "Melyik olimpián szerezte meg aranyérmét Kovács \"Kokó\" István ökölvívó?",
+        "a": "1996, Atlanta"
+      },
+      {
+        "q": "Melyik Grand Slam-tenisztornát játsszák salakpályán?",
+        "a": "Roland Garros"
+      },
+      {
+        "q": "Melyik norvég nagymester volt 2013 és 2023 között a sakk klasszikus világbajnoka?",
+        "a": "Magnus Carlsen"
+      },
+      {
+        "q": "Melyik két budapesti futballklub mérkőzését nevezik örökrangadónak?",
+        "a": "FTC és MTK"
+      },
+      {
+        "q": "Melyik budapesti stadionban rendezték a 2026-os labdarúgó Bajnokok Ligája-döntőt?",
+        "a": "Puskás Aréna"
+      },
+      {
+        "q": "Melyik IBM-szuperszámítógép győzte le 1997-ben Garri Kaszparov sakkvilágbajnokot?",
+        "a": "Deep Blue"
+      },
+      {
+        "q": "Hogy nevezik a sakkban a király és a bástya speciális helycseréjét?",
+        "a": "Sáncolás"
+      },
+      {
+        "q": "Melyik pályán rendezik a Forma-1-es Olasz Nagydíjat?",
+        "a": "Monza"
+      },
+      {
+        "q": "Milyen becenéven ismert Hosszú Katinka háromszoros olimpiai bajnok úszó?",
+        "a": "Iron Lady"
+      },
+      {
+        "q": "Melyik magyar futballbíró vezette az 1994-es világbajnoki döntőt?",
+        "a": "Puhl Sándor"
+      },
+      {
+        "q": "Melyik spanyol klubban futballozott Puskás Ferenc 1958-tól?",
+        "a": "Real Madrid"
+      },
+      {
+        "q": "Hány azonos értékű lapja van a pókerjátékosnak, ha drillje van?",
+        "a": "Három"
+      },
+      {
+        "q": "Melyik futballistát nevezték Fekete Gyöngyszemnek?",
+        "a": "Pelé"
+      },
+      {
+        "q": "Melyik golfverseny győztese kap hagyományosan zöld zakót?",
+        "a": "Masters (Augusta)"
+      },
+      {
+        "q": "Melyik angol futballklub hazai stadionja az Anfield?",
+        "a": "Liverpool"
+      },
+      {
+        "q": "Melyik magyar focista nyert elsőként angol Premier League-et 2025-ben a Liverpoollal?",
+        "a": "Szoboszlai Dominik"
+      },
+      {
+        "q": "Melyik szlovén kerékpáros nyerte meg a 2024-es, 2025-ös és 2026-os Tour de France-t?",
+        "a": "Tadej Pogacar"
+      },
+      {
+        "q": "Melyik dél-koreai e-sportoló nyerte meg hatszor a League of Legends-vb-t a T1-gyel?",
+        "a": "Faker (Lee Sang-hyeok)"
+      },
+      {
+        "q": "Ki szerezte a 100. percben a győztes magyar gólt Skócia ellen a 2024-es foci-Eb-n?",
+        "a": "Csoboth Kevin"
+      },
+      {
+        "q": "Ki futotta le elsőként két órán belül a maratoni távot 2019-ben Bécsben?",
+        "a": "Eliud Kipchoge"
+      },
+      {
+        "q": "Melyik magyar sportoló nyerte a legtöbb, 5 egyéni olimpiai aranyérmet?",
+        "a": "Egerszegi Krisztina"
+      },
+      {
+        "q": "Melyik holland F1-pilóta nyert négy vb-címet zsinórban 2021 és 2024 között?",
+        "a": "Max Verstappen"
+      },
+      {
+        "q": "Melyik válogatott nyerte meg a 2022-es katari labdarúgó-világbajnokságot?",
+        "a": "Argentína"
+      },
+      {
+        "q": "Melyik szerb teniszező nyerte meg a 2024-es párizsi olimpia férfi egyes döntőjét?",
+        "a": "Novak Djokovic"
+      },
+      {
+        "q": "Melyik sportágban lett világsztár a tinédzserként kétszeres vb-győztes Luke Littler?",
+        "a": "Darts"
+      },
+      {
+        "q": "Melyik svéd rúdugró nyerte meg a 2020-as és a 2024-es olimpiai aranyat is?",
+        "a": "Armand Duplantis"
+      },
+      {
+        "q": "Melyik sportág bajnoki trófeája a Stanley-kupa?",
+        "a": "Jégkorong (NHL)"
+      },
+      {
+        "q": "Melyik világklasszis magyar kézilabdázónőt választották 2005-ben a világ legjobbjának?",
+        "a": "Görbicz Anita"
+      },
+      {
+        "q": "Melyik sportágban nyerte Magyarország első téli olimpiai aranyát 2018-ban?",
+        "a": "Rövidpályás gyorskorcsolya"
+      },
+      {
+        "q": "Melyik olasz szövetségi kapitány vezette ki Magyarországot a 2020-as és 2024-es Eb-re?",
+        "a": "Marco Rossi"
+      },
+      {
+        "q": "Melyik francia futballklub nyerte a 2025-ös és a 2026-os Bajnokok Ligáját is?",
+        "a": "Paris Saint-Germain"
+      },
+      {
+        "q": "Melyik brit pilóta nyerte meg a 2025-ös Forma-1-es világbajnokságot a McLarennel?",
+        "a": "Lando Norris"
+      },
+      {
+        "q": "Melyik úszásnemben nyert olimpiai aranyat Milák Kristóf Tokióban és Párizsban is?",
+        "a": "Pillangóúszás"
+      },
+      {
+        "q": "Ki nyerte meg az 1986-os első Forma-1-es Magyar Nagydíjat?",
+        "a": "Nelson Piquet"
+      },
+      {
+        "q": "Ki volt az Aranycsapat szövetségi kapitánya az 1954-es foci-vb-n?",
+        "a": "Sebes Gusztáv"
+      },
+      {
+        "q": "Hogy hívják az új-zélandi rögbiválogatottat?",
+        "a": "All Blacks"
+      },
+      {
+        "q": "Melyik kosárlabdázó viselte a legendás 23-as mezt a Chicago Bullsban?",
+        "a": "Michael Jordan"
+      },
+      {
+        "q": "Melyik válogatott nyerte meg a 2024-es németországi labdarúgó Európa-bajnokságot?",
+        "a": "Spanyolország"
+      },
+      {
+        "q": "Melyik sorozatban lett világkupagyőztes Michelisz Norbert autóversenyző 2019-ben?",
+        "a": "WTCR (túraautó)"
+      },
+      {
+        "q": "Melyik magyar klub nyerte meg elsőként a női kézilabda BL-t 2013-ban?",
+        "a": "Győri Audi ETO KC"
+      },
+      {
+        "q": "Melyik francia város rendezte a 2024-es nyári olimpiai játékokat?",
+        "a": "Párizs"
+      },
+      {
+        "q": "Melyik küzdősportban nyert olimpiai aranyat a 18 éves Márton Viviana 2024-ben?",
+        "a": "Taekwondo"
+      },
+      {
+        "q": "Ki lett 2026-ban a Mercedes pilótájaként minden idők legfiatalabb F1-es világbajnoka?",
+        "a": "Kimi Antonelli"
+      },
+      {
+        "q": "Melyik téli sportágban söpörnek a jégen egy csúszó gránitkő előtt?",
+        "a": "Curling"
+      },
+      {
+        "q": "Melyik hárompontos-specialista vezette négy NBA-címig a Golden State Warriorst?",
+        "a": "Stephen Curry"
+      },
+      {
+        "q": "Mi látható a magyar kártya négy ászán?",
+        "a": "A négy évszak"
+      },
+      {
+        "q": "Melyik 16 éves spanyol focista lett 2024-ben az Eb-történelem legfiatalabb gólszerzője?",
+        "a": "Lamine Yamal"
+      },
+      {
+        "q": "Melyik magyar úszó lett olimpiai bajnok 200 m hátúszásban Párizsban 2024-ben?",
+        "a": "Kós Hubert"
+      },
+      {
+        "q": "Ki találta fel a bűvös kockát 1974-ben?",
+        "a": "Rubik Ernő"
+      },
+      {
+        "q": "Melyik modern ütősportot játsszák párosban, üvegfalakkal körülvett pályán?",
+        "a": "Padel"
+      }
+    ]
+  },
+  {
+    "name": "Sport 2",
+    "master": 1,
+    "sub": "Sport",
+    "questions": [
+      {
+        "q": "Melyik spanyol teniszező lett 2026-ban 22 évesen a legfiatalabb karrier Grand Slam-győztes?",
+        "a": "Carlos Alcaraz"
+      },
+      {
+        "q": "Melyik francia csatár szerzett mesterhármast a 2022-es vb-döntőn Argentína ellen?",
+        "a": "Kylian Mbappé"
+      },
+      {
+        "q": "Melyik versenyszám technikája a háttal történő Fosbury-flop?",
+        "a": "Magasugrás"
+      },
+      {
+        "q": "Melyik stratégiai társasjátékban gyűjtenek fát, téglát, gabonát, gyapjút és ércet?",
+        "a": "Catan telepesei"
+      },
+      {
+        "q": "Hány méterről dobják a büntetőt kézilabdában?",
+        "a": "7 méterről"
+      },
+      {
+        "q": "Melyik válogatott nyerte meg 2021-ben a 2020-as labdarúgó Európa-bajnokságot?",
+        "a": "Olaszország"
+      },
+      {
+        "q": "Hány aranyérmet szerzett Magyarország a 2024-es párizsi olimpián?",
+        "a": "6"
+      },
+      {
+        "q": "Hányszor kapott ki Papp László profi ökölvívóként?",
+        "a": "Egyszer sem (0)"
+      },
+      {
+        "q": "Melyik országban rendezik a Dakar-ralit 2020 óta?",
+        "a": "Szaúd-Arábia"
+      },
+      {
+        "q": "Ki az egyetlen aranylabdás magyar labdarúgó?",
+        "a": "Albert Flórián"
+      },
+      {
+        "q": "Melyik olimpián szerezte Magyarország története legtöbb, 16 aranyérmét?",
+        "a": "1952, Helsinki"
+      },
+      {
+        "q": "Hányszoros Forma-1-es világbajnok volt az osztrák Niki Lauda?",
+        "a": "Háromszoros"
+      },
+      {
+        "q": "Ki volt az Aranycsapat legendás kapusa?",
+        "a": "Grosics Gyula"
+      },
+      {
+        "q": "Melyik városban rendezik minden januárban az ausztrál nyílt teniszbajnokságot?",
+        "a": "Melbourne"
+      },
+      {
+        "q": "Melyik két olasz város adott közösen otthont a 2026-os téli olimpiának?",
+        "a": "Milánó és Cortina"
+      },
+      {
+        "q": "Melyik fegyvernemben nyert három egymást követő egyéni olimpiai aranyat Szilágyi Áron?",
+        "a": "Kardvívás"
+      },
+      {
+        "q": "Hány olimpiai aranyéremmel vonult vissza 2016-ban Michael Phelps amerikai úszó?",
+        "a": "23"
+      },
+      {
+        "q": "Ki volt Magyarország első olimpiai bajnoka 1896-ban Athénban?",
+        "a": "Hajós Alfréd"
+      },
+      {
+        "q": "Melyik tornaszeren nyert 2012-ben Londonban olimpiai aranyat Berki Krisztián?",
+        "a": "Lólengés"
+      },
+      {
+        "q": "Melyik sportágban lett olimpiai bajnok Gulyás Michelle a 2024-es párizsi olimpián?",
+        "a": "Öttusa"
+      },
+      {
+        "q": "Melyik amerikai tornásznő nyert három aranyat a 2024-es párizsi olimpián?",
+        "a": "Simone Biles"
+      },
+      {
+        "q": "Hogy nevezik a cselgáncs hagyományos küzdőszőnyegét?",
+        "a": "Tatami"
+      },
+      {
+        "q": "Ki szerezte a magyar gólt a 2021-es Magyarország-Franciaország 1-1-es Eb-meccsen?",
+        "a": "Fiola Attila"
+      },
+      {
+        "q": "Melyik válogatott nyerte a 2018-as oroszországi labdarúgó-vb-t?",
+        "a": "Franciaország"
+      },
+      {
+        "q": "Melyik cseh tervező alkotta meg a világsikerű Fedőnevek (Codenames) társasjátékot?",
+        "a": "Vlaada Chvátil"
+      },
+      {
+        "q": "Melyik angol klub hazai stadionja az Old Trafford?",
+        "a": "Manchester United"
+      },
+      {
+        "q": "Melyik város rendezett elsőként nyári (2008) és téli (2022) olimpiát is?",
+        "a": "Peking"
+      },
+      {
+        "q": "Melyik 1966-ban megjelent magyar társasjátékban kell lakást és bútorokat gyűjteni?",
+        "a": "Gazdálkodj okosan!"
+      },
+      {
+        "q": "Melyik úszásnemben szerzett négy olimpiai aranyat Darnyi Tamás?",
+        "a": "Vegyesúszás"
+      },
+      {
+        "q": "Melyik NBA-csapat nyerte meg 53 év szünet után a 2026-os bajnoki döntőt?",
+        "a": "New York Knicks"
+      },
+      {
+        "q": "Melyik asszociációs társasjátékban ad a mesélő utalást szürreális képekkel teli lapokhoz?",
+        "a": "Dixit"
+      },
+      {
+        "q": "Ki lett 2024 decemberében 18 évesen minden idők legfiatalabb sakkvilágbajnoka?",
+        "a": "Gukesh Dommaraju"
+      },
+      {
+        "q": "Ki szerezte az \"Isten keze\" néven elhíresült gólt az 1986-os foci-vb-n?",
+        "a": "Diego Maradona"
+      },
+      {
+        "q": "Melyik klubbal nyert két BEK-et a magyar edzőlegenda, Guttmann Béla?",
+        "a": "Benfica"
+      },
+      {
+        "q": "Melyik magyar focikapus vált híressé szürke mackónadrágjáról a 2016-os Eb-n?",
+        "a": "Király Gábor"
+      },
+      {
+        "q": "Melyik olasz istállóhoz igazolt Lewis Hamilton a 2025-ös Forma-1-es szezonra?",
+        "a": "Ferrari"
+      },
+      {
+        "q": "Melyik sportágban lett hatszoros olimpiai bajnok Kozák Danuta?",
+        "a": "Kajak-kenu"
+      },
+      {
+        "q": "Hol rendezték 1950-ben a Forma-1 történetének első világbajnoki futamát?",
+        "a": "Silverstone"
+      },
+      {
+        "q": "Melyik magyar női sakkozó jutott be egyedüli nőként a világranglista top 10-ébe?",
+        "a": "Polgár Judit"
+      },
+      {
+        "q": "Hány pont a maximálisan dobható eredmény három nyíllal dartsban?",
+        "a": "180"
+      },
+      {
+        "q": "Melyik válogatottat győzte le 4-0-ra idegenben a magyar focicsapat 2022 júniusában?",
+        "a": "Angliát"
+      },
+      {
+        "q": "Melyik magyar klub stadionja a 2014-ben átadott budapesti Groupama Aréna?",
+        "a": "Ferencváros (FTC)"
+      },
+      {
+        "q": "Melyik olasz városban áll a híres San Siro stadion?",
+        "a": "Milánó"
+      },
+      {
+        "q": "Melyik körversenyen viselte három napig a rózsaszín trikót Valter Attila 2021-ben?",
+        "a": "Giro d'Italia"
+      },
+      {
+        "q": "Melyik egynapos kerékpárverseny beceneve Észak pokla?",
+        "a": "Párizs-Roubaix"
+      },
+      {
+        "q": "Melyik magyar úszó nyert aranyat 10 km-es nyíltvízi úszásban Párizsban 2024-ben?",
+        "a": "Rasovszky Kristóf"
+      },
+      {
+        "q": "Hány pontig tart egy hagyományos tenisz rövidítés (tie-break) legalább?",
+        "a": "7 pontig"
+      },
+      {
+        "q": "Melyik angol futballklub nyert 2023-ban triplát (PL, FA-kupa, BL) Pep Guardiolával?",
+        "a": "Manchester City"
+      },
+      {
+        "q": "Melyik NBA-csapattal nyert 2023-ban bajnoki címet a szerb Nikola Jokic?",
+        "a": "Denver Nuggets"
+      },
+      {
+        "q": "Melyik amerikai úszó nyert hét aranyérmet az 1972-es müncheni olimpián?",
+        "a": "Mark Spitz"
+      }
+    ]
+  },
+  {
+    "name": "Sport 3",
+    "master": 1,
+    "sub": "Sport",
+    "questions": [
+      {
+        "q": "Melyik dél-amerikai válogatott ellen avatták fel a Puskás Arénát 2019-ben?",
+        "a": "Uruguay"
+      },
+      {
+        "q": "Melyik válogatott nyerte a 2014-es brazíliai labdarúgó-világbajnokságot?",
+        "a": "Németország"
+      },
+      {
+        "q": "Melyik magyar kosárlabdázó játszott elsőként az NBA-ben, a Chicago Bullsban?",
+        "a": "Dávid Kornél"
+      },
+      {
+        "q": "Melyik sportág kapitányaként nyert három olimpiát (2000-2008) Kemény Dénes?",
+        "a": "Vízilabda"
+      },
+      {
+        "q": "Melyik argentin futballista nyerte el 2023-ig rekordot jelentő 8 alkalommal az Aranylabdát?",
+        "a": "Lionel Messi"
+      },
+      {
+        "q": "Melyik NBA-csapat nyerte meg 2025-ben a bajnoki döntőt az Indiana Pacers ellen?",
+        "a": "Oklahoma City Thunder"
+      },
+      {
+        "q": "Melyik sportágban lett ötszörös olimpiai bajnok Keleti Ágnes?",
+        "a": "Torna"
+      },
+      {
+        "q": "Melyik magyar teniszezőnő nyert 4 női páros Grand Slam-címet Kristina Mladenoviccsal?",
+        "a": "Babos Tímea"
+      },
+      {
+        "q": "Melyik spanyol klubhoz igazolt Kocsis Sándor és Czibor Zoltán 1956 után?",
+        "a": "FC Barcelona"
+      },
+      {
+        "q": "Hány olimpiai aranyérmet szerzett pályafutása során Cseh László úszó?",
+        "a": "Egyet sem (0)"
+      },
+      {
+        "q": "Ki szerezte Magyarország első egyéni téli olimpiai aranyérmét 2022-ben Pekingben?",
+        "a": "Liu Shaoang"
+      },
+      {
+        "q": "Melyik holland város híres labdarúgóklubja az Ajax?",
+        "a": "Amszterdam"
+      },
+      {
+        "q": "Melyik magyar kalapácsvető nyert ezüstérmet a 2024-es párizsi olimpián?",
+        "a": "Halász Bence"
+      },
+      {
+        "q": "Melyik kosaras döntötte meg Kareem Abdul-Jabbar NBA-pontrekordját 2023-ban?",
+        "a": "LeBron James"
+      },
+      {
+        "q": "Mi az érvényes találati felület a párbajtőrvívásban?",
+        "a": "Az egész test"
+      },
+      {
+        "q": "Melyik ország válogatottja nyerte meg a 2016-os franciaországi foci-Eb-t?",
+        "a": "Portugália"
+      },
+      {
+        "q": "Melyik olasz klub beceneve a Zebrák vagy az Öreg Hölgy?",
+        "a": "Juventus"
+      },
+      {
+        "q": "Melyik magyar sportoló nyerte a legtöbb, 7 olimpiai aranyérmet?",
+        "a": "Gerevich Aladár"
+      },
+      {
+        "q": "Melyik üzbég sakknagymester győzte le Gukesht a 2026-os sakkvilágbajnoki döntőn?",
+        "a": "Javokhir Sindarov"
+      },
+      {
+        "q": "Melyik svájci teniszező vonult vissza 2022-ben nyolc wimbledoni egyéni címmel?",
+        "a": "Roger Federer"
+      },
+      {
+        "q": "Melyik német és brit pilóta osztozik a 7-7 Forma-1-es világbajnoki címen?",
+        "a": "Schumacher és Hamilton"
+      },
+      {
+        "q": "Melyik kerékpáros körverseny összetett éllovasa viseli a sárga trikót?",
+        "a": "Tour de France"
+      },
+      {
+        "q": "Melyik sportág szabályait rögzítették 1867-ben a Queensberry-szabályok?",
+        "a": "Ökölvívás"
+      },
+      {
+        "q": "Melyik magyar férfi vízilabdacsapat nyerte meg 2024-ben és 2025-ben is a BL-t?",
+        "a": "Ferencváros (FTC)"
+      },
+      {
+        "q": "Melyik középkori francia erődített városról kapta nevét a híres lapkalerakós társasjáték?",
+        "a": "Carcassonne"
+      },
+      {
+        "q": "Ki volt a sakk első hivatalos világbajnoka 1886-ban?",
+        "a": "Wilhelm Steinitz"
+      },
+      {
+        "q": "Hány pont a maximális break a sznúkerben?",
+        "a": "147"
+      },
+      {
+        "q": "Melyik angol futballcsapat nyert hatalmas meglepetésre Premier League-et 2016-ban?",
+        "a": "Leicester City"
+      },
+      {
+        "q": "Melyik atléta nyert négy aranyat az 1936-os berlini olimpián?",
+        "a": "Jesse Owens"
+      },
+      {
+        "q": "Melyik sportág legendás szóló földkerülő versenye a Vendée Globe?",
+        "a": "Vitorlázás"
+      },
+      {
+        "q": "Melyik három ország rendezte közösen a 2026-os labdarúgó-világbajnokságot?",
+        "a": "USA, Kanada és Mexikó"
+      },
+      {
+        "q": "Melyik olimpiai sportág debütált Tokióban 2021-ben a gördeszka és a szörf mellett falon?",
+        "a": "Sportmászás (falmászás)"
+      },
+      {
+        "q": "Ki volt az ötszörös olimpiai bajnok úszó, aki Tarzan szerepében is világhírű lett?",
+        "a": "Johnny Weissmüller"
+      },
+      {
+        "q": "Melyik magyar öttusázó nyert három olimpiai aranyat 1960 és 1972 között?",
+        "a": "Balczó András"
+      },
+      {
+        "q": "Ki közvetítette rádióban az 1953-as legendás 6:3-as angol-magyar meccset?",
+        "a": "Szepesi György"
+      },
+      {
+        "q": "Melyik fegyvernemben nyert csapataranyat a magyar férfiválogatott Párizsban 2024-ben?",
+        "a": "Párbajtőr"
+      },
+      {
+        "q": "Hány lapból áll egy pakli magyar kártya?",
+        "a": "32"
+      },
+      {
+        "q": "Milyen nemzetiségű volt Ayrton Senna háromszoros F1-es világbajnok?",
+        "a": "Brazil"
+      },
+      {
+        "q": "Melyik francia úszó nyert négy egyéni aranyérmet a 2024-es párizsi olimpián?",
+        "a": "Léon Marchand"
+      },
+      {
+        "q": "Melyik úszásnemben nyert 2012-ben Londonban világcsúccsal olimpiai aranyat Gyurta Dániel?",
+        "a": "200 m mellúszás"
+      },
+      {
+        "q": "Melyik sportágban lett 2021-ben Tokióban olimpiai bajnok Lőrincz Tamás?",
+        "a": "Birkózás (kötöttfogás)"
+      },
+      {
+        "q": "Melyik japán küzdősport küzdőtere a dohjó?",
+        "a": "Szumó"
+      },
+      {
+        "q": "Melyik spanyol teniszező nyert rekordot jelentő 14 alkalommal a Roland Garroson?",
+        "a": "Rafael Nadal"
+      },
+      {
+        "q": "Melyik sportág világbajnokságát rendezték 2023-ban az új budapesti arénában?",
+        "a": "Atlétika"
+      },
+      {
+        "q": "Melyik 19. századi magyar versenyló nyerte meg mind az 54 futamát veretlenül?",
+        "a": "Kincsem"
+      },
+      {
+        "q": "Melyik város rendezte 2016-ban Dél-Amerika első nyári olimpiai játékait?",
+        "a": "Rio de Janeiro"
+      },
+      {
+        "q": "Melyik angol futballcsapat beceneve az Ágyúsok (Gunners)?",
+        "a": "Arsenal"
+      },
+      {
+        "q": "Melyik szabadtéri kalandjátékban keresnek GPS-koordináták alapján elrejtett dobozokat?",
+        "a": "Geocaching"
+      },
+      {
+        "q": "Melyik olasz teniszező nyert 2025-ben Australian Opent és Wimbledont is?",
+        "a": "Jannik Sinner"
+      },
+      {
+        "q": "Melyik sportágban nyert 2012-ben Londonban olimpiai aranyat Pars Krisztián?",
+        "a": "Kalapácsvetés"
+      }
+    ]
+  },
+  {
+    "name": "Sport 4",
+    "master": 1,
+    "sub": "Sport",
+    "questions": [
+      {
+        "q": "Hány ütést szabad vinnie az ultiban annak, aki betlit vállal?",
+        "a": "Egyet sem"
+      },
+      {
+        "q": "Melyik magyar kajakozó nyert 1000 méteren egyesben aranyat a tokiói olimpián?",
+        "a": "Kopasz Bálint"
+      },
+      {
+        "q": "Melyik tenisz Grand Slam-tornát játsszák füves pályán?",
+        "a": "Wimbledon"
+      },
+      {
+        "q": "Melyik e-sport játék a Valve világhírű taktikai csapatalapú lövöldözős sorozata?",
+        "a": "Counter-Strike"
+      },
+      {
+        "q": "Melyik lengyel teniszezőnő nyerte meg 2020 és 2024 között négyszer a Roland Garrost?",
+        "a": "Iga Swiatek"
+      },
+      {
+        "q": "Hogy nevezik a sakkban, ha a gyalog átlósan üt ki egy mellette elhaladó gyalogot?",
+        "a": "En passant"
+      },
+      {
+        "q": "Melyik ország kerámia csempéi ihlették az Azul című díjnyertes társasjátékot?",
+        "a": "Portugália"
+      },
+      {
+        "q": "Melyik három sportágból áll sorrendben a triatlon?",
+        "a": "Úszás, kerékpár, futás"
+      },
+      {
+        "q": "Melyik sportágban nyert 2012-ben Londonban olimpiai aranyat Risztov Éva?",
+        "a": "Nyíltvízi úszás"
+      },
+      {
+        "q": "Melyik magyar labdarúgó beceneve volt Döme?",
+        "a": "Détári Lajos"
+      },
+      {
+        "q": "Melyik portugál futballista érte el 2024-ben elsőként a 900 hivatalos karriergólt?",
+        "a": "Cristiano Ronaldo"
+      },
+      {
+        "q": "Melyik vívónőnk nyert 2016-ban Rióban egyéni olimpiai aranyat párbajtőrben?",
+        "a": "Szász Emese"
+      },
+      {
+        "q": "Melyik magyar sakkozó teljesítette 2010-ben 13 évesen a nagymesteri normát?",
+        "a": "Rapport Richárd"
+      },
+      {
+        "q": "Melyik válogatott nyerte meg a 2026-os észak-amerikai labdarúgó-világbajnokságot?",
+        "a": "Spanyolország"
+      },
+      {
+        "q": "Melyik spanyol futballista gólja döntötte el a 2010-es vb-döntőt Hollandia ellen?",
+        "a": "Andrés Iniesta"
+      },
+      {
+        "q": "Melyik amerikai nagyváros ad otthont a 2028-as nyári olimpiai játékoknak?",
+        "a": "Los Angeles"
+      },
+      {
+        "q": "Ki volt a magyar férfi vízilabda-válogatott kapitánya a 2023-as vb-győzelemkor?",
+        "a": "Varga Zsolt"
+      },
+      {
+        "q": "Melyik magyar férfi teniszező jutott 2021-ben a wimbledoni negyeddöntőig?",
+        "a": "Fucsovics Márton"
+      },
+      {
+        "q": "Hány nyílból áll a dartsban a tökéletes 501-es leg befejezése?",
+        "a": "9 nyílból"
+      },
+      {
+        "q": "Melyik utcai táncstílus debütált versenyszámként a 2024-es párizsi olimpián?",
+        "a": "Breaktánc (breaking)"
+      },
+      {
+        "q": "Melyik sportágban volt élvonalbeli játékos Karinthy Ferenc író?",
+        "a": "Vízilabda"
+      },
+      {
+        "q": "Hány pont a tökéletes játék a bowlingban?",
+        "a": "300"
+      },
+      {
+        "q": "Melyik évben rendezték meg a világjárvány miatt elhalasztott 2020-as tokiói olimpiát?",
+        "a": "2021"
+      },
+      {
+        "q": "Melyik NBA-csapat nyerte meg 2024-ben rekordot jelentő 18. bajnoki címét?",
+        "a": "Boston Celtics"
+      },
+      {
+        "q": "Melyik sportágban nyert 1992-ben olimpiai aranyat Kovács Antal?",
+        "a": "Cselgáncs"
+      },
+      {
+        "q": "Mi Erdei Zsolt világbajnok ökölvívó beceneve?",
+        "a": "Madár"
+      },
+      {
+        "q": "Melyik olimpiai és világbajnok ökölvívó tagadta meg 1967-ben a katonai szolgálatot?",
+        "a": "Muhammad Ali"
+      },
+      {
+        "q": "Melyik dél-koreai város rendezte a 2018-as téli olimpiai játékokat?",
+        "a": "Phjongcshang"
+      },
+      {
+        "q": "Melyik 2011-ben Budapesten is útjára indult csapatjáték célja a kijutás 60 perc alatt?",
+        "a": "Szabadulószoba"
+      },
+      {
+        "q": "Melyik magyar játékos Portugália elleni találata lett a 2016-os Eb legszebb gólja?",
+        "a": "Gera Zoltán"
+      },
+      {
+        "q": "Melyik népszerű partijátékban kell rajzolással, mutogatással és körülírással feladványt megfejteni?",
+        "a": "Activity"
+      },
+      {
+        "q": "Melyik úszásnemben lett olimpiai bajnok Kovács Ágnes 2000-ben Sydneyben?",
+        "a": "Mellúszás"
+      },
+      {
+        "q": "Melyik magyar futballistát becézték Szőke Sziklának?",
+        "a": "Mészöly Kálmán"
+      },
+      {
+        "q": "Melyik téli sportágban csúsznak fekve, fejjel előre a jégcsatornában?",
+        "a": "Szkeleton"
+      },
+      {
+        "q": "Hány válogatott vett részt első alkalommal a 2026-os labdarúgó-világbajnokságon?",
+        "a": "48"
+      },
+      {
+        "q": "Melyik amerikai sprinter nyerte meg 2024-ben Párizsban a férfi 100 m-es síkfutást?",
+        "a": "Noah Lyles"
+      },
+      {
+        "q": "Melyik válogatott nyerte a 2024-es labdarúgó Copa Américát?",
+        "a": "Argentína"
+      },
+      {
+        "q": "Melyik főváros adott otthont 2024 szeptemberében a 45. FIDE Sakkolimpiának?",
+        "a": "Budapest"
+      },
+      {
+        "q": "Hány méterről lövik a büntetőt a modern vízilabdában?",
+        "a": "5 méterről"
+      },
+      {
+        "q": "Melyik sportág bajnoki döntője a Super Bowl?",
+        "a": "Amerikai futball"
+      },
+      {
+        "q": "Melyik népszerű társasjátékban építenek a játékosok színes vasútvonalakat városok között?",
+        "a": "Ticket to Ride"
+      },
+      {
+        "q": "Melyik az utolsó úszásnem a 4x100 méteres vegyes váltóban?",
+        "a": "Gyorsúszás"
+      },
+      {
+        "q": "Melyik jamaicai sprinter futotta 2009-ben Berlinben a 9,58-as 100 m-es világcsúcsot?",
+        "a": "Usain Bolt"
+      },
+      {
+        "q": "Hogy nevezik a pókerben a legerősebb kezet (azonos színű 10-J-Q-K-A)?",
+        "a": "Royal flush"
+      },
+      {
+        "q": "Melyik háromszoros olimpiai bajnok magyar vízilabdázó játszott 1996-tól 2012-ig öt olimpián?",
+        "a": "Kásás Tamás"
+      },
+      {
+        "q": "Hány érmet szerzett összesen Magyarország a 2020-as (2021-es) tokiói olimpián?",
+        "a": "20"
+      },
+      {
+        "q": "Melyik sportágban nyert világbajnokságot az 1970-es években a Jónyer-Klampár páros?",
+        "a": "Asztalitenisz"
+      },
+      {
+        "q": "Melyik japán városban lett negyedszer férfi vízilabda-világbajnok Magyarország 2023-ban?",
+        "a": "Fukuoka"
+      },
+      {
+        "q": "Melyik a legrégebbi, 1897 óta évente megrendezett városi maraton?",
+        "a": "Bostoni maraton"
+      },
+      {
+        "q": "Melyik német F1-pilóta nyert négy világbajnoki címet zsinórban 2010 és 2013 között?",
+        "a": "Sebastian Vettel"
+      }
+    ]
+  },
+  {
+    "name": "Földrajz 1",
+    "master": 2,
+    "sub": "Földrajz",
+    "questions": [
+      {
+        "q": "Melyik zalai város közelében található a világhírű, természetes gyógyvizű Hévízi-tó?",
+        "a": "Keszthely"
+      },
+      {
+        "q": "Melyik városban áll a 2010-ben átadott, 828 m-es Burdzs Kalifa?",
+        "a": "Dubaj"
+      },
+      {
+        "q": "Melyik európai országhoz tartozik önkormányzó területként Grönland?",
+        "a": "Dánia"
+      },
+      {
+        "q": "Kiről nevezték el a 2024-ben átadott Kalocsa-Paks Duna-hidat?",
+        "a": "Tomori Pál"
+      },
+      {
+        "q": "Melyik budapesti hegy tetején áll a Citadella?",
+        "a": "Gellért-hegy"
+      },
+      {
+        "q": "Melyik svájci alagút lett 2016-ban a világ leghosszabb vasúti alagútja?",
+        "a": "Gotthárd-bázisalagút"
+      },
+      {
+        "q": "Melyik ország csatlakozott 2026. január 1-jén az eurózónához?",
+        "a": "Bulgária"
+      },
+      {
+        "q": "Melyik norvég város híres márvány operaházának ferde tetejére a látogatók is felsétálhatnak?",
+        "a": "Oslo"
+      },
+      {
+        "q": "Melyik főúri család épített világhírű kastélyt Fertődön?",
+        "a": "Esterházy"
+      },
+      {
+        "q": "Melyik évtől hívják hivatalosan újra vármegyének a megyéket?",
+        "a": "2023"
+      },
+      {
+        "q": "Melyik magyar borvidék került 2002-ben a világörökség listájára?",
+        "a": "Tokaji borvidék"
+      },
+      {
+        "q": "Melyik afrikai szigetország híres a csak ott őshonos makikról és a majomkenyérfák fasoráról?",
+        "a": "Madagaszkár"
+      },
+      {
+        "q": "Melyik hegycsúcs Afrika legmagasabb pontja, Tanzániában?",
+        "a": "Kilimandzsáró"
+      },
+      {
+        "q": "Melyik ázsiai nagyváros rendezte 2025-ben az Expo világkiállítást?",
+        "a": "Oszaka"
+      },
+      {
+        "q": "Melyik északi ország lett 2023-ban a NATO 31. tagállama?",
+        "a": "Finnország"
+      },
+      {
+        "q": "Melyik magyar várost nevezik a \"vizek városának\"?",
+        "a": "Tata"
+      },
+      {
+        "q": "Mi Albánia hivatalos pénzneme?",
+        "a": "Lek"
+      },
+      {
+        "q": "Melyik tengerszoros választja el Európát Afrikától nyugaton?",
+        "a": "Gibraltári-szoros"
+      },
+      {
+        "q": "Melyik magyar hegység legmagasabb csúcsa a Csóványos?",
+        "a": "Börzsöny"
+      },
+      {
+        "q": "Melyik két ország osztozik az Ibériai-félsziget túlnyomó részén?",
+        "a": "Spanyolország és Portugália"
+      },
+      {
+        "q": "Melyik szomszédunk vezette be 2023-ban az eurót a kuna helyett?",
+        "a": "Horvátország"
+      },
+      {
+        "q": "Mi Kanada fővárosa?",
+        "a": "Ottawa"
+      },
+      {
+        "q": "Melyik olasz szigeten emelkedik Európa legmagasabb aktív vulkánja?",
+        "a": "Szicília"
+      },
+      {
+        "q": "Melyik városban található a világhírű Uffizi képtár?",
+        "a": "Firenze"
+      },
+      {
+        "q": "Melyik a Föld legmélyebb édesvizű tava?",
+        "a": "Bajkál-tó"
+      },
+      {
+        "q": "Melyik lengyel város királyi vára a Wawel?",
+        "a": "Krakkó"
+      },
+      {
+        "q": "Melyik országban született a 2025-ben megválasztott XIV. Leó pápa?",
+        "a": "Egyesült Államok"
+      },
+      {
+        "q": "Ki tervezte a 2022-ben megnyílt budapesti Magyar Zene Házát?",
+        "a": "Sou Fujimoto"
+      },
+      {
+        "q": "Hol ömlik a Maros a Tiszába?",
+        "a": "Szeged"
+      },
+      {
+        "q": "Hol áll a híres kilenclyukú híd?",
+        "a": "Hortobágy"
+      },
+      {
+        "q": "Melyik országban láthatók a sziklára épült Meteóra-kolostorok?",
+        "a": "Görögország"
+      },
+      {
+        "q": "Melyik dél-amerikai ország kapta nevét az Egyenlítőről?",
+        "a": "Ecuador"
+      },
+      {
+        "q": "Melyik folyó vezeti le a Balaton vízfeleslegét?",
+        "a": "Sió"
+      },
+      {
+        "q": "Melyik izlandi vulkán bénította meg 2010-ben Európa légiforgalmát?",
+        "a": "Eyjafjallajökull"
+      },
+      {
+        "q": "Melyik magyar város volt 2023-ban Európa Kulturális Fővárosa?",
+        "a": "Veszprém"
+      },
+      {
+        "q": "Melyik afrikai országban született Elon Musk, a SpaceX alapítója?",
+        "a": "Dél-afrikai Köztársaság"
+      },
+      {
+        "q": "Melyik olasz város világhírű hídja a Rialto-híd?",
+        "a": "Velence"
+      },
+      {
+        "q": "Melyik város híres várnegyede a Hradzsin?",
+        "a": "Prága"
+      },
+      {
+        "q": "Melyik dunántúli tanúhegy borvidékének híres fajtája a juhfark?",
+        "a": "Somló"
+      },
+      {
+        "q": "Melyik a Duna egyetlen nagy bal oldali mellékfolyója itthon?",
+        "a": "Ipoly"
+      },
+      {
+        "q": "Melyik ország nemzeti madara a röpképtelen kivi?",
+        "a": "Új-Zéland"
+      },
+      {
+        "q": "Melyik magyar városban harangoznak délelőtt 11 órakor is?",
+        "a": "Kőszeg"
+      },
+      {
+        "q": "Melyik folyó partján fekszik Zágráb?",
+        "a": "Száva"
+      },
+      {
+        "q": "Melyik 2011-ben függetlenné vált afrikai állam a Föld legfiatalabbja?",
+        "a": "Dél-Szudán"
+      },
+      {
+        "q": "Melyik tengerszoros választja el Európát Ázsiától Isztambulnál?",
+        "a": "Boszporusz"
+      },
+      {
+        "q": "Melyik toronyház lett 2022-ben hazánk első felhőkarcolója?",
+        "a": "MOL Campus"
+      },
+      {
+        "q": "Mi volt Tajvan régi, portugál eredetű neve?",
+        "a": "Formosa"
+      },
+      {
+        "q": "Melyik városunkat nevezik \"kálvinista Rómának\"?",
+        "a": "Debrecen"
+      },
+      {
+        "q": "Melyik magyar kutató készítette el az első tibeti-angol szótárt?",
+        "a": "Kőrösi Csoma Sándor"
+      },
+      {
+        "q": "Melyik svájci városban van a Nemzetközi Vöröskereszt székhelye?",
+        "a": "Genf"
+      }
+    ]
+  },
+  {
+    "name": "Földrajz 2",
+    "master": 2,
+    "sub": "Földrajz",
+    "questions": [
+      {
+        "q": "Melyik holland városban működik a Nemzetközi Bíróság?",
+        "a": "Hága"
+      },
+      {
+        "q": "Melyik folyó torkolatánál fekszik Lisszabon?",
+        "a": "Tejo"
+      },
+      {
+        "q": "Melyik német kikötőváros 2017-ben megnyílt koncertterme az Elbphilharmonie?",
+        "a": "Hamburg"
+      },
+      {
+        "q": "Melyik város jelképe a Kis hableány bronzszobra?",
+        "a": "Koppenhága"
+      },
+      {
+        "q": "Melyik svéd klímaaktivista indította 2018-ban a pénteki iskolasztrájkot?",
+        "a": "Greta Thunberg"
+      },
+      {
+        "q": "Melyik városban áll az 1958-as világkiállításra épült Atomium?",
+        "a": "Brüsszel"
+      },
+      {
+        "q": "Hol található a világ legnagyobb fürödhető természetes termáltava?",
+        "a": "Hévíz"
+      },
+      {
+        "q": "Melyik budapesti metróvonalat adták át 2014-ben Kelenföld és a Keleti közt?",
+        "a": "M4-es metró"
+      },
+      {
+        "q": "Melyik spanyol város világhírű mór palotaegyüttese az Alhambra?",
+        "a": "Granada"
+      },
+      {
+        "q": "Melyik magyar sivatagkutató ihlette Az angol beteg főhősét?",
+        "a": "Almásy László"
+      },
+      {
+        "q": "Melyik magyar borvidék vulkanikus tanúhegyei emelkednek a Balaton északi partján?",
+        "a": "Badacsony (Badacsonyi borvidék)"
+      },
+      {
+        "q": "Melyik spanyol város híres futurisztikus kulturális negyede a Művészetek és Tudományok Városa?",
+        "a": "Valencia"
+      },
+      {
+        "q": "Melyik hazánk legnagyobb területű borvidéke az Alföldön?",
+        "a": "Kunsági borvidék"
+      },
+      {
+        "q": "Melyik ázsiai ország előzte meg 2023-ban Kínát népességben?",
+        "a": "India"
+      },
+      {
+        "q": "Melyik országot nevezik az \"ezer tó országának\"?",
+        "a": "Finnország"
+      },
+      {
+        "q": "Melyik magyar várost nevezik a \"Hűség városának\"?",
+        "a": "Sopron"
+      },
+      {
+        "q": "Melyik országban található a sziklába vájt Petra romvárosa?",
+        "a": "Jordánia"
+      },
+      {
+        "q": "Melyik Tisza-tavi településen nyílt meg 2012-ben Közép-Európa legnagyobb édesvízi akváriuma, az Ökocentrum?",
+        "a": "Poroszló"
+      },
+      {
+        "q": "Melyik népcsoport hímzéséről és viseletéről híres Mezőkövesd?",
+        "a": "Matyók"
+      },
+      {
+        "q": "Melyik folyó a Balaton legnagyobb vízhozamú táplálója?",
+        "a": "Zala"
+      },
+      {
+        "q": "Melyik német város híres barokk palotaegyüttese a Zwinger?",
+        "a": "Drezda"
+      },
+      {
+        "q": "Melyik ország lépett ki 2020-ban elsőként az Európai Unióból?",
+        "a": "Egyesült Királyság"
+      },
+      {
+        "q": "Melyik magyar várost nevezték \"Bodrog-parti Athénnak\"?",
+        "a": "Sárospatak"
+      },
+      {
+        "q": "Melyik olasz város fekszik a Vezúv lábánál?",
+        "a": "Nápoly"
+      },
+      {
+        "q": "Melyik két ország között húzódik a 38. szélességi kör határa?",
+        "a": "Észak- és Dél-Korea"
+      },
+      {
+        "q": "Melyik közel-keleti ország zászlaján látható zöld cédrusfa?",
+        "a": "Libanon"
+      },
+      {
+        "q": "Melyik két ország határán zúdul le a Viktória-vízesés?",
+        "a": "Zambia és Zimbabwe"
+      },
+      {
+        "q": "Melyik városban nyílt meg 2024-ben a 700 m-es Nemzeti Összetartozás Hídja?",
+        "a": "Sátoraljaújhely"
+      },
+      {
+        "q": "Melyik magyar város volt 2010-ben Európa Kulturális Fővárosa?",
+        "a": "Pécs"
+      },
+      {
+        "q": "Melyik folyó vájta ki az arizonai Grand Canyont?",
+        "a": "Colorado"
+      },
+      {
+        "q": "Melyik orosz kikötőváros a transzszibériai vasút keleti vége?",
+        "a": "Vlagyivosztok"
+      },
+      {
+        "q": "Melyik európai városban van az OPEC székhelye 1965 óta?",
+        "a": "Bécs"
+      },
+      {
+        "q": "Melyik óceán közepén fekszik a Húsvét-sziget?",
+        "a": "Csendes-óceán"
+      },
+      {
+        "q": "Melyik magyar városban nyílt meg 2012-ben a Mercedes-Benz gyára?",
+        "a": "Kecskemét"
+      },
+      {
+        "q": "Melyik városunkban áll Magyarország legnagyobb temploma?",
+        "a": "Esztergom"
+      },
+      {
+        "q": "Melyik Görögország legnagyobb területű szigete?",
+        "a": "Kréta"
+      },
+      {
+        "q": "Melyik magyar falu került fel az UNESCO világörökségi listájára?",
+        "a": "Hollókő"
+      },
+      {
+        "q": "Melyik közép-ázsiai fővárost hívták 2019 és 2022 között Nur-Sultannak?",
+        "a": "Asztana"
+      },
+      {
+        "q": "Melyik szomszédunk lett 2025. január 1-jétől teljes schengeni tag?",
+        "a": "Románia"
+      },
+      {
+        "q": "Melyik dél-amerikai országból származott a 2013-ban választott Ferenc pápa?",
+        "a": "Argentína"
+      },
+      {
+        "q": "Melyik magyar vármegyében húzódik a Kőröshegyi völgyhíd?",
+        "a": "Somogy"
+      },
+      {
+        "q": "Melyik szerzetesrendhez tartozik a Pannonhalmi Főapátság?",
+        "a": "Bencés rend"
+      },
+      {
+        "q": "Melyik városban nyílt meg 2010-ben a Marina Bay Sands szálloda?",
+        "a": "Szingapúr"
+      },
+      {
+        "q": "Melyik magyar barlang nyílik Aggteleken, a világörökség részeként?",
+        "a": "Baradla-barlang"
+      },
+      {
+        "q": "Melyik városban avatták fel 2012-ben a The Shard felhőkarcolót?",
+        "a": "London"
+      },
+      {
+        "q": "Melyik magyar városban működik hazánk egyetlen atomerőműve?",
+        "a": "Paks"
+      },
+      {
+        "q": "Melyik kanári-szigeten tört ki 2021-ben a Cumbre Vieja vulkán?",
+        "a": "La Palma"
+      },
+      {
+        "q": "Melyik délkelet-ázsiai ország korábbi neve volt Burma?",
+        "a": "Mianmar"
+      },
+      {
+        "q": "Melyik görög szigetcsoport gyöngyszeme a vulkáni Szantorini?",
+        "a": "Kükládok"
+      },
+      {
+        "q": "Melyik skandináv ország lett 2024-ben a NATO 32. tagállama?",
+        "a": "Svédország"
+      }
+    ]
+  },
+  {
+    "name": "Földrajz 3",
+    "master": 2,
+    "sub": "Földrajz",
+    "questions": [
+      {
+        "q": "Melyik magyar utazóról neveztek el vulkánt Kenyában?",
+        "a": "Teleki Sámuel"
+      },
+      {
+        "q": "Melyik városban található a világhírű Scala operaház?",
+        "a": "Milánó"
+      },
+      {
+        "q": "Kiről nevezték el 2011-ben a budapesti Ferihegyi repülőteret?",
+        "a": "Liszt Ferenc"
+      },
+      {
+        "q": "Melyik két ország osztozik a világörökségi Fertő-tavon?",
+        "a": "Magyarország és Ausztria"
+      },
+      {
+        "q": "Melyik ország őslakói a maorik, akik a hakát járják?",
+        "a": "Új-Zéland"
+      },
+      {
+        "q": "Melyik mediterrán szigetország zászlaján látható az ország térképe?",
+        "a": "Ciprus"
+      },
+      {
+        "q": "Melyik a legfiatalabb, 2002-ben alapított magyar nemzeti park?",
+        "a": "Őrségi Nemzeti Park"
+      },
+      {
+        "q": "Melyik a legnagyobb területű magyar vármegye?",
+        "a": "Bács-Kiskun"
+      },
+      {
+        "q": "Melyik magyar építész tervezte a 2012-ben nyílt makói Hagymatikumot?",
+        "a": "Makovecz Imre"
+      },
+      {
+        "q": "Melyik városunkban látható a Csontváry Múzeum?",
+        "a": "Pécs"
+      },
+      {
+        "q": "Hol látható a Nemzeti Történelmi Emlékpark és a Feszty-körkép?",
+        "a": "Ópusztaszer"
+      },
+      {
+        "q": "Melyik szigetország fővárosa Reykjavík, a világ legészakibbja?",
+        "a": "Izland"
+      },
+      {
+        "q": "Melyik balatoni város sétánya őrzi Rabindranath Tagore emlékét?",
+        "a": "Balatonfüred"
+      },
+      {
+        "q": "Melyik országban található a Machu Picchu inka romváros?",
+        "a": "Peru"
+      },
+      {
+        "q": "Melyik délkelet-ázsiai ország épít új fővárost Nusantara néven?",
+        "a": "Indonézia"
+      },
+      {
+        "q": "Melyik hegységben fekszik Andorra törpeállama?",
+        "a": "Pireneusok"
+      },
+      {
+        "q": "Melyik ország csatlakozott 2013-ban 28. tagként az Európai Unióhoz?",
+        "a": "Horvátország"
+      },
+      {
+        "q": "Melyik magyar nagyvárosban nyílt meg 2025-ben a BMW új gyára?",
+        "a": "Debrecen"
+      },
+      {
+        "q": "Melyik folyó torkolatánál fekszik Szentpétervár?",
+        "a": "Néva"
+      },
+      {
+        "q": "Melyik olasz város nevéből ered a \"T\" a FIAT autógyár nevében?",
+        "a": "Torino"
+      },
+      {
+        "q": "Melyik hegység választja el hagyományosan Európát Ázsiától?",
+        "a": "Urál"
+      },
+      {
+        "q": "Melyik két olasz város rendezte 2026 februárjában a téli olimpiát?",
+        "a": "Milánó és Cortina d'Ampezzo"
+      },
+      {
+        "q": "Melyik balti állam vezette be 2015-ben utolsóként közülük az eurót?",
+        "a": "Litvánia"
+      },
+      {
+        "q": "Melyik településen jelölték ki Magyarország földrajzi középpontját?",
+        "a": "Pusztavacs"
+      },
+      {
+        "q": "Melyik város fölött magasodik a Cukorsüveg-hegy?",
+        "a": "Rio de Janeiro"
+      },
+      {
+        "q": "Melyik amerikai városban van az Amazon alapítási helye és központja?",
+        "a": "Seattle"
+      },
+      {
+        "q": "Melyik 2014-es New York-i torony a nyugati félteke legmagasabbja?",
+        "a": "One World Trade Center"
+      },
+      {
+        "q": "Melyik spanyol városban tartják évente a híres bikafuttatást?",
+        "a": "Pamplona"
+      },
+      {
+        "q": "Melyik országból származik Malála Júszafzai, a 2014-es Nobel-békedíjas?",
+        "a": "Pakisztán"
+      },
+      {
+        "q": "Melyik osztrák ugrott ki 2012-ben 39 km-ről a sztratoszférából?",
+        "a": "Felix Baumgartner"
+      },
+      {
+        "q": "Hová torkollik Európa leghosszabb folyója, a Volga?",
+        "a": "Kaszpi-tenger"
+      },
+      {
+        "q": "Melyik egykori császárváros Japán ősi szentélyeinek fő központja?",
+        "a": "Kiotó"
+      },
+      {
+        "q": "Melyik arab városban nyílt meg 2017-ben a Louvre külföldi múzeuma?",
+        "a": "Abu-Dzabi"
+      },
+      {
+        "q": "Melyik Békés vármegyei városban született Krasznahorkai László?",
+        "a": "Gyula"
+      },
+      {
+        "q": "Melyik budapesti teret nevezték át 2011-ben Moszkva térről?",
+        "a": "Széll Kálmán tér"
+      },
+      {
+        "q": "Melyik főúri család építtette a gödöllői királyi kastélyt?",
+        "a": "Grassalkovich"
+      },
+      {
+        "q": "Melyik magyar folyó mentén fekszik a festői Szentendre és Visegrád is?",
+        "a": "Duna (Dunakanyar)"
+      },
+      {
+        "q": "Melyik brit természetfilmes ünnepelte 2026-ban a 100. születésnapját?",
+        "a": "David Attenborough"
+      },
+      {
+        "q": "Melyik tenger mossa egyszerre Horvátország és Olaszország partjait?",
+        "a": "Adriai-tenger"
+      },
+      {
+        "q": "Melyik szomszédos országgal van hazánk leghosszabb határa?",
+        "a": "Szlovákia"
+      },
+      {
+        "q": "Hány hivatalos borvidéke van Magyarországnak?",
+        "a": "22"
+      },
+      {
+        "q": "Melyik ország kérte 2022-ben az ENSZ-től a Türkiye név használatát?",
+        "a": "Törökország"
+      },
+      {
+        "q": "Mi Svájc szövetségi fővárosa?",
+        "a": "Bern"
+      },
+      {
+        "q": "Melyik budapesti híd budai oldalán áll a 0. kilométerkő?",
+        "a": "Lánchíd"
+      },
+      {
+        "q": "Melyik budapesti parkban nyílt meg 2022-ben az új Néprajzi Múzeum?",
+        "a": "Városliget"
+      },
+      {
+        "q": "Melyik Afrika legnagyobb területű országa?",
+        "a": "Algéria"
+      },
+      {
+        "q": "Melyik délkelet-ázsiai ország fővárosa Kuala Lumpur?",
+        "a": "Malajzia"
+      },
+      {
+        "q": "Melyik ország fővárosa Rabat?",
+        "a": "Marokkó"
+      },
+      {
+        "q": "Melyik metropolisz korábbi neve volt Új-Amszterdam?",
+        "a": "New York"
+      },
+      {
+        "q": "Melyik magyar város római kori neve volt Savaria?",
+        "a": "Szombathely"
+      }
+    ]
+  },
+  {
+    "name": "Földrajz 4",
+    "master": 2,
+    "sub": "Földrajz",
+    "questions": [
+      {
+        "q": "Mi volt 2011-ig a budapesti Rákóczi híd neve?",
+        "a": "Lágymányosi híd"
+      },
+      {
+        "q": "Melyik magyar városban őrzik a Lehel kürtjeként ismert műkincset?",
+        "a": "Jászberény"
+      },
+      {
+        "q": "Melyik két ország határán fekszik a magashegyi Titicaca-tó?",
+        "a": "Peru és Bolívia"
+      },
+      {
+        "q": "Melyik országhoz tartozik Napóleon szülőszigete, Korzika?",
+        "a": "Franciaország"
+      },
+      {
+        "q": "Melyik országban emelkedik Dél-Amerika legmagasabb csúcsa, az Aconcagua?",
+        "a": "Argentína"
+      },
+      {
+        "q": "Melyik szingapúri reptéren zúdul alá a 2019-es Jewel beltéri vízesés?",
+        "a": "Changi repülőtér"
+      },
+      {
+        "q": "Melyik ország fővárosa Addisz-Abeba?",
+        "a": "Etiópia"
+      },
+      {
+        "q": "Melyik kairói-gízai szupermúzeum nyílt meg teljesen 2025 novemberében?",
+        "a": "Nagy Egyiptomi Múzeum"
+      },
+      {
+        "q": "Melyik Dunakanyar-beli városban áll a Salamon-torony?",
+        "a": "Visegrád"
+      },
+      {
+        "q": "Melyik tó partján nyílt meg 2012-ben a poroszlói Ökocentrum?",
+        "a": "Tisza-tó"
+      },
+      {
+        "q": "Melyik Európa legkisebb szigetállama?",
+        "a": "Málta"
+      },
+      {
+        "q": "Hol található Magyarországon a Fűszerpaprika Múzeum?",
+        "a": "Kalocsa"
+      },
+      {
+        "q": "Melyik horvát népcsoporthoz kötődik a mohácsi busójárás?",
+        "a": "Sokácok"
+      },
+      {
+        "q": "Mi Brazília fővárosa?",
+        "a": "Brasília"
+      },
+      {
+        "q": "Melyik kontinensen fekszik a Góbi-sivatag?",
+        "a": "Ázsia"
+      },
+      {
+        "q": "Melyik folyó partján fekszik Bagdad?",
+        "a": "Tigris"
+      },
+      {
+        "q": "Melyik magyar faluban található hazánk magasságmérési főalappontja?",
+        "a": "Nadap"
+      },
+      {
+        "q": "Hol ömlik a Bodrog a Tiszába?",
+        "a": "Tokaj"
+      },
+      {
+        "q": "Melyik német város volt a Hanza-szövetség \"királynője\"?",
+        "a": "Lübeck"
+      },
+      {
+        "q": "Melyik ország fővárosa Montevideo?",
+        "a": "Uruguay"
+      },
+      {
+        "q": "Melyik dalmát várost kötötte össze a szárazfölddel a Peljesac-híd?",
+        "a": "Dubrovnik"
+      },
+      {
+        "q": "Melyik arab ország rendezte 2022-ben az első közel-keleti foci-vb-t?",
+        "a": "Katar"
+      },
+      {
+        "q": "Melyik város modern művészeti központja a Pompidou központ?",
+        "a": "Párizs"
+      },
+      {
+        "q": "Melyik városban írták alá 1945-ben az ENSZ alapokmányát?",
+        "a": "San Francisco"
+      },
+      {
+        "q": "Melyik budapesti kerületben áll a 2022-ben átadott MOL Campus?",
+        "a": "XI. kerület (Újbuda)"
+      },
+      {
+        "q": "Melyik dél-dunántúli borvidékünk a magyar vörösbor fellegvára?",
+        "a": "Villányi borvidék"
+      },
+      {
+        "q": "Melyik katalán építész halálának 100. évfordulóját ünnepelték 2026-ban?",
+        "a": "Antoni Gaudí"
+      },
+      {
+        "q": "Melyik kontinens déli csücskénél húzódik a Magellán-szoros?",
+        "a": "Dél-Amerika"
+      },
+      {
+        "q": "Melyik magyar város római kori neve volt Arrabona?",
+        "a": "Győr"
+      },
+      {
+        "q": "Mi az osztrák-magyar határon álló, a Dunántúl legmagasabb csúcsa?",
+        "a": "Írott-kő"
+      },
+      {
+        "q": "Melyik országban adták át 2025-ben a világ legmagasabb, 626 m magas hídját?",
+        "a": "Kína"
+      },
+      {
+        "q": "Melyik dunántúli városban látható a királysírokat rejtő Romkert?",
+        "a": "Székesfehérvár"
+      },
+      {
+        "q": "Melyik történelmi vármegye nevével bővült Csongrád megye 2020-ban?",
+        "a": "Csanád"
+      },
+      {
+        "q": "Melyik izlandi félszigeten tört ki 2023 vége óta többször is látványosan a vulkán Grindavík mellett?",
+        "a": "Reykjanes-félsziget"
+      },
+      {
+        "q": "Melyik két országot választja el a La Manche csatorna?",
+        "a": "Egyesült Királyság és Franciaország"
+      },
+      {
+        "q": "Melyik hegységben ered a Duna forráspatakja, a Breg?",
+        "a": "Fekete-erdő"
+      },
+      {
+        "q": "Melyik folyó alkotja az USA és Mexikó határának nagy részét?",
+        "a": "Rio Grande"
+      },
+      {
+        "q": "Melyik Budapest legmagasabb hegye, ahol az Erzsébet-kilátó áll?",
+        "a": "János-hegy"
+      },
+      {
+        "q": "Melyik 2018-ban átnevezett afrikai királyság régi neve Szváziföld?",
+        "a": "Eswatini"
+      },
+      {
+        "q": "Melyik országban található a híres Angkorvat templomegyüttes?",
+        "a": "Kambodzsa"
+      },
+      {
+        "q": "Melyik ország adja a világ kávétermelésének legnagyobb részét?",
+        "a": "Brazília"
+      },
+      {
+        "q": "Melyik szaúd-arábiai futurisztikus, egyenes vonalú okosváros-projekt neve jelenti magyarul azt: A Vonal?",
+        "a": "The Line (NEOM)"
+      },
+      {
+        "q": "Melyik dél-amerikai országban terül el a világ legnagyobb sómezője, a Salar de Uyuni?",
+        "a": "Bolívia"
+      },
+      {
+        "q": "Melyik közép-amerikai csatornát bővítették ki új zsilipekkel 2016-ban?",
+        "a": "Panama-csatorna"
+      },
+      {
+        "q": "Melyik Fejér vármegyei városban született Krausz Ferenc Nobel-díjas?",
+        "a": "Mór"
+      },
+      {
+        "q": "Hány nemzeti park működik Magyarországon?",
+        "a": "10"
+      },
+      {
+        "q": "Melyik két országot köti össze a 2020-ban átadott Monostori híd?",
+        "a": "Magyarország és Szlovákia"
+      },
+      {
+        "q": "Melyik a legkisebb területű magyar vármegye?",
+        "a": "Komárom-Esztergom"
+      },
+      {
+        "q": "Melyik országban áll a világ második legmagasabb épülete, a Merdeka 118?",
+        "a": "Malajzia"
+      },
+      {
+        "q": "Melyik olasz sziget híres látványossága a Kék-barlang?",
+        "a": "Capri"
+      }
+    ]
+  },
+  {
+    "name": "Történelem 1",
+    "master": 3,
+    "sub": "Történelem",
+    "questions": [
+      {
+        "q": "Melyik múzeumból szállították át 2000. január 1-jén a Szent Koronát a Parlamentbe?",
+        "a": "Magyar Nemzeti Múzeum"
+      },
+      {
+        "q": "Melyik amerikai tengerkutató találta meg 1985-ben az óceán mélyén a Titanic roncsát?",
+        "a": "Robert Ballard"
+      },
+      {
+        "q": "Melyik ázsiai országot tartották uralmuk alatt a vörös khmerek az 1970-es években?",
+        "a": "Kambodzsa"
+      },
+      {
+        "q": "Melyik dunántúli város timföldgyárából ömlött ki 2010 októberében a vörösiszap?",
+        "a": "Ajka"
+      },
+      {
+        "q": "Ki követte közvetlenül Szent Lászlót a magyar trónon 1095-ben?",
+        "a": "Könyves Kálmán"
+      },
+      {
+        "q": "Mi volt a neve a Rosetta szonda leszállóegységének, amely 2014-ben üstökösön landolt?",
+        "a": "Philae"
+      },
+      {
+        "q": "Melyik év novemberében omlott le a hidegháború jelképe, a berlini fal?",
+        "a": "1989"
+      },
+      {
+        "q": "Melyik évben vezették be készpénzként az eurót 12 európai országban?",
+        "a": "2002"
+      },
+      {
+        "q": "Melyik bárót nevezték \"árvízi hajósnak\" az 1838-as pesti árvíz után?",
+        "a": "Wesselényi Miklóst"
+      },
+      {
+        "q": "Melyik két évben töltötte be Magyarország az EU Tanácsának soros elnökségét?",
+        "a": "2011 és 2024"
+      },
+      {
+        "q": "Hogyan nevezték az 1794-ben leleplezett, Martinovics vezette összeesküvőket?",
+        "a": "Magyar jakobinusok"
+      },
+      {
+        "q": "Melyik 2011-es japán atomerőmű-balesetet okozta földrengés és szökőár?",
+        "a": "Fukusima"
+      },
+      {
+        "q": "Melyik birodalmat osztotta három részre a 843-as verduni szerződés?",
+        "a": "Frank Birodalom"
+      },
+      {
+        "q": "Melyik NASA-űrszonda repült el 2015 júliusában elsőként a Plútó közvetlen közelében?",
+        "a": "New Horizons"
+      },
+      {
+        "q": "Melyik év januárjában lépett ki hivatalosan az Egyesült Királyság az EU-ból (Brexit)?",
+        "a": "2020"
+      },
+      {
+        "q": "Ki volt az egri vár védőinek kapitánya az 1552-es török ostrom idején?",
+        "a": "Dobó István"
+      },
+      {
+        "q": "Melyik városban írták alá 1949. április 4-én a NATO-t megalapító szerződést?",
+        "a": "Washingtonban"
+      },
+      {
+        "q": "Ki mondta el 1963-ban Washingtonban a híres \"Van egy álmom\" beszédet?",
+        "a": "Martin Luther King"
+      },
+      {
+        "q": "Milyen néven híresült el az 1947-es elcsalt magyar parlamenti választás?",
+        "a": "Kékcédulás választás"
+      },
+      {
+        "q": "Melyik skandináv ország kollaboráns kormányfője volt a II. világháborúban Vidkun Quisling?",
+        "a": "Norvégia"
+      },
+      {
+        "q": "Ki volt a rendszerváltást közvetlenül megelőző magyar kormány miniszterelnöke?",
+        "a": "Németh Miklós"
+      },
+      {
+        "q": "Melyik spártai király védte 300 harcosával a Thermopülai-szorost a perzsák ellen?",
+        "a": "Leónidasz"
+      },
+      {
+        "q": "Melyik ország ajándékozta 1886-ban a New York-i Szabadság-szobrot az USA-nak?",
+        "a": "Franciaország"
+      },
+      {
+        "q": "Melyik francia városban székeltek a pápák a 14. századi \"fogságuk\" alatt?",
+        "a": "Avignon"
+      },
+      {
+        "q": "Mi volt a neve a hajónak, amely 1620-ban az első zarándokokat Amerikába vitte?",
+        "a": "Mayflower"
+      },
+      {
+        "q": "Melyik francia fürdőváros lett 1940-től a németbarát bábállam székhelye?",
+        "a": "Vichy"
+      },
+      {
+        "q": "Melyik amerikai befektetési bank 2008. szeptemberi csődje indította el a pénzügyi pánikot?",
+        "a": "Lehman Brothers"
+      },
+      {
+        "q": "Mi volt a neve az utolsó szovjet katonának, aki 1991-ben elhagyta Magyarországot?",
+        "a": "Viktor Silov"
+      },
+      {
+        "q": "Melyik Árpád-házi királyunk alapította 1055-ben a tihanyi bencés apátságot?",
+        "a": "I. András"
+      },
+      {
+        "q": "Ki volt Kőszeg várának kapitánya az 1532-es török ostrom idején?",
+        "a": "Jurisics Miklós"
+      },
+      {
+        "q": "Mi volt az eredeti, hollywoodi foglalkozása Ronald Reagan amerikai elnöknek?",
+        "a": "Színész"
+      },
+      {
+        "q": "Ki képviselte Nagy-Britanniát 1945 februárjában a jaltai csúcstalálkozón?",
+        "a": "Winston Churchill"
+      },
+      {
+        "q": "Milyen virágról nevezték el az 1918. októberi magyar forradalmat?",
+        "a": "Őszirózsa"
+      },
+      {
+        "q": "Melyik szuperszonikus utasszállító repülőgép tette meg utolsó kereskedelmi útját 2003-ban?",
+        "a": "Concorde"
+      },
+      {
+        "q": "Ki volt a rendszerváltás utáni Magyarország első államfője (1990-2000)?",
+        "a": "Göncz Árpád"
+      },
+      {
+        "q": "Melyik drámaíró lett 1989 végén Csehszlovákia, majd Csehország első elnöke?",
+        "a": "Václav Havel"
+      },
+      {
+        "q": "Melyik balkáni országot zárta el évtizedekre a világtól Enver Hodzsa diktatúrája?",
+        "a": "Albánia"
+      },
+      {
+        "q": "Melyik amerikai elnök mondott le 1974-ben a Watergate-botrány miatt?",
+        "a": "Richard Nixon"
+      },
+      {
+        "q": "Melyik királyunk bocsátotta ki 1351-ben az ősiség törvényét?",
+        "a": "Nagy Lajos"
+      },
+      {
+        "q": "Melyik erdélyi fejedelem telepítette le a hajdúkat 1605-1606-ban?",
+        "a": "Bocskai István"
+      },
+      {
+        "q": "Milyen állat segítségével követett el öngyilkosságot Kleopátra a hagyomány szerint?",
+        "a": "Kígyó"
+      },
+      {
+        "q": "Melyik Árpád-házi királyunk adta ki 1222-ben az Aranybullát?",
+        "a": "II. András"
+      },
+      {
+        "q": "Melyik brit régész fedezte fel 1922-ben Tutanhamon fáraó érintetlen sírját?",
+        "a": "Howard Carter"
+      },
+      {
+        "q": "Melyik 2021 karácsonyán felbocsátott űrtávcső váltotta a Hubble-t a mélyűr kutatásában?",
+        "a": "James Webb űrtávcső"
+      },
+      {
+        "q": "Mi volt a neve a Hirosimára atombombát ledobó amerikai bombázógépnek?",
+        "a": "Enola Gay"
+      },
+      {
+        "q": "Ki kiáltotta ki 1989. október 23-án az Országházból a Magyar Köztársaságot?",
+        "a": "Szűrös Mátyás"
+      },
+      {
+        "q": "Ki irányította Jugoszláviát a II. világháborútól egészen 1980-as haláláig?",
+        "a": "Josip Broz Tito"
+      },
+      {
+        "q": "Ki vezette a Pákozdnál 1848 őszén vereséget szenvedő horvát sereget?",
+        "a": "Jellasics"
+      },
+      {
+        "q": "Melyik szovjet űrhajóval repült 1980-ban az első magyar űrhajós, Farkas Bertalan?",
+        "a": "Szojuz-36"
+      },
+      {
+        "q": "Melyik pápa vezette be 1582-ben a ma is használt modern naptárreformot?",
+        "a": "XIII. Gergely"
+      }
+    ]
+  },
+  {
+    "name": "Történelem 2",
+    "master": 3,
+    "sub": "Történelem",
+    "questions": [
+      {
+        "q": "Melyik 2013-ban távozott pápa mondott le közel 600 év után elsőként a trónjáról?",
+        "a": "XVI. Benedek"
+      },
+      {
+        "q": "Melyik magyar származású szoftvermérnök járt 2007-ben és 2009-ben űrturistaként az űrben?",
+        "a": "Charles Simonyi"
+      },
+      {
+        "q": "Melyik holland városban írták alá 1992-ben az Európai Uniót megalapító szerződést?",
+        "a": "Maastricht"
+      },
+      {
+        "q": "Melyik évben vezették be a pengőt felváltó forintot Magyarországon?",
+        "a": "1946"
+      },
+      {
+        "q": "Melyik párizsi katedrális égett le 2019-ben, majd nyitott újra 2024 decemberében?",
+        "a": "Notre-Dame"
+      },
+      {
+        "q": "Ki lett az 1990-es szabad választások utáni első magyar miniszterelnök?",
+        "a": "Antall József"
+      },
+      {
+        "q": "Ki írta az 1865-ös \"Húsvéti cikket\", előkészítve a kiegyezést?",
+        "a": "Deák Ferenc"
+      },
+      {
+        "q": "Melyik 1962 októberi válság sodorta 13 napra az atomháború szélére a világot?",
+        "a": "Kubai rakétaválság"
+      },
+      {
+        "q": "Melyik német városban zajlott 1945-46-ban a náci háborús bűnösök pere?",
+        "a": "Nürnbergben"
+      },
+      {
+        "q": "Milyen intézményben, előadás közben gyilkolták meg Abraham Lincoln elnököt?",
+        "a": "Színházban"
+      },
+      {
+        "q": "Melyik 2025 májusában megválasztott pápa lett a történelem első amerikai egyházfője?",
+        "a": "XIV. Leó"
+      },
+      {
+        "q": "Milyen gúnynéven ismert Adolf Hitler 1923-as müncheni puccskísérlete?",
+        "a": "Sörpuccs"
+      },
+      {
+        "q": "Melyik Bécs melletti elmegyógyintézetben hunyt el 1860-ban Széchenyi István?",
+        "a": "Döblingben"
+      },
+      {
+        "q": "Melyik 19. századi közlekedési miniszterünket nevezték \"vasminiszternek\"?",
+        "a": "Baross Gábort"
+      },
+      {
+        "q": "Melyik mai fővárosnál zajlott 1456-ban a nándorfehérvári diadal?",
+        "a": "Belgrád"
+      },
+      {
+        "q": "Melyik strasbourgi európai szervezetbe lépett be 1990-ben első volt szocialista államként hazánk?",
+        "a": "Európa Tanács"
+      },
+      {
+        "q": "Melyik kelet-európai diktatúra hírhedt titkosrendőrsége volt a Securitate?",
+        "a": "Románia"
+      },
+      {
+        "q": "Melyik észak-afrikai országból indult ki 2010 decemberében az \"arab tavasz\"?",
+        "a": "Tunézia"
+      },
+      {
+        "q": "Melyik német kancellár vezényelte le 1990-ben a két Németország újraegyesítését?",
+        "a": "Helmut Kohl"
+      },
+      {
+        "q": "Melyik távoli atlanti szigeten halt meg száműzetésben 1821-ben Napóleon?",
+        "a": "Szent Ilona-sziget"
+      },
+      {
+        "q": "Melyik évben fejeződött be a budapesti M3-as metró több mint öt évig tartó teljes felújítása?",
+        "a": "2023-ban"
+      },
+      {
+        "q": "Melyik kelet-afrikai országban zajlott 1994 tavaszán a száz napig tartó népirtás?",
+        "a": "Ruanda"
+      },
+      {
+        "q": "Melyik városban alapították meg 1991-ben a közép-európai V3/V4 együttműködést?",
+        "a": "Visegrádon"
+      },
+      {
+        "q": "Melyik ország 1989-es békés rendszerváltását nevezték \"bársonyos forradalomnak\"?",
+        "a": "Csehszlovákia"
+      },
+      {
+        "q": "Melyik évben lépett először ember a Holdra az Apollo-11 küldetés során?",
+        "a": "1969"
+      },
+      {
+        "q": "Mi volt a neve az egyetlen hajónak, amely 1522-ben befejezte Magellán Föld körüli útját?",
+        "a": "Victoria"
+      },
+      {
+        "q": "Melyik budapesti téren volt 1989. június 16-án Nagy Imre újratemetése?",
+        "a": "Hősök tere"
+      },
+      {
+        "q": "Melyik magyar király fulladt 1526-ban a mohácsi csatánál a Csele-patakba?",
+        "a": "II. Lajos"
+      },
+      {
+        "q": "Ki volt az Egyesült Államok első afroamerikai elnöke, akit 2008-ban választottak meg?",
+        "a": "Barack Obama"
+      },
+      {
+        "q": "Milyen céllal építtette Sáh Dzsahán mogul uralkodó a 17. században a Tadzs Mahalt?",
+        "a": "Felesége síremlékéül"
+      },
+      {
+        "q": "Melyik 1939-es paktum osztotta fel titkos záradékban Kelet-Európát Hitler és Sztálin között?",
+        "a": "Molotov-Ribbentrop-paktum"
+      },
+      {
+        "q": "Melyik feltaláló és államférfi vett részt az amerikai Függetlenségi Nyilatkozat megírásában?",
+        "a": "Benjamin Franklin"
+      },
+      {
+        "q": "Melyik dél-amerikai ország elnöke volt az 1973-as puccsban elhunyt Salvador Allende?",
+        "a": "Chile"
+      },
+      {
+        "q": "Melyik német régész tárta fel az 1870-es években az ókori Trója romjait?",
+        "a": "Heinrich Schliemann"
+      },
+      {
+        "q": "Melyik uralkodónk 1764-es látogatására épült a váci diadalív?",
+        "a": "Mária Terézia"
+      },
+      {
+        "q": "Melyik két Duna-parti várost köti össze a 2001-ben újjáépített Mária Valéria híd?",
+        "a": "Esztergom és Párkány"
+      },
+      {
+        "q": "Melyik ázsiai országban lett 1960-ban Sirimavo Bandaranaike a világ első női kormányfője?",
+        "a": "Srí Lanka"
+      },
+      {
+        "q": "Melyik ókori egyiptomi polihisztor tervezte Dzsószer fáraó lépcsős piramisát?",
+        "a": "Imhotep"
+      },
+      {
+        "q": "Melyik svájci városban gyilkolták meg Erzsébet királynét (Sissit) 1898-ban?",
+        "a": "Genfben"
+      },
+      {
+        "q": "Kit szabadított ki börtönéből a pesti tömeg 1848. március 15-én?",
+        "a": "Táncsics Mihályt"
+      },
+      {
+        "q": "Melyik orosz folyó kanyarulatánál pusztult el 1943-ban a 2. magyar hadsereg?",
+        "a": "Don"
+      },
+      {
+        "q": "Melyik pekingi téren verték le erőszakkal 1989 júniusában a kínai diáktüntetéseket?",
+        "a": "Tienanmen tér"
+      },
+      {
+        "q": "Melyik szerzetes hozott hírt IV. Bélának a közelgő tatár veszedelemről?",
+        "a": "Julianus barát"
+      },
+      {
+        "q": "Melyik városban mondták ki a Habsburg-ház trónfosztását 1849 áprilisában?",
+        "a": "Debrecenben"
+      },
+      {
+        "q": "\"Canossát jár\", mondjuk a vezeklőre. Milyen itáliai építmény volt Canossa?",
+        "a": "Egy vár"
+      },
+      {
+        "q": "Milyen állatok gágogása riasztotta a legenda szerint a Capitolium védőit a gallok ellen?",
+        "a": "Szent ludak"
+      },
+      {
+        "q": "Melyik angol király adta ki 1215-ben a Magna Charta Libertatumot?",
+        "a": "Földnélküli János"
+      },
+      {
+        "q": "Melyik két EU-tagállam csatlakozott 2025. január 1-jén teljes körűen Schengenhez?",
+        "a": "Románia és Bulgária"
+      },
+      {
+        "q": "Melyik későbbi kormányfőnket akasztották fel jelképesen távollétében 1851-ben?",
+        "a": "Id. Andrássy Gyulát"
+      },
+      {
+        "q": "Melyik amerikai csendes-óceáni támaszpontot támadta meg Japán 1941 decemberében?",
+        "a": "Pearl Harbor"
+      }
+    ]
+  },
+  {
+    "name": "Történelem 3",
+    "master": 3,
+    "sub": "Történelem",
+    "questions": [
+      {
+        "q": "Ki volt Németország első női kancellárja, aki 2005 és 2021 között vezette az országot?",
+        "a": "Angela Merkel"
+      },
+      {
+        "q": "Hogyan nevezték Mátyás király félelmetes, állandó zsoldoshadseregét?",
+        "a": "Fekete sereg"
+      },
+      {
+        "q": "Mi a neve az ókori Kínát a Földközi-tengerrel összekötő kereskedelmi útvonalnak?",
+        "a": "Selyemút"
+      },
+      {
+        "q": "Melyik dél-dunántúli végvárat védte haláláig 1566-ban Zrínyi Miklós?",
+        "a": "Szigetvár"
+      },
+      {
+        "q": "Melyik városban lőtték le 1914. június 28-án Ferenc Ferdinánd trónörököst?",
+        "a": "Szarajevóban"
+      },
+      {
+        "q": "Melyik Egyiptomban talált háromnyelvű kőtábla segített megfejteni a hieroglifákat?",
+        "a": "Rosette-i kő"
+      },
+      {
+        "q": "Melyik 1986-ban kiürített ukrán város vált szellemvárossá a csernobili baleset után?",
+        "a": "Pripjaty"
+      },
+      {
+        "q": "Hol szenvedett IV. Béla döntő vereséget a tatár seregtől 1241-ben?",
+        "a": "Muhinál"
+      },
+      {
+        "q": "Melyik várat védte még 1849 szeptemberében is Klapka György Világos után?",
+        "a": "Komárom várát"
+      },
+      {
+        "q": "Melyik itáliai városállam híres reneszánsz bankár- és uralkodócsaládja volt a Medici?",
+        "a": "Firenze"
+      },
+      {
+        "q": "Mi volt a neve az 1871 tavaszán 72 napig fennálló forradalmi francia munkáshatalomnak?",
+        "a": "Párizsi kommün"
+      },
+      {
+        "q": "Melyik külügyminiszter vágta át 1989-ben Alois Mockkal a vasfüggöny drótkerítését?",
+        "a": "Horn Gyula"
+      },
+      {
+        "q": "Ki volt az Árpád-ház 1301-ben elhunyt, utolsó magyar királya?",
+        "a": "III. András"
+      },
+      {
+        "q": "Melyik budapesti utcában nyílt meg 1988-ban Magyarország első McDonald'sa?",
+        "a": "Régiposta utca"
+      },
+      {
+        "q": "Melyik német kancellár térdelt le 1970-ben a varsói gettó emlékműve előtt?",
+        "a": "Willy Brandt"
+      },
+      {
+        "q": "Mi volt II. Ulászló magyar király gúnyneve állandó beleegyezése miatt?",
+        "a": "Dobzse László"
+      },
+      {
+        "q": "Melyik évben lépett ki hivatalosan az Egyesült Királyság az Európai Unióból (Brexit)?",
+        "a": "2020-ban"
+      },
+      {
+        "q": "Melyik írónk volt a vallás- és közoktatásügyi miniszter 1848-ban?",
+        "a": "Eötvös József"
+      },
+      {
+        "q": "Kije vagy mije volt Incitatus a különc római császárnak, Caligulának?",
+        "a": "A lova"
+      },
+      {
+        "q": "Melyik érseket okolta a nemesség az 1514-es Dózsa-felkelés kirobbanásáért?",
+        "a": "Bakócz Tamást"
+      },
+      {
+        "q": "Melyik ázsiai nagyvárost adta vissza Nagy-Britannia 1997-ben Kínának?",
+        "a": "Hongkong"
+      },
+      {
+        "q": "Ki lett Oroszország első választott elnöke 1991-ben, a Szovjetunió szétesésekor?",
+        "a": "Borisz Jelcin"
+      },
+      {
+        "q": "Melyik amerikai elnök döntése nyomán került haza 1978-ban a Szent Korona?",
+        "a": "Jimmy Carter"
+      },
+      {
+        "q": "Milyen harci állatokkal kelt át Hannibál pun hadvezér az Alpokon Róma ellen?",
+        "a": "Elefántokkal"
+      },
+      {
+        "q": "Melyik 1648-as békekötés zárta le az Európát feldúló harmincéves háborút?",
+        "a": "Vesztfáliai béke"
+      },
+      {
+        "q": "Melyik dunai vízlépcső-beruházás 1977-es szerződését mondta fel Magyarország 1992-ben?",
+        "a": "Bős-nagymarosi vízlépcső"
+      },
+      {
+        "q": "Melyik határátkelőnél hagyta el 1991. június 19-én az utolsó szovjet katona az országot?",
+        "a": "Záhony"
+      },
+      {
+        "q": "Melyik év decemberében bomlott fel hivatalosan a Szovjetunió?",
+        "a": "1991"
+      },
+      {
+        "q": "Melyik országban alakult meg 1980-ban a Lech Walesa vezette Szolidaritás?",
+        "a": "Lengyelország"
+      },
+      {
+        "q": "Melyik orosz hadihajó lövése adott jelt 1917-ben a Téli Palota ostromára?",
+        "a": "Auróra cirkáló"
+      },
+      {
+        "q": "Melyik ország első fekete bőrű elnöke lett 1994-ben Nelson Mandela?",
+        "a": "Dél-afrikai Köztársaság"
+      },
+      {
+        "q": "Melyik ország uralkodója volt az 1979-ben megbuktatott Reza Pahlavi sah?",
+        "a": "Irán"
+      },
+      {
+        "q": "Milyen jog kivívásáért harcoltak a 19-20. század fordulóján a szüfrazsettek?",
+        "a": "Női választójog"
+      },
+      {
+        "q": "Hogyan nevezték az ókori Római Birodalom erődített határvonalát?",
+        "a": "Limes"
+      },
+      {
+        "q": "Ki volt az USA elnöke, amikor az ország 1917-ben belépett az I. világháborúba?",
+        "a": "Woodrow Wilson"
+      },
+      {
+        "q": "Melyik 1998-as, húsvét előtti ünnepről elnevezett egyezmény zárta le az északír harcokat?",
+        "a": "Nagypénteki egyezmény"
+      },
+      {
+        "q": "Melyik ókori babilóniai király nevéhez fűződik a kőoszlopba vésett törvénygyűjtemény?",
+        "a": "Hammurapi"
+      },
+      {
+        "q": "Melyik magyar város határában zajlott 1989. augusztus 19-én a Páneurópai Piknik?",
+        "a": "Sopron"
+      },
+      {
+        "q": "Kinek a felajánlásával alapították meg 1802-ben a Nemzeti Múzeumot?",
+        "a": "Széchényi Ferenc"
+      },
+      {
+        "q": "Melyik francia királynak tulajdonítják a híres \"Az állam én vagyok\" mondást?",
+        "a": "XIV. Lajos"
+      },
+      {
+        "q": "Ki volt az első ember a világűrben, aki 1961-ben a Vosztok-1-gyel repült?",
+        "a": "Jurij Gagarin"
+      },
+      {
+        "q": "Melyik dán királynő mondott le 52 év uralkodás után 2024 januárjában fia javára?",
+        "a": "II. Margit"
+      },
+      {
+        "q": "Melyik nemzeti légitársaságunk állt le végleg 66 év után 2012. február 3-án?",
+        "a": "Malév"
+      },
+      {
+        "q": "Melyik fővárosban oszlatták fel hivatalosan 1991. július 1-jén a Varsói Szerződést?",
+        "a": "Prága"
+      },
+      {
+        "q": "Melyik svéd diplomata mentett meg több ezer budapesti zsidót 1944-45-ben?",
+        "a": "Raoul Wallenberg"
+      },
+      {
+        "q": "Melyik porosz-német államférfit nevezték a 19. században Vaskancellárnak?",
+        "a": "Otto von Bismarck"
+      },
+      {
+        "q": "Melyik évben csatlakozott Magyarország a NATO katonai szövetséghez?",
+        "a": "1999"
+      },
+      {
+        "q": "Melyik brit uralkodót koronázták meg 2023 májusában II. Erzsébet királynő halála után?",
+        "a": "III. Károly"
+      },
+      {
+        "q": "Melyik évben adták át Budapest negyedik metróvonalát, az M4-est Kelenföld és a Keleti között?",
+        "a": "2014-ben"
+      },
+      {
+        "q": "Melyik országban, Estorilban halt meg emigrációban 1957-ben Horthy Miklós?",
+        "a": "Portugáliában"
+      }
+    ]
+  },
+  {
+    "name": "Történelem 4",
+    "master": 3,
+    "sub": "Történelem",
+    "questions": [
+      {
+        "q": "Ki lett 1990-ben a magyar Alkotmánybíróság első elnöke, később köztársasági elnök?",
+        "a": "Sólyom László"
+      },
+      {
+        "q": "Melyik katolikus egyházfő tett 1991 augusztusában elsőként pápai látogatást hazánkban?",
+        "a": "II. János Pál"
+      },
+      {
+        "q": "Melyik vízi utat zárta el 2021 márciusában a keresztbe fordult Ever Given konténerhajó?",
+        "a": "Szuezi-csatorna"
+      },
+      {
+        "q": "Melyik két görög városállam szövetsége vívta a peloponnészoszi háborút?",
+        "a": "Athén és Spárta"
+      },
+      {
+        "q": "Melyik kínai nagyvárosból indult ki 2019 végén a COVID-19 világjárvány?",
+        "a": "Vuhan"
+      },
+      {
+        "q": "Melyik párizsi börtönerőd bevételével kezdődött 1789. július 14-én a francia forradalom?",
+        "a": "Bastille"
+      },
+      {
+        "q": "Melyik hirtelen áremelés váltotta ki 1990 októberében a magyar taxisblokádot?",
+        "a": "Benzináremelés"
+      },
+      {
+        "q": "Melyik párt nyerte meg 57%-kal az 1945-ös magyar parlamenti választást?",
+        "a": "Független Kisgazdapárt"
+      },
+      {
+        "q": "Melyik franciaországi partvidéken szálltak partra a szövetségesek 1944. június 6-án?",
+        "a": "Normandia"
+      },
+      {
+        "q": "Melyik két észak-európai ország lépett be a NATO-ba 2023-ban és 2024-ben?",
+        "a": "Finnország és Svédország"
+      },
+      {
+        "q": "Melyik amerikai városról nevezték el az 1995-ös, boszniai háborút lezáró békét?",
+        "a": "Dayton"
+      },
+      {
+        "q": "Milyen becenéven vált ismertté Margaret Thatcher volt brit miniszterelnök?",
+        "a": "Vaslady"
+      },
+      {
+        "q": "Melyik norvég sarkkutató érte el első emberként 1911 decemberében a Déli-sarkot?",
+        "a": "Roald Amundsen"
+      },
+      {
+        "q": "Ki volt I. Erzsébet angol királynő kivégzett édesanyja?",
+        "a": "Boleyn Anna"
+      },
+      {
+        "q": "Melyik texasi városban gyilkolták meg 1963-ban John F. Kennedy elnököt?",
+        "a": "Dallasban"
+      },
+      {
+        "q": "Melyik Habsburg-uralkodónkat nevezték \"kalapos királynak\"?",
+        "a": "II. Józsefet"
+      },
+      {
+        "q": "Melyik településen nyomtatták ki 1590-ben Károli Gáspár teljes Bibliáját?",
+        "a": "Vizsolyban"
+      },
+      {
+        "q": "Melyik szíriai elnök több mint fél évszázados családi uralma omlott össze 2024 decemberében?",
+        "a": "Bassár el-Aszad"
+      },
+      {
+        "q": "Melyik évben dőlt össze a Lehman Brothers befektetési bank, elindítva a nagy világgazdasági válságot?",
+        "a": "2008-ban"
+      },
+      {
+        "q": "Milyen néven ismert Franklin D. Roosevelt 1930-as évekbeli gazdasági programja?",
+        "a": "New Deal"
+      },
+      {
+        "q": "Melyik három település egyesítésével jött létre 1873-ban Budapest?",
+        "a": "Pest, Buda és Óbuda"
+      },
+      {
+        "q": "Melyik szabadságharcos politikusunkat nevezték \"turini remetének\"?",
+        "a": "Kossuth Lajost"
+      },
+      {
+        "q": "Hogyan nevezték a Margit-szigetet a középkorban, Szent Margit előtt?",
+        "a": "Nyulak szigete"
+      },
+      {
+        "q": "Melyik amerikai elnöki nyaralóban kötött békét Egyiptom és Izrael 1978-ban?",
+        "a": "Camp David"
+      },
+      {
+        "q": "Melyik afrikai ország császára volt Hailé Szelasszié, \"a négus\"?",
+        "a": "Etiópia"
+      },
+      {
+        "q": "Melyik ország iraki megszállása miatt tört ki az 1991-es Öböl-háború?",
+        "a": "Kuvait"
+      },
+      {
+        "q": "Melyik budapesti közt és mozit tették híressé az 1956-os fegyveres felkelők?",
+        "a": "Corvin köz"
+      },
+      {
+        "q": "Melyik európai nemzet telepesei alapították a mai New York elődjét?",
+        "a": "Hollandok"
+      },
+      {
+        "q": "Ki alapította 1828-ban hazánk és Közép-Európa első óvodáját Budán?",
+        "a": "Brunszvik Teréz"
+      },
+      {
+        "q": "Melyik évben érte a New York-i ikertornyokat és a Pentagont a szeptember 11-i támadás?",
+        "a": "2001"
+      },
+      {
+        "q": "Melyik 1997-es japán városról elnevezett egyezmény volt az első nagy nemzetközi klímavédelmi megállapodás?",
+        "a": "Kiotói jegyzőkönyv"
+      },
+      {
+        "q": "Melyik 30 évig futó amerikai űrprogram zárult le 2011-ben az Atlantis útjával?",
+        "a": "Space Shuttle (űrsikló)"
+      },
+      {
+        "q": "Kinek a kuruc zászlóin szerepelt a latin \"Pro libertate\" jelmondat?",
+        "a": "II. Rákóczi Ferenc"
+      },
+      {
+        "q": "Melyik 1989. novemberi népszavazás döntött többek közt a Munkásőrség feloszlatásáról?",
+        "a": "Négyigenes népszavazás"
+      },
+      {
+        "q": "Melyik pénzügyminiszterről nevezték el az 1995-ös megszorító csomagot?",
+        "a": "Bokros Lajos"
+      },
+      {
+        "q": "Melyik 1896-ban átadott budapesti vonal volt a kontinens első földalattija?",
+        "a": "Kisföldalatti (M1)"
+      },
+      {
+        "q": "Milyen római közműépítmény volt az ókorban a Cloaca Maxima?",
+        "a": "Szennyvízcsatorna"
+      },
+      {
+        "q": "Melyik spanyol konkvisztádor döntötte meg a 16. században az inka birodalmat?",
+        "a": "Francisco Pizarro"
+      },
+      {
+        "q": "Melyik év október 3-án egyesült újra hivatalosan Kelet- és Nyugat-Németország?",
+        "a": "1990"
+      },
+      {
+        "q": "Melyik angol király alapította meg 1534-ben az anglikán egyházat?",
+        "a": "VIII. Henrik"
+      },
+      {
+        "q": "Ki volt az első női űrhajós, aki 1963-ban a Vosztok-6 fedélzetén repült?",
+        "a": "Valentyina Tyereskova"
+      },
+      {
+        "q": "Kinek a 70. születésnapja miatt indult 1949-ben a budapesti 70-es troli?",
+        "a": "Sztálin"
+      },
+      {
+        "q": "Melyik ország elnökét, Anvar Szadatot ölték meg 1981-ben egy katonai parádén?",
+        "a": "Egyiptom"
+      },
+      {
+        "q": "Melyik amerikai külügyminiszterről nevezték el Nyugat-Európa 1947-es újjáépítési tervét?",
+        "a": "George Marshall"
+      },
+      {
+        "q": "Melyik év május 1-jén csatlakozott Magyarország az Európai Unióhoz?",
+        "a": "2004"
+      },
+      {
+        "q": "Melyik dél-atlanti szigetcsoportért vívott háborút Nagy-Britannia és Argentína 1982-ben?",
+        "a": "Falkland-szigetek"
+      },
+      {
+        "q": "Melyik portugál felfedező jutott el először tengeren Afrikát megkerülve Indiába?",
+        "a": "Vasco da Gama"
+      },
+      {
+        "q": "Melyik gróf mondta el 1920-ban Párizsban a magyar delegáció védőbeszédét?",
+        "a": "Apponyi Albert"
+      },
+      {
+        "q": "Ki volt Hunyadi László és Mátyás nevelője, később esztergomi érsek?",
+        "a": "Vitéz János"
+      },
+      {
+        "q": "Melyik év decemberében csatlakozott Magyarország a schengeni övezethez?",
+        "a": "2007"
+      }
+    ]
+  },
+  {
+    "name": "Szórakozás 1",
+    "master": 4,
+    "sub": "Szórakozás",
+    "questions": [
+      {
+        "q": "Ki rendezte az 1986-os Macskafogó című kultikus magyar rajzfilmet?",
+        "a": "Ternovszky Béla"
+      },
+      {
+        "q": "Melyik filmhős apja Darth Vader a Csillagok háborújában?",
+        "a": "Luke Skywalker"
+      },
+      {
+        "q": "Hányas rajtszámú játékos a főhős a Nyerd meg az életed (Squid Game) sorozatban?",
+        "a": "456"
+      },
+      {
+        "q": "Hogy hívják a Rudolf Péter játszotta büfést az Üvegtigris filmekben?",
+        "a": "Lali"
+      },
+      {
+        "q": "Ki rendezte a 2016-ban Oscar-díjat nyert Saul fia című magyar filmet?",
+        "a": "Nemes Jeles László"
+      },
+      {
+        "q": "Melyik svéd popegyüttes nyerte az 1974-es Eurovíziót a Waterloo dallal?",
+        "a": "ABBA"
+      },
+      {
+        "q": "Melyik 1994-es filmben játssza Tom Hanks a csokoládésdobozról beszélő főhőst?",
+        "a": "Forrest Gump"
+      },
+      {
+        "q": "Kik a főszereplői az 1974-es Különben dühbe jövünk című vígjátéknak?",
+        "a": "Bud Spencer és Terence Hill"
+      },
+      {
+        "q": "Melyik 2024-es magyar musical épül Demjén Ferenc slágereire?",
+        "a": "Hogyan tudnék élni nélküled?"
+      },
+      {
+        "q": "Melyik budapesti színház mutatta be 1988-ban Presser Gábor A padlás musicaljét?",
+        "a": "Vígszínház"
+      },
+      {
+        "q": "Ki volt a 2025-ben feloszlott Margaret Island zenekar énekesnője?",
+        "a": "Lábas Viki"
+      },
+      {
+        "q": "Ki rendezte az 1994-es Ponyvaregény (Pulp Fiction) című kultfilmet?",
+        "a": "Quentin Tarantino"
+      },
+      {
+        "q": "Ki játssza Joelt a The Last of Us című HBO-sorozatban?",
+        "a": "Pedro Pascal"
+      },
+      {
+        "q": "Melyik orosz programozó találta fel 1984-ben a Tetris játékot?",
+        "a": "Alekszej Pazsitnov"
+      },
+      {
+        "q": "Ki rendezte az 1997-es Titanic című kasszasikert?",
+        "a": "James Cameron"
+      },
+      {
+        "q": "Hány teltházas koncertet adott Azahriah 2024 májusában a Puskás Arénában?",
+        "a": "Hármat"
+      },
+      {
+        "q": "Ki szerezte és énekelte a 2017-es Shape of You című gigaslágert?",
+        "a": "Ed Sheeran"
+      },
+      {
+        "q": "Melyik sakkcsodagyerek életét követi A vezércsel (The Queen's Gambit) sorozat?",
+        "a": "Beth Harmon"
+      },
+      {
+        "q": "Melyik 2017-es Enyedi Ildikó-film nyerte meg a berlini Arany Medve-díjat?",
+        "a": "Testről és lélekről"
+      },
+      {
+        "q": "Melyik svéd fejlesztő alkotta meg eredetileg a Minecraft videójátékot?",
+        "a": "Markus Persson (Notch)"
+      },
+      {
+        "q": "Melyik budapesti pályaudvaron adta búcsúkoncertjét 1992-ben a Locomotiv GT?",
+        "a": "Nyugati pályaudvar"
+      },
+      {
+        "q": "Melyik énekesnő rekorddöntő világkörüli turnéja volt a The Eras Tour?",
+        "a": "Taylor Swift"
+      },
+      {
+        "q": "Melyik 2023-as filmben alakította Margot Robbie a híres játékbabát?",
+        "a": "Barbie"
+      },
+      {
+        "q": "Melyik dél-koreai film nyert első idegen nyelvűként legjobb film Oscart?",
+        "a": "Élősködők (Parasite)"
+      },
+      {
+        "q": "Melyik spanyol festő maszkját viselik a rablók A nagy pénzrablás sorozatban?",
+        "a": "Salvador Dalí"
+      },
+      {
+        "q": "Melyik amerikai kisvárosban játszódik a Stranger Things sorozat?",
+        "a": "Hawkins"
+      },
+      {
+        "q": "Mit keresnek a Monty Python Gyalog-galopp című filmjének lovagjai?",
+        "a": "A Szent Grált"
+      },
+      {
+        "q": "Ki rendezte a 2003-as, budapesti metróban játszódó Kontroll című filmet?",
+        "a": "Antal Nimród"
+      },
+      {
+        "q": "Ki játszotta az anyák megmentőjét a 2023-as Semmelweis című filmben?",
+        "a": "Vecsei H. Miklós"
+      },
+      {
+        "q": "Melyik RTL-es üzleti műsorban győznek meg befektetőket magyar vállalkozók?",
+        "a": "Cápák között"
+      },
+      {
+        "q": "Ki alakította az atombomba atyját Christopher Nolan Oppenheimer filmjében?",
+        "a": "Cillian Murphy"
+      },
+      {
+        "q": "Mi a neve a sivatagbolygónak, ahol Denis Villeneuve Dűne filmjei játszódnak?",
+        "a": "Arrakis"
+      },
+      {
+        "q": "Mi a neve a képzeletbeli falunak, ahol A mi kis falunk sorozat játszódik?",
+        "a": "Pajkaszeg"
+      },
+      {
+        "q": "Mi a neve a maffiafőnöknek, akit Marlon Brando alakít A Keresztapában?",
+        "a": "Vito Corleone"
+      },
+      {
+        "q": "Melyik városból indult a 70-es évek végén az Edda Művek rockegyüttes?",
+        "a": "Miskolc"
+      },
+      {
+        "q": "Melyik New York-i kávézóban találkoznak állandóan a Jóbarátok szereplői?",
+        "a": "Central Perk"
+      },
+      {
+        "q": "Melyik angol városból indult a The Beatles zenekar pályafutása?",
+        "a": "Liverpool"
+      },
+      {
+        "q": "Mi a neve a Breaking Bad kémiatanár főhősének, aki drogbáróvá válik?",
+        "a": "Walter White"
+      },
+      {
+        "q": "Mi Beton.Hofi magyar rapper valódi polgári neve?",
+        "a": "Schwarcz Ádám"
+      },
+      {
+        "q": "Melyik magyar városból indult a Halott Pénz együttes?",
+        "a": "Pécs"
+      },
+      {
+        "q": "Melyik 2019-es HBO-minisorozat dolgozta fel az 1986-os atomkatasztrófát?",
+        "a": "Csernobil"
+      },
+      {
+        "q": "Kinek a történelmi regényei alapján készült a 2025-ös Hunyadi sorozat?",
+        "a": "Bán Mór"
+      },
+      {
+        "q": "Melyik 2024-es Sean Baker-film nyerte a legjobb film Oscar-díját 2025-ben?",
+        "a": "Anora"
+      },
+      {
+        "q": "Milyen nemzetiségű a Highway to Hell slágert jegyző AC/DC rockegyüttes?",
+        "a": "Ausztrál"
+      },
+      {
+        "q": "Ki játszotta Freddie Mercuryt a 2018-as Bohém rapszódia című filmben?",
+        "a": "Rami Malek"
+      },
+      {
+        "q": "Mi indul Rideg Sándor regényének és az 1979-es vígjátéknak a címében?",
+        "a": "A bakterház"
+      },
+      {
+        "q": "Melyik színésznő alakítja a címszereplőt a Netflix Wednesday sorozatában?",
+        "a": "Jenna Ortega"
+      },
+      {
+        "q": "Ki a Carson Coma magyar indie rock zenekar olasz-magyar frontembere?",
+        "a": "Fekete Giorgio"
+      },
+      {
+        "q": "Mi volt Pelikán József eredeti foglalkozása A tanú című filmben?",
+        "a": "Gátőr"
+      },
+      {
+        "q": "Melyik skandináv országból indult a Spotify zenei streaming szolgáltatás?",
+        "a": "Svédország"
+      }
+    ]
+  },
+  {
+    "name": "Szórakozás 2",
+    "master": 4,
+    "sub": "Szórakozás",
+    "questions": [
+      {
+        "q": "Melyik francia színész alakította Obelixet az 1999-es Asterix és Obelixben?",
+        "a": "Gérard Depardieu"
+      },
+      {
+        "q": "Melyik 1997-es Tímár Péter-filmben szólalnak meg 60-as évekbeli táncdalok?",
+        "a": "Csinibaba"
+      },
+      {
+        "q": "Melyik japán cég kabalafigurája Super Mario?",
+        "a": "Nintendo"
+      },
+      {
+        "q": "Melyik színész játszotta a főszerepet a 2017-es Kincsem című kalandfilmben?",
+        "a": "Nagy Ervin"
+      },
+      {
+        "q": "Hogy hívják Harry Potter hóbaglyát a könyvekben és filmekben?",
+        "a": "Hedvig"
+      },
+      {
+        "q": "Milyen hajú lányról énekelt az Omega együttes 1969-es világhírű dalában?",
+        "a": "Gyöngyhajú"
+      },
+      {
+        "q": "Melyik erdélyi városból származik a Bagossy Brothers Company zenekar?",
+        "a": "Gyergyószentmiklós"
+      },
+      {
+        "q": "Melyik országban játszódik A Fehér Lótusz sorozat 2025-ös harmadik évada?",
+        "a": "Thaiföld"
+      },
+      {
+        "q": "Melyik brit zenekar frontembere Chris Martin?",
+        "a": "Coldplay"
+      },
+      {
+        "q": "Melyik brit sorozat követi végig II. Erzsébet királynő uralkodását?",
+        "a": "A korona (The Crown)"
+      },
+      {
+        "q": "Melyik 2000-es Ridley Scott-film nyerte a 2001-es legjobb film Oscar-díjat?",
+        "a": "Gladiátor"
+      },
+      {
+        "q": "Melyik énekesnő nyert Oscart a James Bond- és a Barbie-filmdaláért is?",
+        "a": "Billie Eilish"
+      },
+      {
+        "q": "Melyik magyar rövidfilm nyert Oscar-díjat 2017-ben Deák Kristóf rendezésében?",
+        "a": "Mindenki"
+      },
+      {
+        "q": "Ki játszotta Miklósi Attilát az HBO Aranyélet című magyar sorozatában?",
+        "a": "Thuróczy Szabolcs"
+      },
+      {
+        "q": "Milyen néven futott Azahriah sikeres YouTube-csatornája a zenei karrierje előtt?",
+        "a": "Paul Street"
+      },
+      {
+        "q": "Melyik magyar énekesnő nyerte meg 2006-ban a Megasztár harmadik évadát?",
+        "a": "Rúzsa Magdi"
+      },
+      {
+        "q": "Ki alakította a címszereplőt a 2019-es Joker című filmben?",
+        "a": "Joaquin Phoenix"
+      },
+      {
+        "q": "Melyik 1985-ös időutazós filmben utazik Michael J. Fox egy DeLorean autóval?",
+        "a": "Vissza a jövőbe"
+      },
+      {
+        "q": "Melyik városban játszódik a Vészhelyzet című amerikai kórházsorozat?",
+        "a": "Chicago"
+      },
+      {
+        "q": "Melyik 2022-es akciófilmben tért vissza Tom Cruise Maverick szerepében?",
+        "a": "Top Gun: Maverick"
+      },
+      {
+        "q": "Hányas számú útról énekelt a Republic együttes egyik legismertebb slágerében?",
+        "a": "67-es út"
+      },
+      {
+        "q": "Ki játszotta az 1980-as Ragyogás című Stanley Kubrick-horror főszerepét?",
+        "a": "Jack Nicholson"
+      },
+      {
+        "q": "Melyik budapesti lakótelepen játszódott a legendás Szomszédok teleregény?",
+        "a": "Gazdagréti lakótelep"
+      },
+      {
+        "q": "Melyik popsztár 1982-es rekordalbuma a Thriller?",
+        "a": "Michael Jackson"
+      },
+      {
+        "q": "Melyik 2022-es sci-fi vígjáték tarolt 7 díjjal a 2023-as Oscar-gálán?",
+        "a": "Minden, mindenhol, mindenkor"
+      },
+      {
+        "q": "Melyik kanadai énekes 2019-es világsikere a Blinding Lights?",
+        "a": "The Weeknd"
+      },
+      {
+        "q": "Ki rendezte a Vuk és a Szaffi című klasszikus magyar rajzfilmeket?",
+        "a": "Dargay Attila"
+      },
+      {
+        "q": "Melyik két zenész alkotja a Wellhello popduót?",
+        "a": "Fluor Tomi és Diaz"
+      },
+      {
+        "q": "Ki rendezte A Gyűrűk Ura filmtrilógiát?",
+        "a": "Peter Jackson"
+      },
+      {
+        "q": "Melyik Pixar-filmben irányítják érzelmek egy kislány, Riley gondolatait?",
+        "a": "Agymanók (Inside Out)"
+      },
+      {
+        "q": "Melyik színész alakította Neót az 1999-es Mátrix című sci-fiben?",
+        "a": "Keanu Reeves"
+      },
+      {
+        "q": "Melyik két sztár játssza a főszerepet a 2018-as Csillag születik filmben?",
+        "a": "Lady Gaga és Bradley Cooper"
+      },
+      {
+        "q": "Melyik 2010-es Christopher Nolan-filmben hatolnak be mások álmaiba?",
+        "a": "Eredet (Inception)"
+      },
+      {
+        "q": "Hogy hívják a fehér hajú szörnyvadászt a Vaják (The Witcher) sorozatban?",
+        "a": "Ríviai Geralt"
+      },
+      {
+        "q": "Melyik magyar díszletberendező nyert Oscart 2024-ben a Szegény párákért?",
+        "a": "Mihalek Zsuzsa"
+      },
+      {
+        "q": "Milyen állat a főszereplője Rófusz Ferenc 1981-ben Oscar-díjas rajzfilmjének?",
+        "a": "Légy"
+      },
+      {
+        "q": "Melyik Paul Thomas Anderson-film nyerte a 2026-os legjobb film Oscart?",
+        "a": "One Battle After Another"
+      },
+      {
+        "q": "Melyik stúdió fejlesztette a Grand Theft Auto (GTA) videójáték-sorozatot?",
+        "a": "Rockstar Games"
+      },
+      {
+        "q": "Melyik TV2-s műsorban bújnak magyar sztárok híres énekesek bőrébe?",
+        "a": "Sztárban sztár"
+      },
+      {
+        "q": "Melyik színész alakítja a polgármestert A mi kis falunk sorozatban?",
+        "a": "Csuja Imre"
+      },
+      {
+        "q": "Ki a címszereplője a 2025-ös Hunyadi című magyar történelmi sorozatnak?",
+        "a": "Kádár L. Gellért"
+      },
+      {
+        "q": "Melyik brit rockegyüttes 1973-as ikonikus albuma a The Dark Side of the Moon?",
+        "a": "Pink Floyd"
+      },
+      {
+        "q": "Ki rendezte a 2024-es Futni mentem című hatalmas magyar mozisikert?",
+        "a": "Herendi Gábor"
+      },
+      {
+        "q": "Ki a Quimby zenekar énekese és dalszerzője?",
+        "a": "Kiss Tibor"
+      },
+      {
+        "q": "Melyik 2024-es filmben alakított Oscar-díjat érően magyar építészt Adrien Brody?",
+        "a": "A brutalista (The Brutalist)"
+      },
+      {
+        "q": "Melyik ország nyerte a 2024-es Eurovíziós Dalfesztivált Nemo dalával?",
+        "a": "Svájc"
+      },
+      {
+        "q": "Mi a neve a fiktív kontinensnek, ahol a Trónok harca fő cselekménye zajlik?",
+        "a": "Westeros"
+      },
+      {
+        "q": "Melyik brit rockzenekar énekese volt Freddie Mercury?",
+        "a": "Queen"
+      },
+      {
+        "q": "Melyik magyar városból indult 1989-ben a Tankcsapda rockzenekar?",
+        "a": "Debrecen"
+      },
+      {
+        "q": "Melyik brit énekesnő énekelte a 2012-es Skyfall James Bond-főcímdalt?",
+        "a": "Adele"
+      }
+    ]
+  },
+  {
+    "name": "Szórakozás 3",
+    "master": 4,
+    "sub": "Szórakozás",
+    "questions": [
+      {
+        "q": "Hogy hívják James Bond főnökét, az MI6 vezetőjét a filmekben?",
+        "a": "M"
+      },
+      {
+        "q": "Melyik énekes életét dolgozza fel a 2022-es A Király című magyar sorozat?",
+        "a": "Zámbó Jimmy"
+      },
+      {
+        "q": "Ki alakította Tony Starkot, vagyis Vasembert a Marvel-filmekben?",
+        "a": "Robert Downey Jr."
+      },
+      {
+        "q": "Melyik zalai faluból származik Bödőcs Tibor, ami sok poénjában visszaköszön?",
+        "a": "Búcsúszentlászló"
+      },
+      {
+        "q": "Melyik 2019-es Marvel-filmben csapnak össze a Bosszúállók végleg Thanosszal?",
+        "a": "Bosszúállók: Végjáték"
+      },
+      {
+        "q": "Melyik 2024-es lett animációs film nyert 2025-ben Oscart egyetlen szó nélkül?",
+        "a": "Áradás (Flow)"
+      },
+      {
+        "q": "Melyik dél-koreai rendező jegyzi az Oscar-díjas Élősködők című filmet?",
+        "a": "Pong Dzsunho (Bong Joon-ho)"
+      },
+      {
+        "q": "Melyik 2024-es magyar vígjátékban fut maratont Udvaros Dorottya a lányaival?",
+        "a": "Futni mentem"
+      },
+      {
+        "q": "Ki a Halott Pénz zenekar alapítója és frontembere?",
+        "a": "Marsalkó Dávid"
+      },
+      {
+        "q": "Melyik színésznő nyert 2023-ban Oscart a Minden, mindenhol, mindenkorért?",
+        "a": "Michelle Yeoh"
+      },
+      {
+        "q": "Ki a The Rolling Stones brit rockegyüttes legendás frontembere?",
+        "a": "Mick Jagger"
+      },
+      {
+        "q": "Melyik évben rendezték meg az első Sziget Fesztivált Diáksziget néven?",
+        "a": "1993"
+      },
+      {
+        "q": "Ki a Tankcsapda debreceni rockegyüttes énekes-basszusgitárosa?",
+        "a": "Lukács László"
+      },
+      {
+        "q": "Melyik 1983-as magyar rockoperában hangzik el a Te kit választanál? dal?",
+        "a": "István, a király"
+      },
+      {
+        "q": "Melyik olasz szigeten játszódik A Fehér Lótusz sorozat második évada?",
+        "a": "Szicília"
+      },
+      {
+        "q": "Mi Azahriah valódi polgári neve?",
+        "a": "Baukó Attila"
+      },
+      {
+        "q": "Melyik hangszeren játszott Louis Armstrong világhírű dzsesszzenész?",
+        "a": "Trombitán"
+      },
+      {
+        "q": "Ki a női főszereplője a 2024-es Hogyan tudnék élni nélküled? filmnek?",
+        "a": "Törőcsik Franciska"
+      },
+      {
+        "q": "Melyik ország nyerte a 2025-ös Eurovíziós Dalfesztivált JJ dalával?",
+        "a": "Ausztria"
+      },
+      {
+        "q": "Ki alakította a főhőst, Saul Ausländert a 2015-ös Saul fia filmben?",
+        "a": "Röhrig Géza"
+      },
+      {
+        "q": "Ki játszotta Kate Winslet partnereként Jacket az 1997-es Titanicban?",
+        "a": "Leonardo DiCaprio"
+      },
+      {
+        "q": "Ki komponálta a Jézus Krisztus szupersztár és Az operaház fantomja zenéjét?",
+        "a": "Andrew Lloyd Webber"
+      },
+      {
+        "q": "Melyik tévécsatorna készítette a 2015-ben indult Aranyélet krimisorozatot?",
+        "a": "HBO"
+      },
+      {
+        "q": "Mi a bűnözők zseniális vezetőjének fedőneve A nagy pénzrablás sorozatban?",
+        "a": "A Professzor"
+      },
+      {
+        "q": "Ki rendezte a 2023-as Barbie című kasszasiker filmet?",
+        "a": "Greta Gerwig"
+      },
+      {
+        "q": "Ki volt Cseh Tamás állandó szövegírója és alkotótársa?",
+        "a": "Bereményi Géza"
+      },
+      {
+        "q": "Melyik együttes 1981-es táncdalfesztiváli sikere volt a Bábu vagy?",
+        "a": "KFT"
+      },
+      {
+        "q": "Melyik 1991-es thrillerben alakította Anthony Hopkins Hannibal Lectert?",
+        "a": "A bárányok hallgatnak"
+      },
+      {
+        "q": "Melyik karaktert, a Sárkányok Anyját játszotta Emilia Clarke a Trónok harcában?",
+        "a": "Daenerys Targaryen"
+      },
+      {
+        "q": "Ki alakítja Paul Atreidest a 2021-es és 2024-es Dűne filmekben?",
+        "a": "Timothée Chalamet"
+      },
+      {
+        "q": "Mi a Pókember valódi civil neve a képregényekben és filmekben?",
+        "a": "Peter Parker"
+      },
+      {
+        "q": "Melyik 2025-ös filmért nyert Michael B. Jordan 2026-ban legjobb férfi Oscart?",
+        "a": "Sinners"
+      },
+      {
+        "q": "Melyik popsztár világsikere az Uptown Funk és a Grenade?",
+        "a": "Bruno Mars"
+      },
+      {
+        "q": "Melyik brit-albán énekesnő 2020-as sikeralbuma a Future Nostalgia?",
+        "a": "Dua Lipa"
+      },
+      {
+        "q": "Milyen tevékenységgel indult eredetileg 1997-ben a Netflix?",
+        "a": "Postai DVD-kölcsönzéssel"
+      },
+      {
+        "q": "Melyik 1975-ös filmben játszik Jack Nicholson elmegyógyintézeti beteget?",
+        "a": "Száll a kakukk fészkére"
+      },
+      {
+        "q": "Milyen színű tengeralattjáróról énekelt a The Beatles 1966-ban?",
+        "a": "Sárga"
+      },
+      {
+        "q": "Melyik együttes tagja volt Szörényi Levente és Bródy János az 1960-as években?",
+        "a": "Illés"
+      },
+      {
+        "q": "Ki rendezte a 2023-as Semmelweis című magyar életrajzi filmet?",
+        "a": "Koltai Lajos"
+      },
+      {
+        "q": "Hogy hívják a telekinetikus képességű lányt a Stranger Things sorozatban?",
+        "a": "Tizenegy (Eleven)"
+      },
+      {
+        "q": "Melyik 2014-es Christopher Nolan-sci-fiben utazik Matthew McConaughey féregjáraton?",
+        "a": "Csillagok között (Interstellar)"
+      },
+      {
+        "q": "Melyik 1982-es Spielberg-film idegen lénye akar mindenáron hazatelefonálni?",
+        "a": "E.T., a földönkívüli"
+      },
+      {
+        "q": "Melyik 2002-es Herendi Gábor-vígjátékban forgat három testvér filmet egy csalóval?",
+        "a": "Valami Amerika"
+      },
+      {
+        "q": "Melyik országból származik a U2 világhírű rockzenekar?",
+        "a": "Írország"
+      },
+      {
+        "q": "Melyik budapesti kerületben nőtt fel Beton.Hofi, ami dalaiban gyakran felbukkan?",
+        "a": "Józsefváros (VIII. kerület)"
+      },
+      {
+        "q": "Ki játszotta Ellie-t a The Last of Us HBO-sorozatban?",
+        "a": "Bella Ramsey"
+      },
+      {
+        "q": "Hogy hívják a szuperügynök egeret az 1986-os Macskafogó rajzfilmben?",
+        "a": "Nick Grabowski"
+      },
+      {
+        "q": "Milyen madárról kapta nevét Han Solo űrhajója a Csillagok háborújában?",
+        "a": "Sólyom (Ezeréves Sólyom)"
+      },
+      {
+        "q": "Melyik táncdalénekes énekelte az Azért vannak a jóbarátok című örökzöldet?",
+        "a": "Máté Péter"
+      },
+      {
+        "q": "Melyik legendás magyar énekes szerepelt a Valmar 2022-es Úristen dalában?",
+        "a": "Szikora Róbert"
+      }
+    ]
+  },
+  {
+    "name": "Szórakozás 4",
+    "master": 4,
+    "sub": "Szórakozás",
+    "questions": [
+      {
+        "q": "Ki rendezte az 1982-ben Oscar-díjat nyert Mephisto című magyar filmet?",
+        "a": "Szabó István"
+      },
+      {
+        "q": "Melyik együttesben kezdte énekesi pályáját Kovács Ákos az 1980-as években?",
+        "a": "Bonanza Banzai"
+      },
+      {
+        "q": "Melyik olasz mester komponálta a Volt egyszer egy vadnyugat filmzenéjét?",
+        "a": "Ennio Morricone"
+      },
+      {
+        "q": "Melyik lengyel író regényei alapján készült a Vaják (The Witcher) játék és sorozat?",
+        "a": "Andrzej Sapkowski"
+      },
+      {
+        "q": "Melyik 1993-as Spielberg-filmben kelnek életre klónozott dinoszauruszok?",
+        "a": "Jurassic Park"
+      },
+      {
+        "q": "Ki alakítja Walter White egykori tanítványát, Jesse Pinkmant a Breaking Badben?",
+        "a": "Aaron Paul"
+      },
+      {
+        "q": "Ki a macskák réme a klasszikus magyar báb- és rajzfilmsorozatban?",
+        "a": "Frakk"
+      },
+      {
+        "q": "Melyik magyar csapat robbant be 2018-ban a Nem tudja senki című slágerrel?",
+        "a": "Follow The Flow"
+      },
+      {
+        "q": "Mi a kis zöld, Baby Yodaként emlegetett lény valódi neve A Mandalóriban?",
+        "a": "Grogu"
+      },
+      {
+        "q": "Melyik filmfesztivál fődíja az Arany Oroszlán?",
+        "a": "Velencei Filmfesztivál"
+      },
+      {
+        "q": "Melyik 1960-as Alfred Hitchcock-klasszikus főszereplője Anthony Perkins?",
+        "a": "Psycho"
+      },
+      {
+        "q": "Melyik amerikai énekesnő 2023-as Grammy-díjas világslágere a Flowers?",
+        "a": "Miley Cyrus"
+      },
+      {
+        "q": "Milyen fajú lény a zöld mesehős Shrek az animációs filmekben?",
+        "a": "Ogre"
+      },
+      {
+        "q": "Melyik angol iparvárosban játszódik a Cillian Murphy-féle Peaky Blinders sorozat?",
+        "a": "Birmingham"
+      },
+      {
+        "q": "Melyik énekesnő nyerte 2019-ben az Oscart a Shallow című dalért?",
+        "a": "Lady Gaga"
+      },
+      {
+        "q": "Melyik Molnár Ferenc-regényből írt sikermusicalt Dés László a Vígszínháznak 2016-ban?",
+        "a": "A Pál utcai fiúk"
+      },
+      {
+        "q": "Melyik 2015-ös magyar romantikus vígjáték címszereplője Balsai Móni?",
+        "a": "Liza, a rókatündér"
+      },
+      {
+        "q": "Mi volt a The Beatles dobosának, Ringo Starrnak az eredeti polgári neve?",
+        "a": "Richard Starkey"
+      },
+      {
+        "q": "Melyik görög zeneszerző írta az 1982-es Szárnyas fejvadász filmzenéjét?",
+        "a": "Vangelis"
+      },
+      {
+        "q": "Mi a kitalált afrikai ország neve a Marvel Fekete Párduc filmjeiben?",
+        "a": "Wakanda"
+      },
+      {
+        "q": "Melyik kitalált faluban játszódik az RTL Drága örökösök című sorozata?",
+        "a": "Ökörapáti"
+      },
+      {
+        "q": "Melyik magyar zenekar 2019-es nagy slágere az Olyan Ő?",
+        "a": "Bagossy Brothers Company"
+      },
+      {
+        "q": "Ki játszotta Ambrus Attilát Antal Nimród 2017-es A Viszkis című filmjében?",
+        "a": "Szalay Bence"
+      },
+      {
+        "q": "Melyik rendező jegyzi az Oppenheimer és a Csillagok között című filmeket?",
+        "a": "Christopher Nolan"
+      },
+      {
+        "q": "Melyik színésznő játszotta Beth Harmont A vezércsel (The Queen's Gambit) sorozatban?",
+        "a": "Anya Taylor-Joy"
+      },
+      {
+        "q": "Melyik énekesnő volt Kevin Costner partnere az 1992-es Több, mint testőr filmben?",
+        "a": "Whitney Houston"
+      },
+      {
+        "q": "Ki a magyar stand-up központjának számító Dumaszínház alapítója és vezetője?",
+        "a": "Litkai Gergely"
+      },
+      {
+        "q": "Melyik világhírű amerikai fantasy-sorozat alapja George R. R. Martin könyvciklusa?",
+        "a": "Trónok harca"
+      },
+      {
+        "q": "Melyik magyar rapper valódi polgári neve Majoros Péter?",
+        "a": "Majka"
+      },
+      {
+        "q": "Ki játszotta az 1981-es Az elveszett frigyláda fosztogatói főhősét, Indiana Jonest?",
+        "a": "Harrison Ford"
+      },
+      {
+        "q": "Melyik énekesnő játszott John Travolta partnereként az 1978-as Pomádéban?",
+        "a": "Olivia Newton-John"
+      },
+      {
+        "q": "Melyik híres filmrendező volt az eredeti Monty Python csoport tagja?",
+        "a": "Terry Gilliam"
+      },
+      {
+        "q": "Melyik magyar színész önéletrajzi könyvéből készült a 2021-es Toxikoma film?",
+        "a": "Szabó Győző"
+      },
+      {
+        "q": "Melyik magyar énekesnő nevéhez fűződik a Ha én rózsa volnék című dal?",
+        "a": "Koncz Zsuzsa"
+      },
+      {
+        "q": "Melyik legendás énekesünk testvére Sztevanovity Dusán dalszövegíró?",
+        "a": "Zorán"
+      },
+      {
+        "q": "Melyik hazai településen forgatják A mi kis falunk külső jeleneteit?",
+        "a": "Pilisszentlélek"
+      },
+      {
+        "q": "Melyik színésznő nyerte 2026-ban a legjobb női főszereplő Oscart a Hamnetért?",
+        "a": "Jessie Buckley"
+      },
+      {
+        "q": "Melyik 2024-es animációs folytatásban jelenik meg Feszkó az érzelmek között?",
+        "a": "Agymanók 2 (Inside Out 2)"
+      },
+      {
+        "q": "Ki játszotta a főszerepet az 1994-es A maszk című vígjátékban?",
+        "a": "Jim Carrey"
+      },
+      {
+        "q": "Melyik zöld ruhás testvér Super Mario állandó társa a Nintendo-játékokban?",
+        "a": "Luigi"
+      },
+      {
+        "q": "Hány évad után ért véget 2025 júniusában a Squid Game (Nyerd meg az életed)?",
+        "a": "Három évad"
+      },
+      {
+        "q": "Melyik 2022-es magyar HBO-sorozat játszódik 1985-ben egy budapesti kollégiumban?",
+        "a": "A besúgó"
+      },
+      {
+        "q": "Melyik kanadai rendező jegyzi a 2021-es és 2024-es Dűne mozifilmeket?",
+        "a": "Denis Villeneuve"
+      },
+      {
+        "q": "Melyik ország nyerte a 2026-os bécsi Eurovíziós Dalfesztivált Dara dalával?",
+        "a": "Bulgária"
+      },
+      {
+        "q": "Hogy hívják Mézga Géza feleségét a klasszikus magyar rajzfilmsorozatban?",
+        "a": "Paula"
+      },
+      {
+        "q": "Melyik színésznő nyerte 2025-ben a legjobb női főszereplő Oscart az Anoráért?",
+        "a": "Mikey Madison"
+      },
+      {
+        "q": "Hány évadból áll a 2025 végén lezárult Stranger Things sorozat?",
+        "a": "Öt évadból"
+      },
+      {
+        "q": "Melyik magyar együttes slágere a Santa Maria és a Holnap hajnalig?",
+        "a": "Neoton Família"
+      },
+      {
+        "q": "Melyik Reisz Gábor-film nyert 2023-ban fődíjat a velencei filmfesztiválon?",
+        "a": "Magyarázat mindenre"
+      },
+      {
+        "q": "Melyik magyar színész játszotta a főszerepet az 1993-as Sose halunk meg filmben?",
+        "a": "Koltai Róbert"
+      }
+    ]
+  },
+  {
+    "name": "Tudomány 1",
+    "master": 5,
+    "sub": "Tudomány",
+    "questions": [
+      {
+        "q": "Melyik magyar kutatóorvos nyert nemzetközi díjakat optogenetikai látás-helyreállító terápiájáért?",
+        "a": "Roska Botond"
+      },
+      {
+        "q": "Melyik 2021 végén indított, aranybevonatú tükrű űrtávcső vizsgálja a korai univerzumot?",
+        "a": "James Webb űrtávcső"
+      },
+      {
+        "q": "Melyik belső szervünk termeli az epét?",
+        "a": "A máj"
+      },
+      {
+        "q": "Melyik fekete-fehér csíkos, betegségeket is terjeszthető inváziós szúnyogfaj terjedt el hazánkban?",
+        "a": "Ázsiai tigrisszúnyog"
+      },
+      {
+        "q": "Az autó melyik kulcsfontosságú alkatrészét találta fel Bánki Donát és Csonka János?",
+        "a": "A porlasztót (karburátort)"
+      },
+      {
+        "q": "Melyik ország Csang-o-6 szondája hozott először kőzetmintát 2024-ben a Hold túlsó oldaláról?",
+        "a": "Kína"
+      },
+      {
+        "q": "Melyik rövidítéssel jelölik a \"molekuláris ollóként\" ismert modern génszerkesztő módszert?",
+        "a": "CRISPR (CRISPR-Cas9)"
+      },
+      {
+        "q": "Melyik középkori dán királyról nevezték el a vezeték nélküli Bluetooth szabványt?",
+        "a": "Kékfogú Haraldról"
+      },
+      {
+        "q": "Melyik világszerte használt írószert találta fel Bíró László József 1938-ban?",
+        "a": "A golyóstollat"
+      },
+      {
+        "q": "Melyik apró madár képes egyedüliként tartósan hátrafelé is repülni?",
+        "a": "Kolibri"
+      },
+      {
+        "q": "Melyik magyar biokémikus kapott 2023-ban orvosi Nobel-díjat az mRNS-vakcinák alapjaiért?",
+        "a": "Karikó Katalin"
+      },
+      {
+        "q": "Melyik bolygón repült 2021 és 2024 között a NASA Ingenuity nevű kis helikoptere?",
+        "a": "A Marson"
+      },
+      {
+        "q": "Melyik egységes töltőcsatlakozó lett kötelező az EU-ban az új okostelefonokon 2024 végétől?",
+        "a": "USB-C"
+      },
+      {
+        "q": "Melyik Google DeepMind-rendszer oldotta meg a fehérjék 3D-s szerkezetének előrejelzését?",
+        "a": "AlphaFold"
+      },
+      {
+        "q": "Melyik elemi részecske létezését igazolták 2012-ben a svájci CERN részecskegyorsítójában?",
+        "a": "Higgs-bozon"
+      },
+      {
+        "q": "Melyik magyar orvost nevezik a gyermekágyi láz legyőzéséért \"az anyák megmentőjének\"?",
+        "a": "Semmelweis Ignác"
+      },
+      {
+        "q": "Melyik dél-afrikai városban végezte Christiaan Barnard az első emberi szívátültetést 1967-ben?",
+        "a": "Fokvárosban"
+      },
+      {
+        "q": "Melyik cég indította el 2022 novemberében a világszerte elterjedt ChatGPT chatbotot?",
+        "a": "OpenAI"
+      },
+      {
+        "q": "Melyik magyar származású fizikust nevezték a \"hidrogénbomba atyjának\"?",
+        "a": "Teller Ede"
+      },
+      {
+        "q": "Melyik amerikai űrvállalat fejlesztette ki a visszatérő, újrahasznosítható Falcon 9 rakétát?",
+        "a": "SpaceX"
+      },
+      {
+        "q": "Mi volt a neve a BME-n épített, 2012-ben pályára állt első teljesen magyar műholdnak?",
+        "a": "Masat-1"
+      },
+      {
+        "q": "Melyik skót kutató fedezte fel 1928-ban az első antibiotikumot, a penicillint?",
+        "a": "Alexander Fleming"
+      },
+      {
+        "q": "Melyik gáz alkotja a Föld légkörének legnagyobb részét, mintegy 78 százalékát?",
+        "a": "Nitrogén"
+      },
+      {
+        "q": "Hogyan nevezik a kémiában a reakciót gyorsító, de abban el nem fogyó anyagot?",
+        "a": "Katalizátor"
+      },
+      {
+        "q": "Melyik SI-mértékegységben mérik a hang és a hullámok frekvenciáját?",
+        "a": "Hertz (Hz)"
+      },
+      {
+        "q": "Milyen anyagból áll az orrszarvú tülke, amely valójában nem csont?",
+        "a": "Szaru (keratin)"
+      },
+      {
+        "q": "Mi a neve a SpaceX alacsony pályás műholdas internetszolgáltatásának?",
+        "a": "Starlink"
+      },
+      {
+        "q": "Melyik vitamin hiánya okozta régen a tengerészeknél a skorbutot?",
+        "a": "C-vitamin"
+      },
+      {
+        "q": "Melyik, a magyar pusztákon is fokozottan védett faj Európa legnagyobb röpképes madara?",
+        "a": "Túzok"
+      },
+      {
+        "q": "Melyik magyar fizikus kapott Nobel-díjat 1971-ben a holográfia feltalálásáért?",
+        "a": "Gábor Dénes"
+      },
+      {
+        "q": "Melyik hónapban kering a Föld a pályáján a legközelebb a Naphoz?",
+        "a": "Januárban"
+      },
+      {
+        "q": "Melyik növény horogvégű termése ihlette 1941-ben a tépőzár feltalálását?",
+        "a": "Bojtorján (bogáncs)"
+      },
+      {
+        "q": "Melyik fehér tollazatú, védett gázlómadár a magyar természetvédelem címerállata?",
+        "a": "Nagy kócsag"
+      },
+      {
+        "q": "Melyik 2026 áprilisában repült NASA-küldetés vitt újra embereket a Hold megkerülésére?",
+        "a": "Artemis II"
+      },
+      {
+        "q": "Milyen színű rendszámmal jelölik Magyarországon 2015 óta a tisztán elektromos autókat?",
+        "a": "Zöld"
+      },
+      {
+        "q": "Melyik fém adja a modern elektromos autók és okostelefonok akkumulátorainak alapját?",
+        "a": "Lítium"
+      },
+      {
+        "q": "Melyik hárombetűs technológia teszi lehetővé az érintéses mobil- és bankkártyás fizetést?",
+        "a": "NFC"
+      },
+      {
+        "q": "Melyik ma élő állat testhossza haladhatja meg a 30 métert?",
+        "a": "Kék bálna"
+      },
+      {
+        "q": "Mivel foglalkozott idősebb Rubik Ernő, a bűvös kocka feltalálójának édesapja?",
+        "a": "Vitorlázórepülő-tervezéssel"
+      },
+      {
+        "q": "Melyik rövid életű magyarországi kérészfaj nyári rajzása a híres tiszavirágzás?",
+        "a": "Tiszavirág"
+      },
+      {
+        "q": "Melyik érzékszervünkben található a kalapács, az üllő és a kengyel nevű három csontocska?",
+        "a": "A fülben (középfülben)"
+      },
+      {
+        "q": "Melyik magyar fizikus hajtotta végre 1946-ban a világ egyik első Hold-radar kísérletét?",
+        "a": "Bay Zoltán"
+      },
+      {
+        "q": "Melyik fehér agyagásvány a hagyományos porcelángyártás fő alapanyaga?",
+        "a": "Kaolin"
+      },
+      {
+        "q": "Melyik betegség kezelésére fejlesztették eredetileg a fogyasztószerként elhíresült Ozempicet?",
+        "a": "2-es típusú cukorbetegség"
+      },
+      {
+        "q": "Hogyan nevezik a Hold azon síkságát, ahol 1969-ben az Apollo-11 leszállt?",
+        "a": "Nyugalom Tengere"
+      },
+      {
+        "q": "Melyik magyar városban működik az európai ELI-ALPS lézeres kutatóközpont?",
+        "a": "Szegeden"
+      },
+      {
+        "q": "Mely két élőlénycsoport szimbiózisából alakul ki a zuzmó?",
+        "a": "Gombák és algák (moszatok)"
+      },
+      {
+        "q": "Melyik magyar matematikus dolgozta ki a mai digitális számítógépek működési elvét?",
+        "a": "Neumann János"
+      },
+      {
+        "q": "Ki az a magyar kutatóűrhajós, aki 2025 júniusában eljutott a Nemzetközi Űrállomásra?",
+        "a": "Kapu Tibor"
+      },
+      {
+        "q": "Körülbelül hány km/s a fény terjedési sebessége vákuumban?",
+        "a": "300 000 km/s"
+      }
+    ]
+  },
+  {
+    "name": "Tudomány 2",
+    "master": 5,
+    "sub": "Tudomány",
+    "questions": [
+      {
+        "q": "Melyik törpebolygóról készített először közeli fotókat 2015-ben a New Horizons űrszonda?",
+        "a": "A Plútóról"
+      },
+      {
+        "q": "Melyik kutyaféle tért vissza látványosan nagy számban Magyarországra az utóbbi évtizedekben?",
+        "a": "Aranysakál (nádi farkas)"
+      },
+      {
+        "q": "Melyik 1977-ben indított űrszonda lépett be 2012-ben elsőként a csillagközi térbe?",
+        "a": "Voyager-1"
+      },
+      {
+        "q": "Melyik fokozottan védett, az Alföldön élő faj Magyarország legritkább mérges kígyója?",
+        "a": "Rákosi vipera"
+      },
+      {
+        "q": "Melyik, Einstein által megjósolt téridő-hullámokat észlelték először közvetlenül 2015-ben?",
+        "a": "Gravitációs hullámokat"
+      },
+      {
+        "q": "Mi a neve a magyar nemzeti űrhajós programnak, amellyel Kapu Tibor az űrbe repült?",
+        "a": "HUNOR"
+      },
+      {
+        "q": "Melyik magyar vegyész találta fel 1836-ban a zajmentes, biztonságos foszforos gyufát?",
+        "a": "Irinyi János"
+      },
+      {
+        "q": "Melyik tengeri élőlény mirigyéből nyerték az ókorban a méregdrága bíborfestéket?",
+        "a": "Bíborcsiga"
+      },
+      {
+        "q": "Melyik szigetországban őshonos a röpképtelen kivi madár?",
+        "a": "Új-Zélandon"
+      },
+      {
+        "q": "Melyik vércsoportú ember tekinthető az AB0-rendszerben univerzális véradónak?",
+        "a": "0 (nullás)"
+      },
+      {
+        "q": "Mi a neve a fűtésre és hűtésre használt, környezeti hőt átmozgató modern berendezésnek?",
+        "a": "Hőszivattyú"
+      },
+      {
+        "q": "Mi az elektromos ellenállás SI-mértékegysége?",
+        "a": "Ohm"
+      },
+      {
+        "q": "Melyik magyar mérnök találta fel 1877-ben a telefonközpontot, majd indította el a Telefonhírmondót?",
+        "a": "Puskás Tivadar"
+      },
+      {
+        "q": "Melyik magyar mérnök volt a híres amerikai Ford T-modell egyik főtervezője?",
+        "a": "Galamb József"
+      },
+      {
+        "q": "Melyik magyar biofizikus kapott 1961-ben orvosi Nobel-díjat a belső fül kutatásáért?",
+        "a": "Békésy György"
+      },
+      {
+        "q": "Melyik a leggyorsabb szárazföldi emlős rövid távon?",
+        "a": "Gepárd"
+      },
+      {
+        "q": "Melyik növénycsaládba tartoznak a fás szárú óriás bambuszok?",
+        "a": "Pázsitfűfélék (fűfélék)"
+      },
+      {
+        "q": "Melyik színű LED feltalálása hozott 2014-ben Nobel-díjat, lehetővé téve a fehér LED-et?",
+        "a": "Kék LED"
+      },
+      {
+        "q": "Melyik egyetlen szénatom vastagságú, rendkívül erős anyag felfedezése ért 2010-ben Nobel-díjat?",
+        "a": "Grafén"
+      },
+      {
+        "q": "Milyen hanghullámok segítségével tájékozódnak éjszaka a denevérek?",
+        "a": "Ultrahanggal"
+      },
+      {
+        "q": "Melyik magyar matematikus kapta meg 2021-ben a \"matematikusok Nobel-díját\", az Abel-díjat?",
+        "a": "Lovász László"
+      },
+      {
+        "q": "Melyik kutatási területet jutalmazta a 2024-es fizikai Nobel-díj a neurális hálózatokért?",
+        "a": "Gépi tanulás (mesterséges intelligencia)"
+      },
+      {
+        "q": "Melyik föld alatti megújuló hőforrás terén kiemelkedőek Magyarország geológiai adottságai?",
+        "a": "Geotermikus energia (hévíz)"
+      },
+      {
+        "q": "Melyik európai műholdas navigációs rendszer az amerikai GPS uniós párja?",
+        "a": "Galileo"
+      },
+      {
+        "q": "Melyik tengeri hal úszik függőleges testtartásban, és hímje hordja ki a kicsiket?",
+        "a": "Csikóhal"
+      },
+      {
+        "q": "Melyik 17. századi német csillagász fogalmazta meg a bolygómozgás három törvényét?",
+        "a": "Johannes Kepler"
+      },
+      {
+        "q": "Mi a neve a BME-n felfedezett, egyetlen stabil egyensúlyi pontú, önmagát felállító testnek?",
+        "a": "Gömböc"
+      },
+      {
+        "q": "Milyen villamos gép működési elvét írta le Jedlik Ányos a német Siemens előtt?",
+        "a": "A dinamóét"
+      },
+      {
+        "q": "Melyik évben tették közzé az emberiség első \"fényképét\" egy fekete lyuk árnyékáról?",
+        "a": "2019-ben"
+      },
+      {
+        "q": "Milyen színűre változik a kék lakmuszpapír savas oldat hatására?",
+        "a": "Pirosra (vörösre)"
+      },
+      {
+        "q": "Melyik nukleinsav-típus rövidítése szerepel a modern COVID-19 vakcinák nevében?",
+        "a": "mRNS (hírvivő RNS)"
+      },
+      {
+        "q": "Melyik rettegett vírusos betegség ellen védenek a szájon át adott Sabin-cseppek?",
+        "a": "Gyermekbénulás (polio)"
+      },
+      {
+        "q": "Hogyan nevezik a biológiában az élőlények szín- és alakutánzó alkalmazkodását?",
+        "a": "Mimikri"
+      },
+      {
+        "q": "Melyik fém régi magyar neve a horgany?",
+        "a": "Cink"
+      },
+      {
+        "q": "Melyik magyar fizikus kapott 2023-ban Nobel-díjat az attoszekundumos fényimpulzusokért?",
+        "a": "Krausz Ferenc"
+      },
+      {
+        "q": "Melyik kémiai elem kristályos változata a gyémánt és a grafit is?",
+        "a": "Szén"
+      },
+      {
+        "q": "Melyik hárombetűs rövidítés jelöli a mozgó alkatrész nélküli, gyors félvezetős háttértárat?",
+        "a": "SSD"
+      },
+      {
+        "q": "Melyik ismert rost- és gyógynövénnyel tartozik egy családba a sörfőzéshez használt komló?",
+        "a": "Kender (kenderfélék)"
+      },
+      {
+        "q": "Melyik híres geofizikai mérőműszert találta fel Eötvös Loránd?",
+        "a": "A torziós ingát"
+      },
+      {
+        "q": "Melyik magyar tudós izolálta a C-vitamint szegedi paprikából, Nobel-díjat nyerve 1937-ben?",
+        "a": "Szent-Györgyi Albert"
+      },
+      {
+        "q": "Melyik nemesgázzal töltött izzólámpát fejlesztette ki Bródy Imre az 1930-as években?",
+        "a": "Kriptonlámpa (kripton)"
+      },
+      {
+        "q": "Melyik 2022-es NASA-küldetés csapódott szándékosan egy kisbolygóba, eltérítve a pályáját?",
+        "a": "DART"
+      },
+      {
+        "q": "Hogyan hívták Puskás Tivadar 1893-ban indult, a rádió elődjének számító találmányát?",
+        "a": "Telefonhírmondó"
+      },
+      {
+        "q": "Melyik őshonos magyar szarvasmarhafajta híres hatalmas, lant alakú szarvairól?",
+        "a": "Magyar szürkemarha"
+      },
+      {
+        "q": "Melyik kétbetűs rövidítés jelöli a telefonnal beolvasható, négyzet alakú mátrixkódot?",
+        "a": "QR-kód"
+      },
+      {
+        "q": "Melyik légköri réteg regenerálódik lassan a freonok betiltása, a Montreali jegyzőkönyv óta?",
+        "a": "Az ózonréteg"
+      },
+      {
+        "q": "Melyik zsírban oldódó vitamin hiánya okoz elsősorban farkasvakságot?",
+        "a": "A-vitamin"
+      },
+      {
+        "q": "Melyik üvegházhatású gázt bocsátják ki nagy mennyiségben a kérődzők és a földgázbányászat?",
+        "a": "Metán (CH4)"
+      },
+      {
+        "q": "Hány atomreaktor-blokk épült meg az 1980-as években a Paksi Atomerőműben?",
+        "a": "4"
+      },
+      {
+        "q": "Mi volt a neve Jurij Gagarin 1961-es történelmi űrhajójának?",
+        "a": "Vosztok-1"
+      }
+    ]
+  },
+  {
+    "name": "Tudomány 3",
+    "master": 5,
+    "sub": "Tudomány",
+    "questions": [
+      {
+        "q": "Melyik ország autóiparában fejlesztették ki eredetileg a ma világszerte használt QR-kódot?",
+        "a": "Japánban"
+      },
+      {
+        "q": "Milyen híres \"gondolkodó\" szerkezetet épített Kempelen Farkas a 18. században?",
+        "a": "Sakkautomatát (a Törököt)"
+      },
+      {
+        "q": "Mit mér a 0-tól 12-ig terjedő Beaufort-skála?",
+        "a": "A szélerősséget"
+      },
+      {
+        "q": "Melyik magyar mérnök nevéhez fűződik a hosszan játszó mikrobarázdás hanglemez (LP)?",
+        "a": "Goldmark Péter Károly"
+      },
+      {
+        "q": "Melyik szobahőmérsékleten folyékony fém ötvözetei a fogászatban is ismert amalgámok?",
+        "a": "Higany"
+      },
+      {
+        "q": "Melyik betű jelenik meg a webcímek elején a HTTP után, ha titkosított a kapcsolat?",
+        "a": "S (HTTPS)"
+      },
+      {
+        "q": "Hogyan nevezik az 5 milliméternél kisebb, óceánokban is kimutatott műanyagdarabkákat?",
+        "a": "Mikroműanyag"
+      },
+      {
+        "q": "Melyik göndör szőrű, őshonos magyar sertésfajta híres jó minőségű zsírjáról?",
+        "a": "Mangalica"
+      },
+      {
+        "q": "Melyik népszerű, kezdőknek szánt programozási nyelv egyik megalkotója volt Kemény János?",
+        "a": "BASIC"
+      },
+      {
+        "q": "Melyik zsírban oldódó vitamin elengedhetetlen a normális véralvadáshoz?",
+        "a": "K-vitamin"
+      },
+      {
+        "q": "Mi a neve a telefonokba épített, fizikai kártyát nem igénylő digitális SIM-technológiának?",
+        "a": "eSIM"
+      },
+      {
+        "q": "Ki volt a második ember, aki 1969-ben a Hold felszínére lépett?",
+        "a": "Buzz (Edwin) Aldrin"
+      },
+      {
+        "q": "Melyik magyar mérnök a villamos vasúti vontatás és a fázisváltós villanymozdony úttörője?",
+        "a": "Kandó Kálmán"
+      },
+      {
+        "q": "Melyik magyar származású fizikus vált világhírűvé a komplex hálózatok kutatásával?",
+        "a": "Barabási Albert-László"
+      },
+      {
+        "q": "Mely mitológiai lényekről nevezték el a tengeri tehenek (pl. lamantin) rendjét?",
+        "a": "Szirének"
+      },
+      {
+        "q": "Melyik könnyűfémet nevezték régen \"magyar ezüstnek\" hazai bauxitkincse miatt?",
+        "a": "Alumínium"
+      },
+      {
+        "q": "Melyik szervrendszerben él az immunrendszert erősen befolyásoló emberi mikrobiom legnagyobb része?",
+        "a": "A bélrendszerben (vastagbélben)"
+      },
+      {
+        "q": "Melyik színpompás, méhekkel táplálkozó madár fészkel hazánkban löszfalakba vájt üregekben?",
+        "a": "Gyurgyalag"
+      },
+      {
+        "q": "Melyik, 2024-ben először indítótorony karjaival elkapott óriásrakétát fejleszti a SpaceX?",
+        "a": "Starship (Super Heavy)"
+      },
+      {
+        "q": "Melyik megújuló energiaforrás adja ma a legnagyobb részt Magyarország zöldáram-termeléséből?",
+        "a": "Napenergia (napelemek)"
+      },
+      {
+        "q": "Melyik csillagokban zajló energiatermelő folyamatot próbálják utánozni a fúziós reaktorokban?",
+        "a": "Magfúzió"
+      },
+      {
+        "q": "Melyik amerikai obszervatórium-pár észlelte 2015-ben először a gravitációs hullámokat?",
+        "a": "LIGO"
+      },
+      {
+        "q": "Melyik tudományágban kapott 1963-ban Nobel-díjat a magyar származású Wigner Jenő?",
+        "a": "Fizika"
+      },
+      {
+        "q": "Melyik érzékszervünkben találhatók a fényérzékelő csapok és pálcikák?",
+        "a": "A szemben (retinában)"
+      },
+      {
+        "q": "Melyik súlyos trópusi betegséget terjeszti Afrikában a cecelégy?",
+        "a": "Álomkórt"
+      },
+      {
+        "q": "Melyik fa levelével táplálkozik szinte kizárólag a koala?",
+        "a": "Eukaliptusz"
+      },
+      {
+        "q": "Melyik magyar BME-s zsebműhold mérte 2021-től a Föld körüli elektromágneses szmogot?",
+        "a": "SMOG-1"
+      },
+      {
+        "q": "Milyen típusú elektromágneses sugárzás tartományában \"lát\" elsősorban a James Webb űrtávcső?",
+        "a": "Infravörös"
+      },
+      {
+        "q": "Melyik fa külső kérgéből készül a borosdugókhoz használt természetes parafa?",
+        "a": "Paratölgy"
+      },
+      {
+        "q": "Mivel foglalkozik az etológia tudománya?",
+        "a": "Az állatok viselkedésével"
+      },
+      {
+        "q": "Melyik rövidítés jelöli a weboldalak \"nem vagyok robot\" ember-gép megkülönböztető tesztjét?",
+        "a": "CAPTCHA"
+      },
+      {
+        "q": "Melyik hárombetűs rövidítés jelöli a mai nagy nyelvi modelleket angolul (pl. ChatGPT)?",
+        "a": "LLM (Large Language Model)"
+      },
+      {
+        "q": "Milyen állat volt Dolly, az 1996-ban testi sejtből klónozott első emlős?",
+        "a": "Juh (bárány)"
+      },
+      {
+        "q": "Hány kereke volt Karl Benz 1886-os első benzinmotoros autójának?",
+        "a": "Három"
+      },
+      {
+        "q": "Melyik országról nevezte el Marie Curie az általa felfedezett polóniumot?",
+        "a": "Lengyelországról"
+      },
+      {
+        "q": "Melyik kihalt emberfaj teljes genomjának feltérképezése ért 2022-ben orvosi Nobel-díjat?",
+        "a": "Neandervölgyi ember"
+      },
+      {
+        "q": "Melyik európai űrszonda leszállóegysége, a Philae landolt 2014-ben először egy üstökösön?",
+        "a": "Rosetta"
+      },
+      {
+        "q": "Kit választottak Kapu Tibor mellé tartalékos kutatóűrhajósnak a magyar HUNOR-programban?",
+        "a": "Cserényi Gyula"
+      },
+      {
+        "q": "Melyik az egyetlen Magyarországon őshonos, védett teknősfaj?",
+        "a": "Mocsári teknős"
+      },
+      {
+        "q": "Melyik ma élő nagymacska a legnagyobb testű macskaféle a világon?",
+        "a": "Szibériai (amuri) tigris"
+      },
+      {
+        "q": "Melyik robbanékony vegyület a Nobel által feltalált dinamit fő hatóanyaga?",
+        "a": "Nitroglicerin"
+      },
+      {
+        "q": "Mi a neve a NASA 2021-ben a Marson landolt, kőzetmintákat gyűjtő modern marsjárójának?",
+        "a": "Perseverance"
+      },
+      {
+        "q": "Melyik magyar cég \"Vízszimatoló\" műszere jutott el 2025-ben első magyar eszközként a Holdra?",
+        "a": "Puli Space (Technologies)"
+      },
+      {
+        "q": "Melyik, a Naphoz legközelebbi csillag körül fedeztek fel 2016-ban Föld-méretű exobolygót?",
+        "a": "Proxima Centauri"
+      },
+      {
+        "q": "Melyik 2017-ben indult magyar digitális egészségügyi rendszerben érhetők el az e-receptek?",
+        "a": "EESZT"
+      },
+      {
+        "q": "Melyik angol fizikus fedezte fel az elektromágneses indukciót és az elektrolízis törvényeit?",
+        "a": "Michael Faraday"
+      },
+      {
+        "q": "Melyik nagy testű rágcsáló tért vissza sikeresen a magyar folyókhoz, gátakat és várakat építve?",
+        "a": "Eurázsiai hód"
+      },
+      {
+        "q": "Hogyan nevezik a mutatót, amely egy ember vagy termék teljes üvegházgáz-kibocsátását méri?",
+        "a": "Szénlábnyom"
+      },
+      {
+        "q": "Melyik madár rakja tojásait más madarak fészkébe, hogy azok költsék ki?",
+        "a": "Kakukk"
+      },
+      {
+        "q": "Melyik magyar vegyész kapott 1943-ban Nobel-díjat a radioaktív nyomjelzés feltalálásáért?",
+        "a": "Hevesy György"
+      }
+    ]
+  },
+  {
+    "name": "Tudomány 4",
+    "master": 5,
+    "sub": "Tudomány",
+    "questions": [
+      {
+        "q": "Mi a nyomás és a légnyomás SI-mértékegysége?",
+        "a": "Pascal (Pa)"
+      },
+      {
+        "q": "Melyik amerikai államról kapta a nevét a burgonyatermést pusztító krumplibogár?",
+        "a": "Colorado (kolorádóbogár)"
+      },
+      {
+        "q": "Melyik technológiával nyomtatnak ma már egyedi fogászati pótlásokat és orvosi implantátumokat?",
+        "a": "3D nyomtatás"
+      },
+      {
+        "q": "Melyik emlősrendbe tartozik a hosszú, csavart agyaráról ismert sarki narvál?",
+        "a": "Cetek"
+      },
+      {
+        "q": "Melyik svájci-francia határon lévő, 27 km-es gyűrűben ütköztetnek protonokat a CERN kutatói?",
+        "a": "Nagy Hadronütköztető (LHC)"
+      },
+      {
+        "q": "Melyik ókori világkép tekintette a Földet a világegyetem mozdulatlan középpontjának?",
+        "a": "Geocentrikus világkép"
+      },
+      {
+        "q": "Melyik világhírű magyar agykutató volt 2020 és 2026 között a Magyar Tudományos Akadémia elnöke?",
+        "a": "Freund Tamás"
+      },
+      {
+        "q": "Melyik 19. századi magyar matematikus alkotta meg a nem-euklideszi (hiperbolikus) geometriát?",
+        "a": "Bolyai János"
+      },
+      {
+        "q": "Hány Nobel-díj-átadáson vett részt személyesen a díj alapítója, Alfred Nobel?",
+        "a": "Egyen sem (halála után alapították)"
+      },
+      {
+        "q": "Melyik űrhajóval vitte a NASA az Artemis II négy űrhajósát 2026 áprilisában a Hold köré?",
+        "a": "Orion"
+      },
+      {
+        "q": "Milyen típusú számítógép használ a hagyományos bitek helyett szuperpozícióban lévő qubiteket?",
+        "a": "Kvantumszámítógép"
+      },
+      {
+        "q": "Melyik emberi szerv középső kötőszövetes rétege az irha?",
+        "a": "A bőr"
+      },
+      {
+        "q": "Melyik kifejezés jelöli a távoli szervereken futó adattárolást és szolgáltatásokat?",
+        "a": "Felhőalapú számítás (cloud)"
+      },
+      {
+        "q": "Melyik, veszély esetén gömb alakúra fújódó hal a japán fugu fogás alapanyaga?",
+        "a": "Gömbhal"
+      },
+      {
+        "q": "Mi a közismert sportos neve a könyök túlterheléséből adódó ín- és csonthártyagyulladásnak?",
+        "a": "Teniszkönyök"
+      },
+      {
+        "q": "Melyik nagy testű, fehér, zsinóros szőrű őshonos magyar pásztorkutya őrizte a nyájakat?",
+        "a": "Komondor"
+      },
+      {
+        "q": "Melyik amerikai csipgyártó óriás legendás vezetője volt a magyar Gróf András (Andy Grove)?",
+        "a": "Intel"
+      },
+      {
+        "q": "Melyik 2015-ös nemzetközi klímaegyezmény célja a globális felmelegedés 1,5-2 fok alatt tartása?",
+        "a": "Párizsi klímaegyezmény"
+      },
+      {
+        "q": "Melyik sejten belüli \"öngyógyító\" újrahasznosító folyamat felfedezése ért 2016-ban orvosi Nobel-díjat?",
+        "a": "Autofágia"
+      },
+      {
+        "q": "Melyik nemesfém vegyjele az Ag a periódusos rendszerben?",
+        "a": "Ezüst"
+      },
+      {
+        "q": "Melyik fokozottan védett ragadozó madár a magyar mondavilág turuljának egyik mintája?",
+        "a": "Kerecsensólyom"
+      },
+      {
+        "q": "Melyik 1974-ben feltalált magyar térbeli logikai játék lett a világ legnépszerűbb fejtörője?",
+        "a": "Rubik-kocka (bűvös kocka)"
+      },
+      {
+        "q": "Melyik, erdők mélyén fészkelő, félénk, védett madár a fehér gólya közeli rokona hazánkban?",
+        "a": "Fekete gólya"
+      },
+      {
+        "q": "Mi a fényáram SI-mértékegysége, amelyet a mai LED-izzók dobozán is feltüntetnek?",
+        "a": "Lumen (lm)"
+      },
+      {
+        "q": "Mi az ókori egyiptomiak szent bogarának, a szkarabeusznak a magyar neve?",
+        "a": "Galacsinhajtó bogár"
+      },
+      {
+        "q": "Mi a neve annak az adatbázis-technológiának, amely a Bitcoin és más kriptovaluták alapját adja?",
+        "a": "Blokklánc (blockchain)"
+      },
+      {
+        "q": "Melyik inváziós, erős allergiát okozó gyomnövény nyár végi pollenje kínoz magyarok százezreit?",
+        "a": "Parlagfű"
+      },
+      {
+        "q": "Hogyan nevezik a fény elemi részecskéit, kvantumait?",
+        "a": "Foton"
+      },
+      {
+        "q": "Melyik hazánkban is élő bogár Európa legnagyobb bogara, hímje agancsszerű rágót visel?",
+        "a": "Szarvasbogár"
+      },
+      {
+        "q": "Mi a neve Elon Musk agy-számítógép implantátumokat fejlesztő neurotechnológiai cégének?",
+        "a": "Neuralink"
+      },
+      {
+        "q": "Melyik vezeték nélküli helyi hálózati szabvány neve született a \"Wireless Fidelity\" szójátékból?",
+        "a": "Wi-Fi"
+      },
+      {
+        "q": "Melyik 2018-ban indított NASA-űrszonda repült minden eddiginél közelebb a Nap koronájához?",
+        "a": "Parker Solar Probe"
+      },
+      {
+        "q": "Melyik apró, füttyentéssel figyelmeztető, védett pusztai rágcsáló él föld alatti járatokban?",
+        "a": "Ürge"
+      },
+      {
+        "q": "Mi a neve az egypúpú tevének?",
+        "a": "Dromedár"
+      },
+      {
+        "q": "Melyik új betűszavas nevet viseli 2023 óta a Magyar Kutatási Hálózat (korábban ELKH)?",
+        "a": "HUN-REN"
+      },
+      {
+        "q": "Mi a hivatalos magyar növénytani neve a gyulladáscsökkentő kamillateát adó gyógynövénynek?",
+        "a": "Orvosi székfű"
+      },
+      {
+        "q": "Melyik négybetűs rövidítés jelöli a szerves fénykibocsátó diódás, mély feketét adó kijelzőket?",
+        "a": "OLED"
+      },
+      {
+        "q": "Melyik ma is elterjedt találmányt szerelte fel fia triciklijére 1888-ban John Dunlop?",
+        "a": "Felfújható gumikereket"
+      },
+      {
+        "q": "Melyik kémiai elem \"zöld\" változatát állítják elő megújuló árammal vízbontással üzemanyagként?",
+        "a": "Hidrogén"
+      },
+      {
+        "q": "Mi történik a szemérmes mimóza leveleivel, ha finoman megérintjük őket?",
+        "a": "Összecsukódnak"
+      },
+      {
+        "q": "Hogyan nevezik a mesterséges intelligencia által készített, megtévesztően élethű hamis videókat?",
+        "a": "Deepfake"
+      },
+      {
+        "q": "Melyik magyar származású vegyész kapott 1994-ben Nobel-díjat a karbokationok kutatásáért?",
+        "a": "Oláh György"
+      },
+      {
+        "q": "Hogyan nevezik a Csendes-óceán időszakos felmelegedését okozó globális éghajlati jelenséget?",
+        "a": "El Nino"
+      },
+      {
+        "q": "Melyik ötödik generációs mobilhálózati szabvány hozta el a gigabites mobilinternetet?",
+        "a": "5G"
+      },
+      {
+        "q": "Melyik, 2025-ben indult kereskedelmi űrmisszióval jutott fel Kapu Tibor az űrállomásra?",
+        "a": "Axiom-4 (Ax-4)"
+      },
+      {
+        "q": "Melyik ércből, a vöröses agyagos kőzetből állítják elő iparilag az alumíniumot?",
+        "a": "Bauxitból"
+      },
+      {
+        "q": "Melyik fa levelével táplálkozik szinte kizárólag a selyemlepke hernyója?",
+        "a": "Fehér eperfa"
+      },
+      {
+        "q": "Melyik amerikai immunológussal megosztva kapta meg Karikó Katalin a 2023-as orvosi Nobel-díjat?",
+        "a": "Drew Weissman"
+      },
+      {
+        "q": "Melyik 2013 óta hazánkban tömegesen elterjedt, ősszel lakásokba húzódó rovar a büdösbogár?",
+        "a": "Ázsiai márványospoloska"
+      },
+      {
+        "q": "A másodperc hányadrésze az attoszekundum, amelynek kutatásáért Krausz Ferenc Nobel-díjat kapott?",
+        "a": "Trilliomod része"
+      }
+    ]
+  },
+  {
+    "name": "Vegyes 1",
+    "master": 6,
+    "sub": "Vegyes",
+    "questions": [
+      {
+        "q": "Melyik barcelonai bazilika lett 2026-ban a világ legmagasabb temploma?",
+        "a": "Sagrada Família"
+      },
+      {
+        "q": "Ki a sakálfejű isten az ókori egyiptomi mitológiában?",
+        "a": "Anubisz"
+      },
+      {
+        "q": "Hány perc pontosan egy fertályóra?",
+        "a": "15 perc"
+      },
+      {
+        "q": "Milyen bor-szóda arányból áll a klasszikus magyar hosszúlépés fröccs?",
+        "a": "1 dl bor, 2 dl szóda"
+      },
+      {
+        "q": "Melyik magyar író nyerte el 2002-ben a Sorstalansággal az irodalmi Nobelt?",
+        "a": "Kertész Imre"
+      },
+      {
+        "q": "Melyik kártyajáték másik neve egy kétjegyű szám, két azonos számjeggyel?",
+        "a": "Snapszer (66)"
+      },
+      {
+        "q": "Kinek a fonalával jutott ki Thészeusz a krétai labirintusból?",
+        "a": "Ariadné"
+      },
+      {
+        "q": "Mennyi a kötelező visszaváltási díj a magyar REpont automatáknál 2024 óta?",
+        "a": "50 forint"
+      },
+      {
+        "q": "Kinek az agyműtétjéről szól az Utazás a koponyám körül című regény?",
+        "a": "Karinthy Frigyes"
+      },
+      {
+        "q": "Melyik magyar városból származik az 1869-ben alapított Pick téliszalámi?",
+        "a": "Szeged"
+      },
+      {
+        "q": "Melyik japán sztárépítész tervezte a Városligetben álló Magyar Zene Házát?",
+        "a": "Fudzsimoto Szó (Sou Fujimoto)"
+      },
+      {
+        "q": "Melyik két dán szó összevonásából ered a LEGO márkanév?",
+        "a": "Leg godt (Játssz jól)"
+      },
+      {
+        "q": "Hogyan nevezik a bíborosok zárt pápaválasztó gyűlését?",
+        "a": "Konklávé"
+      },
+      {
+        "q": "Melyik szín árnyalata lett először a Pantone 2026-os év színe (Cloud Dancer)?",
+        "a": "Fehér"
+      },
+      {
+        "q": "Melyik városunkban alapították a kultikus magyar Tisza Cipő gyárát?",
+        "a": "Martfű"
+      },
+      {
+        "q": "Melyik magyar író nyerte el 2025-ben az irodalmi Nobel-díjat?",
+        "a": "Krasznahorkai László"
+      },
+      {
+        "q": "Mit jelent oroszul szó szerint a vodka szó?",
+        "a": "Vizecske"
+      },
+      {
+        "q": "Melyik hónapban van a 40 napos esőt ígérő Medárd napja?",
+        "a": "Június (június 8.)"
+      },
+      {
+        "q": "Melyik japán író világhírű, 2009-ben megjelent regénytrilógiája az 1Q84?",
+        "a": "Murakami Haruki"
+      },
+      {
+        "q": "Milyen bútordarabot kezdtek faragni hagyományosan Luca napján?",
+        "a": "Széket (Luca széke)"
+      },
+      {
+        "q": "Melyik utcai művész festménye darálta le félig magát egy 2018-as árverésen?",
+        "a": "Banksy"
+      },
+      {
+        "q": "Melyik zöld olajos mag adja a világszerte népszerű dubaji csoki krémjét?",
+        "a": "Pisztácia"
+      },
+      {
+        "q": "Miből készül a hagyományos magyar hecsedlilekvár?",
+        "a": "Csipkebogyóból"
+      },
+      {
+        "q": "Melyik olasz kávédesszert áll vaníliafagyiból és ráöntött forró eszpresszóból?",
+        "a": "Affogato"
+      },
+      {
+        "q": "Melyik olasz desszert neve jelenti szó szerint, hogy \"dobj fel\"?",
+        "a": "Tiramisu"
+      },
+      {
+        "q": "Melyik magyar faluról ered a sok idegen nyelvbe átkerült \"kocsi\" szó?",
+        "a": "Kocs"
+      },
+      {
+        "q": "Harminc éve egy ötvenest értem, ma már ötszázast. Ki vagyok a bankjegyen?",
+        "a": "II. Rákóczi Ferenc"
+      },
+      {
+        "q": "Melyik budapesti étterem őrzi 2026-ban is hazánk egyetlen 2 Michelin-csillagát?",
+        "a": "Stand"
+      },
+      {
+        "q": "Melyik George Orwell-regényből származik a Nagy Testvér fogalma?",
+        "a": "1984"
+      },
+      {
+        "q": "Melyik budapesti híd átadása nyomán írta Arany János a Híd-avatás balladát?",
+        "a": "Margit híd"
+      },
+      {
+        "q": "Melyik ázsiai konyha nemzeti étele a csípős, erjesztett zöldség, a kimcsi?",
+        "a": "Koreai"
+      },
+      {
+        "q": "\"Itt a kezem, nem disznóláb!\" Mit jelentett régen a disznóláb szó?",
+        "a": "Pisztoly (lőfegyver)"
+      },
+      {
+        "q": "Hogyan büntette meg a Gittegylet Nemecsek Ernőt A Pál utcai fiúkban?",
+        "a": "Kisbetűvel írták a nevét"
+      },
+      {
+        "q": "Melyik gumiabroncsgyár adja ki több mint száz éve a csillagos étteremkalauzt?",
+        "a": "Michelin"
+      },
+      {
+        "q": "Melyik városban tekinthető meg Leonardo Az utolsó vacsora című freskója?",
+        "a": "Milánó"
+      },
+      {
+        "q": "Melyik magyar divattervező becenevéről kapta nevét a Nanushka márka?",
+        "a": "Sándor Szandra"
+      },
+      {
+        "q": "Kinek a palotája a Valhalla a skandináv mitológiában?",
+        "a": "Odin"
+      },
+      {
+        "q": "Mit eszik az, aki smarnit falatozik?",
+        "a": "Császármorzsát"
+      },
+      {
+        "q": "Ki tervezte a budapesti Országház neogótikus épületét?",
+        "a": "Steindl Imre"
+      },
+      {
+        "q": "Milyen poszton játszik Harry a kviddicscsapatban a Harry Potter-könyvekben?",
+        "a": "Fogó"
+      },
+      {
+        "q": "Melyik szeszes ital a Bloody Mary koktél alapja?",
+        "a": "Vodka"
+      },
+      {
+        "q": "Milyen szakmát tanult Munkácsy Mihály, mielőtt festő lett?",
+        "a": "Asztalos"
+      },
+      {
+        "q": "Melyik nyelvből származik a világszerte használt \"emoji\" (kép + karakter) szó?",
+        "a": "Japán"
+      },
+      {
+        "q": "Melyik dán játékgyártó cég neve származik a 'leg godt' (játssz jól) kifejezésből?",
+        "a": "LEGO"
+      },
+      {
+        "q": "Melyik két angol szó összevonásából született a \"podcast\" kifejezés?",
+        "a": "iPod és broadcast"
+      },
+      {
+        "q": "Melyik holland posztimpresszionista festő műve a Csillagos éj?",
+        "a": "Vincent van Gogh"
+      },
+      {
+        "q": "Melyik szlengszót (agyrohadás) választotta 2024 év szavának az Oxford szótár?",
+        "a": "Brain rot"
+      },
+      {
+        "q": "Ki teremtette meg a belga magándetektív, Hercule Poirot alakját?",
+        "a": "Agatha Christie"
+      },
+      {
+        "q": "Melyik híres német reneszánsz festő családja származik a Békés megyei Ajtósról?",
+        "a": "Albrecht Dürer"
+      },
+      {
+        "q": "Mit jelent a diplomáciában használt \"persona non grata\" kifejezés?",
+        "a": "Nem kívánatos személy"
+      }
+    ]
+  },
+  {
+    "name": "Vegyes 2",
+    "master": 6,
+    "sub": "Vegyes",
+    "questions": [
+      {
+        "q": "Melyik országból indult a használt ruhák európai piactere, a Vinted?",
+        "a": "Litvánia"
+      },
+      {
+        "q": "Milyen arányban keverik borból és szódából a legendás Krúdy-fröccsöt?",
+        "a": "9 dl bor, 1 dl szóda"
+      },
+      {
+        "q": "Melyik magyar alapítású fapados légitársaság repül lila-rózsaszín gépekkel?",
+        "a": "Wizz Air"
+      },
+      {
+        "q": "Melyik izraeli történész 2010-es évekbeli világsiker könyve a Sapiens?",
+        "a": "Yuval Noah Harari"
+      },
+      {
+        "q": "Melyik buddhista fogalom jelenti a teljes megnyugvás állapotát?",
+        "a": "Nirvána"
+      },
+      {
+        "q": "Melyik spanyol festőnek volt kék és rózsaszín korszaka is?",
+        "a": "Pablo Picasso"
+      },
+      {
+        "q": "Melyik brit szerző műve A Gyűrűk Ura és A hobbit?",
+        "a": "J. R. R. Tolkien"
+      },
+      {
+        "q": "Hány évenként rendeznek művészeti biennálét?",
+        "a": "Kétévente (kettő)"
+      },
+      {
+        "q": "Melyik két ital kell az Aperol mellé egy klasszikus Aperol Spritzhez?",
+        "a": "Prosecco és szódavíz"
+      },
+      {
+        "q": "Melyik alapanyagból készül a japán eredetű, élénkzöld matcha ital?",
+        "a": "Porrá őrölt zöld teából"
+      },
+      {
+        "q": "Melyik angol kifejezésből rövidült az Airbnb szállásplatform neve?",
+        "a": "Air Bed and Breakfast"
+      },
+      {
+        "q": "A \"hupikék\" a régi \"hupál\" szóból ered. Mit jelentett a hupál ige?",
+        "a": "Üt-ver (kékre ver)"
+      },
+      {
+        "q": "Melyik 2003-as Dan Brown-krimi középpontjában áll a Louvre és Leonardo?",
+        "a": "A Da Vinci-kód"
+      },
+      {
+        "q": "Melyik dél-koreai írónő nyerte el 2024-ben az irodalmi Nobel-díjat?",
+        "a": "Han Kang"
+      },
+      {
+        "q": "Milyen foglalkozást űzött Csontváry Kosztka Tivadar 40 éves koráig?",
+        "a": "Gyógyszerész"
+      },
+      {
+        "q": "Több mint hány gyógynövényből készül a titkos receptű Zwack Unicum?",
+        "a": "Több mint 40"
+      },
+      {
+        "q": "Mit neveztek régen Magyarországon indóháznak?",
+        "a": "Vasútállomást"
+      },
+      {
+        "q": "Melyik évben indult el Budapesten a zöld közbringarendszer, a MOL Bubi?",
+        "a": "2014"
+      },
+      {
+        "q": "Milyen állat látható az olasz Lamborghini sportautómárka logóján?",
+        "a": "Bika"
+      },
+      {
+        "q": "Milyen italt neveznek a magyar borászatban murcinak?",
+        "a": "Erjedőben lévő újbort"
+      },
+      {
+        "q": "Hogyan nevezik a gótikus katedrálisok homlokzatának nagy, kerek ablakait?",
+        "a": "Rózsaablak"
+      },
+      {
+        "q": "Melyik finn városból indult 2014-ben a kék táskás Wolt ételfutár-app?",
+        "a": "Helsinki"
+      },
+      {
+        "q": "Melyik év decemberében nyílt meg újra a 2019-ben leégett párizsi Notre-Dame?",
+        "a": "2024"
+      },
+      {
+        "q": "Kinek a kardjához hasonlítjuk az állandóan fenyegető veszélyt?",
+        "a": "Damoklész"
+      },
+      {
+        "q": "Melyik szigetországról származik a grillezhető, nem elolvadó halloumi sajt?",
+        "a": "Ciprus"
+      },
+      {
+        "q": "Mit jelentett eredetileg latinul a \"miniszter\" szó?",
+        "a": "Szolga"
+      },
+      {
+        "q": "Melyik olasz művész ragasztott falra egy banánt 2019-ben (Comedian)?",
+        "a": "Maurizio Cattelan"
+      },
+      {
+        "q": "Melyik magyar író visszatérő irodalmi hőse Szindbád?",
+        "a": "Krúdy Gyula"
+      },
+      {
+        "q": "Melyik városunkban készítik a világhírű, eozin mázas Zsolnay porcelánt?",
+        "a": "Pécs"
+      },
+      {
+        "q": "Mivel ízesítik hagyományosan a gabonapárlatot, amikor gint készítenek?",
+        "a": "Borókabogyóval"
+      },
+      {
+        "q": "Mit őriz a háromfejű Kerberosz a görög mitológiában?",
+        "a": "Az alvilág kapuját"
+      },
+      {
+        "q": "Mit jelent a \"cívisváros\" kifejezésben a latin eredetű cívis szó?",
+        "a": "Polgár"
+      },
+      {
+        "q": "Egészítsd ki a népi időjóslást: \"Ha Katalin kopog, karácsony...\"",
+        "a": "Locsog"
+      },
+      {
+        "q": "Melyik jelenséget nevezte meg az Oxford 2025 év szavaként (dühkeltő poszt)?",
+        "a": "Rage bait"
+      },
+      {
+        "q": "Melyik magyar építész tervezte a Városliget 2022-es új Néprajzi Múzeumát?",
+        "a": "Ferencz Marcel"
+      },
+      {
+        "q": "Milyen máz borítja hagyományosan a Dobos C. József alkotta dobostortát?",
+        "a": "Kemény karamellmáz"
+      },
+      {
+        "q": "Mi a bencés szerzetesrend híres latin jelmondata?",
+        "a": "Ora et labora (Imádkozzál és dolgozzál)"
+      },
+      {
+        "q": "Melyik dán szó vált világszerte a meghitt, otthonos életérzés jelképévé?",
+        "a": "Hygge"
+      },
+      {
+        "q": "Melyik magyar író felesége volt Laborfalvi Róza ünnepelt színésznő?",
+        "a": "Jókai Mór"
+      },
+      {
+        "q": "Ki írta az Egyperces novellákat és a Tóték című kisregényt?",
+        "a": "Örkény István"
+      },
+      {
+        "q": "Melyik budapesti pályaudvar csarnokát építette a francia Eiffel-cég?",
+        "a": "Nyugati pályaudvar"
+      },
+      {
+        "q": "Milyen zöld madár a népszerű Duolingo nyelvtanuló app kabalafigurája?",
+        "a": "Bagoly (Duo)"
+      },
+      {
+        "q": "Ki írta A gyertyák csonkig égnek című világhírű magyar regényt?",
+        "a": "Márai Sándor"
+      },
+      {
+        "q": "Melyik magyar írónő teremtette meg a kisegér tengerész, Rumini alakját?",
+        "a": "Berg Judit"
+      },
+      {
+        "q": "Melyik mesebeli csodás ló neve azonos az ősmagyar sámánok nevével?",
+        "a": "Táltos"
+      },
+      {
+        "q": "Ki a tűzoltók védőszentje a keresztény hagyományban?",
+        "a": "Szent Flórián"
+      },
+      {
+        "q": "Milyen módszerrel készül a modern kávézók népszerű \"cold brew\" kávéja?",
+        "a": "Hideg vízben való hosszú áztatással"
+      },
+      {
+        "q": "Gyalogosok zárt csoportja hol nem haladhat ütemes lépésben a KRESZ szerint?",
+        "a": "Hídon"
+      },
+      {
+        "q": "Melyik városunkban áll a híres szecessziós Cifrapalota?",
+        "a": "Kecskemét"
+      },
+      {
+        "q": "Melyik országból származik a rizstésztás, aromás marhahúsleves, a pho?",
+        "a": "Vietnam"
+      }
+    ]
+  },
+  {
+    "name": "Vegyes 3",
+    "master": 6,
+    "sub": "Vegyes",
+    "questions": [
+      {
+        "q": "Melyik észt alapítású mobilitási cég működik nálunk taxiként (korábban Taxify)?",
+        "a": "Bolt"
+      },
+      {
+        "q": "Mit tesz a regénycím szerint Piszkos Fred Fülig Jimmy őszinte sajnálatára?",
+        "a": "Közbelép"
+      },
+      {
+        "q": "Melyik gőzölt, félbehajtott ázsiai tésztabuci hódít a street food helyeken?",
+        "a": "Bao (Gua bao)"
+      },
+      {
+        "q": "Melyik magyar festő ikonikus 1873-as piknikfestménye a Majális?",
+        "a": "Szinyei Merse Pál"
+      },
+      {
+        "q": "Ki volt eredetileg a híres Rigó Jancsi, akiről a csokis süteményt elnevezték?",
+        "a": "Cigányprímás"
+      },
+      {
+        "q": "Mitől fél az, akinek agorafóbiája van?",
+        "a": "Nyílt terektől (tömegtől)"
+      },
+      {
+        "q": "Mi a hivatalos neve a szegedi dómnak?",
+        "a": "Fogadalmi templom"
+      },
+      {
+        "q": "Melyik magyar írónő világhírű regénye Az ajtó és az Abigél?",
+        "a": "Szabó Magda"
+      },
+      {
+        "q": "Melyik kanadai költőnő nyerte el 2026-ban az irodalmi Nobel-díjat?",
+        "a": "Anne Carson"
+      },
+      {
+        "q": "Hány betűs angol szót kell kitalálni naponta a 2021-ben robbant Wordle játékban?",
+        "a": "5 betűs"
+      },
+      {
+        "q": "Mivé változtatta Kirké varázslónő Odüsszeusz társait?",
+        "a": "Disznókká"
+      },
+      {
+        "q": "Melyik híres magyar sós sütemény lett hungarikum 2026 februárjában?",
+        "a": "Tepertős pogácsa"
+      },
+      {
+        "q": "Ki írta a magyar irodalom egyik kultregényét, az Utas és holdvilágot?",
+        "a": "Szerb Antal"
+      },
+      {
+        "q": "Melyik híres szobrász alkotta meg a firenzei márvány Dávid-szobrot?",
+        "a": "Michelangelo"
+      },
+      {
+        "q": "Melyik angol mozaikszó jelenti a lemaradástól való félelmet a neten?",
+        "a": "FOMO (Fear of Missing Out)"
+      },
+      {
+        "q": "Melyik 20. századi folyóirat köré csoportosult Ady, Babits és Kosztolányi?",
+        "a": "Nyugat"
+      },
+      {
+        "q": "Melyik magyar társasjátékban dobtunk kockával, hogy bebútorozzuk a lakásunkat?",
+        "a": "Gazdálkodj okosan!"
+      },
+      {
+        "q": "Melyik svéd író világsiker krimije A tetovált lány (Millennium-trilógia)?",
+        "a": "Stieg Larsson"
+      },
+      {
+        "q": "Ki az utazók védőszentje a keresztény hagyományban?",
+        "a": "Szent Kristóf"
+      },
+      {
+        "q": "Melyik építész tervezte a magyar szecesszió remekét, az Iparművészeti Múzeumot?",
+        "a": "Lechner Ödön"
+      },
+      {
+        "q": "Melyik Borsod vármegyei városban palackozzák a magyar Hell energiaitalt?",
+        "a": "Szikszó"
+      },
+      {
+        "q": "Melyik két rivális német sportmárkát alapította a Dassler testvérpár?",
+        "a": "Adidas és Puma"
+      },
+      {
+        "q": "Milyen állatból van kevés Madách Az ember tragédiája híres szállóigéjében?",
+        "a": "Fókából (Kevés a fóka, sok az eszkimó)"
+      },
+      {
+        "q": "Melyik japán tésztaleves vált világszerte kultikus modern street fooddá?",
+        "a": "Ramen"
+      },
+      {
+        "q": "A talpraesett ember \"érti a csíziót\". Mit jelentett eredetileg a csízió?",
+        "a": "Verses naptár"
+      },
+      {
+        "q": "Melyik Dobos-ihlette torta nyerte el 2025-ben a Magyarország Tortája címet?",
+        "a": "DCJ Stílusgyakorlat"
+      },
+      {
+        "q": "Melyik kortárs amerikai szobrász készítette a hatalmas fém lufikutyákat?",
+        "a": "Jeff Koons"
+      },
+      {
+        "q": "Milyen márkanéven indult 2024-ben az MNB azonnali QR-kódos fizetési rendszere?",
+        "a": "Qvik"
+      },
+      {
+        "q": "Milyen mára elavult jelentése volt évszázadokkal ezelőtt a \"marha\" szónak?",
+        "a": "Vagyon (kincs)"
+      },
+      {
+        "q": "Melyik szigetcsoportról származik a rizses, nyers halas modern poke bowl?",
+        "a": "Hawaii"
+      },
+      {
+        "q": "Kinek a felesége változott sóbálvánnyá a Bibliában, amikor hátranézett?",
+        "a": "Lót"
+      },
+      {
+        "q": "Melyik római istenről nevezték el a vulkánokat?",
+        "a": "Vulcanus (a tűz istene)"
+      },
+      {
+        "q": "Melyik két összetevő tölti ki a krémes olasz friss sajt, a burrata belsejét?",
+        "a": "Tejszín és tépett mozzarella (stracciatella)"
+      },
+      {
+        "q": "Hogyan nevezték a régi magyar naptárban a március hónapot?",
+        "a": "Böjtmás hava"
+      },
+      {
+        "q": "Honnan kapta nevét a cappuccino (kapucíner) kávé?",
+        "a": "A kapucinus szerzetesek csuhájának színéről"
+      },
+      {
+        "q": "Melyik 10. századi dán királyról kapta a nevét a Bluetooth technológia?",
+        "a": "I. (Kékfogú) Harald"
+      },
+      {
+        "q": "Milyen állat nyelte le Jónást a Biblia történetében?",
+        "a": "Cethal (nagy hal)"
+      },
+      {
+        "q": "Melyik kortárs japán művésznő védjegyei a színes pöttyök és tükörszobák?",
+        "a": "Kuszama Jajoi (Yayoi Kusama)"
+      },
+      {
+        "q": "Ki írta A rózsa neve című középkori kolostori krimit?",
+        "a": "Umberto Eco"
+      },
+      {
+        "q": "Melyik zöldséget kapsz a tányérodra Erdélyben, ha pityókával kínálnak?",
+        "a": "Krumplit (burgonyát)"
+      },
+      {
+        "q": "Melyik országból indult az 1980-as években a tápiókagyöngyös bubble tea?",
+        "a": "Tajvan"
+      },
+      {
+        "q": "Melyik spanyol divatóriás (Inditex) legismertebb fast fashion ruhamárkája?",
+        "a": "Zara"
+      },
+      {
+        "q": "Melyik spanyol szürrealista festő védjegyei az olvadó órák?",
+        "a": "Salvador Dalí"
+      },
+      {
+        "q": "Milyen alakú a nemzetközi \"ÁLLJ! Elsőbbségadás kötelező\" (STOP) tábla?",
+        "a": "Nyolcszög"
+      },
+      {
+        "q": "Melyik építészeti stílusban épült a budapesti Halászbástya?",
+        "a": "Neoromán"
+      },
+      {
+        "q": "Melyik svéd szó jelöli a süteményes, beszélgetős napi kávészünetet?",
+        "a": "Fika"
+      },
+      {
+        "q": "Melyik osztrák szecessziós festő aranyfüstös remekműve A csók?",
+        "a": "Gustav Klimt"
+      },
+      {
+        "q": "Melyik Veszprém vármegyei településről származik a világhírű magyar porcelán?",
+        "a": "Herend"
+      },
+      {
+        "q": "Hány dl borból és hány dl szódából áll a házmester fröccs?",
+        "a": "3 dl bor, 2 dl szóda"
+      },
+      {
+        "q": "Melyik dán város várában játszódik Shakespeare Hamlet című drámája?",
+        "a": "Helsingör"
+      }
+    ]
+  },
+  {
+    "name": "Vegyes 4",
+    "master": 6,
+    "sub": "Vegyes",
+    "questions": [
+      {
+        "q": "Milyen bor-szóda arányból áll a magyar konyhában ismert kisfröccs?",
+        "a": "1 dl bor, 1 dl szóda"
+      },
+      {
+        "q": "Mennyi sör van pontosan egy hagyományos pikoló pohárban?",
+        "a": "2 deciliter"
+      },
+      {
+        "q": "Mit jelent a mindennapi fizetéseknél és jegyeknél használt QR-kód rövidítése?",
+        "a": "Quick Response (gyors válasz)"
+      },
+      {
+        "q": "Hogyan nevezték a régi magyar lápos vidékek halászó-vadászó emberét?",
+        "a": "Pákász"
+      },
+      {
+        "q": "Melyik népi hagyomány része a mohácsi télűző alakoskodás?",
+        "a": "Busójárás"
+      },
+      {
+        "q": "Melyik két ország vitatkozik a népszerű flat white kávé feltalálásán?",
+        "a": "Ausztrália és Új-Zéland"
+      },
+      {
+        "q": "Melyik francia elnökről nevezték el Párizs modern művészeti központját?",
+        "a": "Georges Pompidou"
+      },
+      {
+        "q": "Mi Svejk, a derék katona kedvenc prágai kocsmájának a neve?",
+        "a": "Kehely"
+      },
+      {
+        "q": "Melyik japán szó jelenti az \"élet értelmét\", amiért reggel érdemes felkelni?",
+        "a": "Ikigai"
+      },
+      {
+        "q": "Melyik országból származik a Kifli.hu online szupermarket anyacége (Rohlik)?",
+        "a": "Csehország"
+      },
+      {
+        "q": "Melyik brit feltaláló nevéhez fűződik a porzsák nélküli porszívó és hajformázó márka?",
+        "a": "James Dyson (Dyson)"
+      },
+      {
+        "q": "Melyik spanyol kávéital áll eszpresszóból és azonos mennyiségű meleg tejből?",
+        "a": "Cortado"
+      },
+      {
+        "q": "Melyik szárnyas ló a költői ihlet jelképe a görög mitológiában?",
+        "a": "Pegazus"
+      },
+      {
+        "q": "Melyik zöldség régi, találó magyar neve a tojásgyümölcs?",
+        "a": "Padlizsán"
+      },
+      {
+        "q": "Miből készül a tradicionális magyar törkölypálinka?",
+        "a": "Szőlőtörkölyből (szőlőből)"
+      },
+      {
+        "q": "Melyik magyar írót szokás az \"egri remeteként\" emlegetni?",
+        "a": "Gárdonyi Géza"
+      },
+      {
+        "q": "Ki írta a Zabhegyező (Rozsban a fogó) című kultikus kamaszregényt?",
+        "a": "J. D. Salinger"
+      },
+      {
+        "q": "Mit jelent a magyar bankrendszerből jól ismert OTP rövidítés?",
+        "a": "Országos Takarékpénztár"
+      },
+      {
+        "q": "Melyik svéd divatlánc nevének rövidítése a világszerte ismert H&M?",
+        "a": "Hennes & Mauritz"
+      },
+      {
+        "q": "Kit neveztek régen Magyarországon fiskálisnak?",
+        "a": "Ügyvédet"
+      },
+      {
+        "q": "Ki írta a Harmonia Caelestis című monumentális magyar családregényt?",
+        "a": "Esterházy Péter"
+      },
+      {
+        "q": "Ki teremtette meg a magyar irodalomban Esti Kornél alakját?",
+        "a": "Kosztolányi Dezső"
+      },
+      {
+        "q": "Melyik kortárs magyar író nemzetközi sikert aratott regénye A fehér király?",
+        "a": "Dragomán György"
+      },
+      {
+        "q": "Hogyan nevezik a címerekkel foglalkozó történeti segédtudományt?",
+        "a": "Heraldika"
+      },
+      {
+        "q": "Melyik enyhén szénsavas, erjesztett teaital lett modern egészségtrend?",
+        "a": "Kombucha"
+      },
+      {
+        "q": "Melyik bibliai szereplő adta el elsőszülöttségét egy tál lencséért?",
+        "a": "Ézsau"
+      },
+      {
+        "q": "Kinek a megkeresztelését ábrázolja Benczúr Gyula híres festménye?",
+        "a": "Vajk (Szent István)"
+      },
+      {
+        "q": "Melyik fűszeres paradicsomszószban főtt tojásétel hódít a brunch-helyeken?",
+        "a": "Saksuka (Shakshuka)"
+      },
+      {
+        "q": "Melyik csillagász alakját ölti magára Ádám Az ember tragédiája prágai színében?",
+        "a": "Johannes Kepler"
+      },
+      {
+        "q": "Melyik itallal nem koccintunk a magyar hagyomány szerint 1849 óta?",
+        "a": "Sörrel"
+      },
+      {
+        "q": "Kinek a híres törvénye, hogy \"Ami elromolhat, az el is romlik\"?",
+        "a": "Murphy"
+      },
+      {
+        "q": "Melyik amerikai cég e-könyv-olvasója a világszerte elterjedt Kindle?",
+        "a": "Amazon"
+      },
+      {
+        "q": "Mi a címe J. K. Rowling legelső Harry Potter-regényének?",
+        "a": "Harry Potter és a bölcsek köve"
+      },
+      {
+        "q": "Melyik magyar torta lett 2026-ban Magyarország Tortája?",
+        "a": "Bíborfehér"
+      },
+      {
+        "q": "Ki volt az első női építész, aki elnyerte a Pritzker-díjat (építész Nobel)?",
+        "a": "Zaha Hadid"
+      },
+      {
+        "q": "Ki tervezte a budapesti Operaház neoreneszánsz palotáját?",
+        "a": "Ybl Miklós"
+      },
+      {
+        "q": "Melyik szentet tisztelik a lovagok védőszentjeként, a \"Sárkányölő\" jelzővel?",
+        "a": "Szent György"
+      },
+      {
+        "q": "Mit jelent az Oxford szótár 2026-os év szava, a \"slopaganda\"?",
+        "a": "MI-vel gyártott silány propaganda"
+      },
+      {
+        "q": "Melyik országból származik a világ egyik legnagyobb sportáruházlánca, a Decathlon?",
+        "a": "Franciaország"
+      },
+      {
+        "q": "Melyik három italból áll egyenlő arányban a klasszikus olasz Negroni koktél?",
+        "a": "Gin, Campari és édes vermut"
+      },
+      {
+        "q": "Mi látható Szent Péter kezében a keresztény képzőművészetben?",
+        "a": "Kulcs (a mennyország kulcsa)"
+      },
+      {
+        "q": "Ki írta A kis herceg című világhírű francia meseregényt?",
+        "a": "Antoine de Saint-Exupéry"
+      },
+      {
+        "q": "Hogyan ábrázolják hagyományosan Justitiát, az igazságszolgáltatás istennőjét?",
+        "a": "Bekötött szemmel (mérleggel)"
+      },
+      {
+        "q": "Hogyan nevezik a sajtó- és könyvkiadásban az eladatlan példányokat?",
+        "a": "Remittenda"
+      },
+      {
+        "q": "Melyik holland festő világhírű képe a Leány gyöngy fülbevalóval?",
+        "a": "Johannes Vermeer"
+      },
+      {
+        "q": "Mit jelent a latin \"casus belli\" kifejezés?",
+        "a": "Háborús ok (ürügy)"
+      },
+      {
+        "q": "Milyen mártással készülnek hagyományosan a bakonyi módra készített húsételek?",
+        "a": "Paprikás-tejfölös gombamártással"
+      },
+      {
+        "q": "Melyik magyar származású művész az op-art irányzat világhírű mestere?",
+        "a": "Victor Vasarely"
+      },
+      {
+        "q": "Melyik magyar tó partját és fényeit festette meg egész életében Egry József?",
+        "a": "Balaton"
+      },
+      {
+        "q": "Melyik ország szülötte volt A sikoly című festmény alkotója, Edvard Munch?",
+        "a": "Norvégia"
+      }
+    ]
+  }
+]

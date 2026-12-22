@@ -37,8 +37,9 @@
         <div class="panel">
           <div class="panel-head">
             <h2>1. Connect Handheld in Browser</h2>
-            <select id="locale-select" class="compact-select" aria-label="Device English locale">
-              <option value="en-US" selected>English (US)</option>
+            <select id="locale-select" class="compact-select" aria-label="Device language locale">
+              <option value="hu-HU" selected>Magyar (HU)</option>
+              <option value="en-US">English (US)</option>
               <option value="en-GB">English (UK)</option>
               <option value="en-AU">English (AU)</option>
               <option value="en-CA">English (CA)</option>
@@ -81,11 +82,14 @@
           </div>
 
           <div class="btn-group-stack">
-            <button id="btn-usb-upload" class="btn btn-primary" disabled>
-              Upload Current Questions &amp; Set Device to English
+            <button id="btn-usb-auto-hu" class="btn btn-success" disabled>
+              One-Click: Load Magyar 1200 (2026) &amp; Flash (hu-HU)
             </button>
-            <button id="btn-usb-auto-classic" class="btn btn-success" disabled>
-              One-Click: Load All 6 Classic Categories (120 Q) &amp; Upload
+            <button id="btn-usb-upload" class="btn btn-primary" disabled>
+              Upload Current Pack &amp; Apply Selected Language
+            </button>
+            <button id="btn-usb-auto-classic" class="btn btn-secondary btn-sm" disabled>
+              One-Click: Load English Classic (120 Q) &amp; Upload
             </button>
             <div class="btn-row">
               <button id="btn-usb-backup-sec7" class="btn btn-secondary btn-sm" disabled>
@@ -106,36 +110,45 @@
         </div>
 
         <div class="panel">
-          <h2>2. Automatic Classic Trivial Pursuit Topics</h2>
+          <h2>2. Curated Trivia Packs</h2>
           <p class="muted">
-            Automatically populate all <strong>6 classic Trivial Pursuit Digital Choice categories</strong>
-            (English) — ready to upload straight to your wiped handheld:
+            Ready-to-flash <strong>6-category packs</strong> with native Latin-1 accents (<code>á é í ó ö ú ü</code>, <code>ő→ö</code>, <code>ű→ü</code>)
+            and automatic <strong>Kedvencek / Favorites</strong> 1-click game presets:
           </p>
 
           <div class="topic-pills">
-            <span class="pill" style="--c:#e87a24">Sports &amp; Leisure</span>
-            <span class="pill" style="--c:#2b82d9">People &amp; Places</span>
-            <span class="pill" style="--c:#e3c12b">History</span>
-            <span class="pill" style="--c:#d94c8e">Entertainment</span>
-            <span class="pill" style="--c:#35a853">Science &amp; Nature</span>
-            <span class="pill" style="--c:#8b5cf6">Wild</span>
+            <span class="pill" style="--c:#e87a24">Sport &amp; Szabadidő</span>
+            <span class="pill" style="--c:#2b82d9">Földrajz &amp; Emberek</span>
+            <span class="pill" style="--c:#e3c12b">Történelem</span>
+            <span class="pill" style="--c:#d94c8e">Szórakozás</span>
+            <span class="pill" style="--c:#35a853">Tudomány &amp; Természet</span>
+            <span class="pill" style="--c:#8b5cf6">Vegyes (Wild)</span>
           </div>
 
-          <div class="topic-card">
-            <h3>Instant Offline Classic Bank (120 Questions)</h3>
+          <div class="topic-card" style="border-color: rgba(53, 168, 83, 0.55);">
+            <h3>Magyar 1200 (2026) — 30–60 Party Edition</h3>
             <p class="muted small">
-              12 curated English mini-categories (2 per Trivial Pursuit color: <em>World Sports, Olympics, World Geo, Capitals, World Hist, Ancient Era, Classic Film, Music Hits, Space, Nature &amp; Sci, Tech &amp; Mix, Food &amp; Arts</em>). Zero API wait, guaranteed within every hardware limit.
+              <strong>1,200 audited Hungarian open Q&amp;A</strong> across <strong>24 flat decks</strong> (4 balanced decks × 50 Q per color: <em>Sport 1–4, Földrajz 1–4, Történelem 1–4, Szórakozás 1–4, Tudomány 1–4, Vegyes 1–4</em>). Tuned for ages 30–60 with both classics &amp; 2010–2026 modern trivia, global + Hungarian mix, zero ABCD filler, full Hungarian menus, and 4 <em>Kedvencek</em> (<code>1. Pakli</code>–<code>4. Pakli</code>) presets.
             </p>
-            <button id="btn-load-classic-offline" class="btn btn-primary btn-sm">
-              Load 12 Classic Categories (120 Q) into Editor
+            <button id="btn-load-hu-1200" class="btn btn-success btn-sm">
+              Load Magyar 1200 (2026) into Editor
             </button>
           </div>
 
           <div class="topic-card">
-            <h3>Auto-Fetch Fresh Questions (Open Trivia DB)</h3>
+            <h3>English Classic Bank (120 Questions)</h3>
             <p class="muted small">
-              Pulls brand-new English trivia live from <code>opentdb.com</code> across all 6 Trivial Pursuit colors
-              (<em>Sports, Geography, History, Film, Music, Science, Computers, General</em>), automatically filtering to fit the 160-character screen limit.
+              12 curated English mini-categories (2 per Trivial Pursuit color). Zero API wait, guaranteed within every hardware limit.
+            </p>
+            <button id="btn-load-classic-offline" class="btn btn-primary btn-sm">
+              Load 12 Classic English Categories (120 Q)
+            </button>
+          </div>
+
+          <div class="topic-card">
+            <h3>Auto-Fetch Fresh English Questions (Open Trivia DB)</h3>
+            <p class="muted small">
+              Pulls brand-new English trivia live from <code>opentdb.com</code> across all 6 Trivial Pursuit colors, automatically filtering to fit the 160-character screen limit.
             </p>
             <div class="btn-row">
               <select id="opentdb-count" class="compact-select" aria-label="Questions per topic">
@@ -162,7 +175,7 @@
             <div><strong id="usb-stat-valid">OK</strong><span>Validation</span></div>
           </div>
           <p class="muted small" style="margin-top:0.6rem;">
-            Safe Flash Mode writes <strong>only</strong> Sector 1 (flags), Sector 7 (English UI + menu tree + pointers, preserving Instant Play bytes), Sectors 11+ (Q&amp;A data), and Sector 34 (<code>A5 5A 54 50</code>). Bootloader (Sector 0), Device ID (Sector 2), and Firmware (Sectors 3–6) are <strong>write-locked in the bridge</strong>.
+            Safe Flash Mode writes <strong>only</strong> Sector 1 (flags), Sector 7 (UI strings + menu tree + Kedvencek/Favorites + pointers, preserving Instant Play bytes), Sectors 11+ (Q&amp;A data), and Sector 34 (<code>A5 5A 54 50</code>). Bootloader (Sector 0), Device ID (Sector 2), and Firmware (Sectors 3–6) are <strong>write-locked in the bridge</strong>.
           </p>
         </div>
       </div>

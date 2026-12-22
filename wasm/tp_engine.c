@@ -28,6 +28,8 @@
 #define MAX_SUBS_PER_MASTER 16u
 #define MAX_MICROS          96u
 #define MAX_QS_PER_MICRO    50u
+#define MAX_FAVS            16u
+#define MAX_MICROS_PER_FAV  6u
 #define MAX_STR_LEN         64u
 
 #define DELIM_GS            0x1du
@@ -66,6 +68,11 @@ static uint8_t  g_micro_names[MAX_MICROS][MAX_STR_LEN];
 static uint32_t g_micro_master[MAX_MICROS];
 static uint32_t g_micro_sub[MAX_MICROS];
 static uint32_t g_micro_count = 0;
+
+static uint8_t  g_fav_names[MAX_FAVS][MAX_STR_LEN];
+static uint32_t g_fav_micros[MAX_FAVS][MAX_MICROS_PER_FAV];
+static uint32_t g_fav_micro_counts[MAX_FAVS];
+static uint32_t g_fav_count = 0;
 
 static uint32_t g_qa_cursor = QA_START_OFFSET;
 static uint32_t g_cur_micro_idx = 0;
@@ -255,6 +262,7 @@ void flash_clear_all(void) {
 
 void flash_begin_build(void) {
   g_micro_count = 0;
+  g_fav_count = 0;
   g_qa_cursor = QA_START_OFFSET;
   for (uint32_t m = 0; m < MAX_MASTERS; m++) {
     g_sub_counts[m] = 0;
@@ -383,6 +391,27 @@ int32_t flash_end_micro(void) {
   return (int32_t)g_micro_count;
 }
 
+/* Add a named Favorites preset bundle (up to 6 mini-category indices).
+ * g_scratch[0..name_len-1] = favorite bundle name (Latin-1)
+ * g_scratch[name_len..name_len+count-1] = uint8_t mini-category indices (0..g_micro_count-1)
+ */
+int32_t flash_add_favorite(uint32_t name_len, uint32_t count) {
+  if (g_fav_count >= MAX_FAVS) return -1;
+  if (name_len == 0 || name_len >= MAX_STR_LEN) return -2;
+  if (count == 0 || count > MAX_MICROS_PER_FAV) return -3;
+
+  uint32_t fi = g_fav_count;
+  copy_sanitized_str(g_fav_names[fi], &g_scratch[0], name_len, MAX_STR_LEN, 1);
+  for (uint32_t i = 0; i < count; i++) {
+    uint32_t mi = (uint32_t)g_scratch[name_len + i];
+    if (mi >= g_micro_count) return -4;
+    g_fav_micros[fi][i] = mi;
+  }
+  g_fav_micro_counts[fi] = count;
+  g_fav_count++;
+  return (int32_t)fi;
+}
+
 /* Compute Sector 7 menu tree size (exact match to TPCDesktop.exe 0x4343d0) */
 static uint32_t compute_menu_tree_size(void) {
   uint32_t size = 0x19u; /* 1 + 6 * 4 */
@@ -397,8 +426,11 @@ static uint32_t compute_menu_tree_size(void) {
       size += 1u + mc * 4u;
     }
   }
-  /* Favorites count = 0 -> +1 byte per 0x43443a */
-  size += 1u;
+  /* Favorites section per 0x434432..0x434454 */
+  size += 1u + g_fav_count * 4u;
+  for (uint32_t f = 0; f < g_fav_count; f++) {
+    size += 1u + g_fav_micro_counts[f] * 4u;
+  }
   return size;
 }
 
@@ -429,7 +461,8 @@ int32_t flash_finalize(void) {
   /* 2. Build Sector 7 String Table (exact match to 0x434070) */
   uint32_t ptr_off = 0;
   uint32_t menu_size = compute_menu_tree_size();
-  uint32_t str_off = 0x1010u + menu_size;
+  uint32_t str_start = 0x1010u + menu_size;
+  uint32_t str_off = str_start;
   uint32_t str_id = 0;
 
   /* 28 UI language strings (IDs 0..27) */
@@ -455,7 +488,14 @@ int32_t flash_finalize(void) {
     }
   }
 
-  /* Mini-category names */
+  /* Favorite preset names (0x4a3ad4, right before mini-categories per 0x434287) */
+  uint16_t fav_base_id = (uint16_t)str_id;
+  for (uint32_t f = 0; f < g_fav_count; f++) {
+    write_sec7_str(sec7, &ptr_off, &str_off, g_fav_names[f]);
+    str_id++;
+  }
+
+  /* Mini-category names (0x4a3ad8) */
   uint16_t micro_base_id = (uint16_t)str_id;
   for (uint32_t mi = 0; mi < g_micro_count; mi++) {
     write_sec7_str(sec7, &ptr_off, &str_off, g_micro_names[mi]);
@@ -478,14 +518,22 @@ int32_t flash_finalize(void) {
     sub_node_off += 1u + g_sub_counts[m] * 4u;
   }
 
-  /* Favorites entry at 0x1019..0x101c: 0 favorites -> [0,0,0,0] */
-  sec7[0x1019u] = 0;
-  sec7[0x101au] = 0;
-  sec7[0x101bu] = 0;
-  sec7[0x101cu] = 0;
+  /* Favorites entry at 0x1019..0x101c (exact match to 0x4344be..0x4344f9) */
+  uint32_t fav_list_off = 0;
+  uint32_t micro_list_off = sub_node_off;
+  if (g_fav_count > 0) {
+    fav_list_off = sub_node_off;
+    write_u16_le(&sec7[0x1019u], 3u); /* string ID 3 = "Favorites" / "Kedvencek" */
+    write_u16_le(&sec7[0x101bu], (uint16_t)fav_list_off);
+    micro_list_off = fav_list_off + 1u + g_fav_count * 4u;
+  } else {
+    sec7[0x1019u] = 0;
+    sec7[0x101au] = 0;
+    sec7[0x101bu] = 0;
+    sec7[0x101cu] = 0;
+  }
 
   /* Sub-category nodes & micro-category lists */
-  uint32_t micro_list_off = sub_node_off;
   for (uint32_t m = 0; m < MAX_MASTERS; m++) {
     uint32_t pos = master_sub_offsets[m];
     sec7[pos++] = (uint8_t)g_sub_counts[m];
@@ -509,6 +557,28 @@ int32_t flash_finalize(void) {
       }
     }
   }
+
+  /* Favorites list node & per-favorite mini-category lists (0x4345e8..0x434819) */
+  if (g_fav_count > 0) {
+    uint32_t fpos = fav_list_off;
+    sec7[fpos++] = (uint8_t)g_fav_count;
+    for (uint32_t f = 0; f < g_fav_count; f++) {
+      write_u16_le(&sec7[fpos], (uint16_t)(fav_base_id + f));
+      write_u16_le(&sec7[fpos + 2u], (uint16_t)micro_list_off);
+      fpos += 4u;
+
+      uint32_t cnt = g_fav_micro_counts[f];
+      sec7[micro_list_off++] = (uint8_t)cnt;
+      for (uint32_t k = 0; k < cnt; k++) {
+        uint32_t mi = g_fav_micros[f][k];
+        write_u16_le(&sec7[micro_list_off], (uint16_t)(micro_base_id + mi));
+        write_u16_le(&sec7[micro_list_off + 2u], (uint16_t)mi);
+        micro_list_off += 4u;
+      }
+    }
+  }
+
+  if (micro_list_off > str_start) return -3;
 
   /* 4. Master Category color/ID bytes at 0x040ff0..0x040ff5 (0x433a08) */
   for (uint32_t m = 0; m < MAX_MASTERS; m++) {
