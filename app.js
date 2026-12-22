@@ -1,13 +1,13 @@
 /*
- * Trivial Pursuit: Digital Choice — WebUSB + WASM Studio Application
+ * Trivial Pursuit: Digital Choice — WebAssembly + Live Local Bridge App
  */
 
 import {
   TPWasmEngine,
-  TPUsbDevice,
   makeEnglishLngLines,
   toAsciiBytes,
 } from "./usb.js";
+import { TPBridgeClient } from "./bridge.js";
 import {
   CLASSIC_TOPICS_OFFLINE,
   fetchAutoTopicsFromOpenTDB,
@@ -32,11 +32,12 @@ const MASTER_COLORS = {
 
 // --- State ---
 let wasm = null;
-let usb = null;
+let bridge = null;
 let categories = [];
 let selectedIndex = 0;
 let loadedBaseBin = null;
 let busy = false;
+let lastBridgeStateKey = "";
 
 function clone(obj) {
   return JSON.parse(JSON.stringify(obj));
@@ -77,7 +78,7 @@ function computeStats() {
     if (validateCategoryName(cat.name)) issues++;
     if (!cat.questions.length || cat.questions.length > LIMITS.MAX_QS_PER_CAT) issues++;
     totalQs += cat.questions.length;
-    qaBytes += 151; // 1-byte count + 50 * 3-byte pointers
+    qaBytes += 151;
     for (const item of cat.questions) {
       if (validateQuestion(item)) issues++;
       qaBytes += toAsciiBytes((item.q || "").trim()).length + 1;
@@ -141,48 +142,76 @@ function setUsbProgress(pct, text) {
   document.getElementById("usb-progress-text").textContent = text;
 }
 
-function updateUsbUi() {
-  const connected = !!usb && usb.connected;
+function updateBridgeUi() {
+  const online = !!bridge && bridge.bridgeOnline;
+  const ready = !!bridge && bridge.handheldReady;
+  const st = bridge ? bridge.status : null;
   const stats = computeStats();
   const packValid = stats.issues === 0;
 
-  const badge = document.getElementById("usb-badge");
+  const bridgeBadge = document.getElementById("bridge-badge");
+  const usbBadge = document.getElementById("usb-badge");
   const dot = document.getElementById("usb-dot");
   const box = document.getElementById("device-box");
   const title = document.getElementById("usb-status-title");
   const sub = document.getElementById("usb-status-sub");
+  const setupCard = document.getElementById("bridge-setup");
 
-  if (connected) {
-    badge.textContent = "USB: Connected";
-    badge.className = "badge badge-ok";
-    dot.className = "dot ok";
-    box.className = "device-box connected";
-    const dev = usb.device;
-    title.textContent = dev.productName || "Sitronix Trivial Pursuit Handheld";
-    sub.textContent =
-      `VID 0x${dev.vendorId.toString(16).padStart(4, "0").toUpperCase()} / ` +
-      `PID 0x${dev.productId.toString(16).padStart(4, "0").toUpperCase()}` +
-      (usb.deviceType ? ` · SITRONIXTM verified (type ${usb.deviceType})` : " · Connected (unverified boot sig)");
-    document.getElementById("btn-usb-connect").classList.add("hidden");
-    document.getElementById("btn-usb-disconnect").classList.remove("hidden");
+  if (online) {
+    bridgeBadge.textContent = `Bridge: Online (v${st.version || "1.0"})`;
+    bridgeBadge.className = "badge badge-ok";
+    setupCard.classList.add("hidden");
   } else {
-    badge.textContent = TPUsbDevice.isSupported() ? "USB: Disconnected" : "USB: Unsupported Browser";
-    badge.className = "badge badge-muted";
-    dot.className = "dot";
-    box.className = "device-box";
-    title.textContent = TPUsbDevice.isSupported()
-      ? "No handheld connected"
-      : "WebUSB requires Chrome or Edge";
-    sub.innerHTML = 'Target USB ID: <code>VID 0x3078 / PID 0xC081</code> (Sitronix UStorage)';
-    document.getElementById("btn-usb-connect").classList.remove("hidden");
-    document.getElementById("btn-usb-disconnect").classList.add("hidden");
+    bridgeBadge.textContent = "Bridge: Offline";
+    bridgeBadge.className = "badge badge-muted";
+    setupCard.classList.remove("hidden");
   }
 
-  document.getElementById("btn-usb-connect").disabled = busy || !wasm || !TPUsbDevice.isSupported();
-  document.getElementById("btn-usb-upload").disabled = busy || !connected || !wasm || !packValid;
-  document.getElementById("btn-usb-auto-classic").disabled = busy || !connected || !wasm;
-  document.getElementById("btn-usb-backup-sec7").disabled = busy || !connected || !wasm;
-  document.getElementById("btn-usb-backup-full").disabled = busy || !connected || !wasm;
+  if (ready) {
+    usbBadge.textContent = `Handheld: ${st.device} (SITRONIXTM)`;
+    usbBadge.className = "badge badge-ok";
+    dot.className = "dot ok";
+    box.className = "device-box connected";
+    title.textContent = `Connected: Hasbro Trivial Pursuit (${st.device})`;
+    sub.textContent =
+      `Verified ${st.signature || "SITRONIXTM"} (${st.fs || "USB"}) · ` +
+      `Current language: ${st.locale || "(blank)"} · Active categories: ${st.active_micros ?? 0}`;
+  } else if (online) {
+    usbBadge.textContent = st.usb_present ? "Handheld: USB seen (check power/sudo)" : "Handheld: Plug in USB";
+    usbBadge.className = "badge badge-muted";
+    dot.className = "dot warn";
+    box.className = "device-box";
+    title.textContent = st.error ? "Bridge running — action needed" : "Bridge running — plug in & power ON handheld";
+    sub.textContent = st.error || "Waiting for USB 3078:c081 block device (/dev/sdX)…";
+  } else {
+    usbBadge.textContent = "Handheld: Not detected";
+    usbBadge.className = "badge badge-muted";
+    dot.className = "dot";
+    box.className = "device-box";
+    title.textContent = "Waiting for local bridge (127.0.0.1:47307)…";
+    sub.innerHTML = 'Target handheld: <code>3078:c081</code> · start <code>tp_bridge.py</code> below to auto-connect';
+  }
+
+  // Log transitions cleanly once
+  const stateKey = `${online}|${ready}|${st?.device || ""}|${st?.locale || ""}|${st?.error || ""}`;
+  if (stateKey !== lastBridgeStateKey) {
+    lastBridgeStateKey = stateKey;
+    if (ready) {
+      appendUsbLog(
+        `Auto-connected to ${st.device} (${st.signature}, locale=${st.locale}, active categories=${st.active_micros}). Ready to flash!`
+      );
+    } else if (online && st?.error) {
+      appendUsbLog(`Bridge: ${st.error}`, true);
+    } else if (online) {
+      appendUsbLog("Local bridge online at http://127.0.0.1:47307 — waiting for handheld (3078:c081)...");
+    }
+  }
+
+  document.getElementById("btn-reprobe").disabled = busy || !online;
+  document.getElementById("btn-usb-upload").disabled = busy || !ready || !wasm || !packValid;
+  document.getElementById("btn-usb-auto-classic").disabled = busy || !ready || !wasm;
+  document.getElementById("btn-usb-backup-sec7").disabled = busy || !ready || !wasm;
+  document.getElementById("btn-usb-backup-full").disabled = busy || !ready || !wasm;
 }
 
 // --- Rendering ---
@@ -217,7 +246,7 @@ function updateStats() {
   document.getElementById("sum-qs").textContent = s.totalQs;
   document.getElementById("sum-total").textContent = `${s.qaBytes.toLocaleString()} B`;
 
-  updateUsbUi();
+  updateBridgeUi();
 }
 
 function renderCatList() {
@@ -399,37 +428,27 @@ async function init() {
   categories = loadFromLocalStorage();
   renderAll();
 
-  // Load compiled WebAssembly engine
   const wasmBadge = document.getElementById("wasm-badge");
   try {
     wasm = await TPWasmEngine.load("./tp_engine.wasm");
-    wasmBadge.textContent = "WASM: Ready (tp_engine.wasm)";
+    wasmBadge.textContent = "WASM: Ready";
     wasmBadge.className = "badge badge-ok";
-    usb = new TPUsbDevice(wasm, (msg) => appendUsbLog(msg));
+    bridge = new TPBridgeClient(wasm, (msg) => appendUsbLog(msg));
 
-    // Listen for USB unplug events & try auto-reconnect to previously authorized handheld
-    if (TPUsbDevice.isSupported()) {
-      navigator.usb.addEventListener("disconnect", (ev) => {
-        if (usb && usb.device === ev.device) {
-          usb.device = null;
-          usb.deviceType = 0;
-          appendUsbLog("Handheld disconnected.");
-          updateUsbUi();
-        }
-      });
-      try {
-        const auto = await usb.tryReconnectAuthorized();
-        if (auto) appendUsbLog("Auto-reconnected to previously authorized handheld.");
-      } catch (e) {
-        appendUsbLog(`Auto-reconnect skipped: ${e.message}`);
-      }
-    }
+    // Poll localhost bridge immediately and every 2.5s when idle
+    await bridge.pollStatus(false);
+    updateBridgeUi();
+    setInterval(async () => {
+      if (busy || !bridge) return;
+      await bridge.pollStatus(false);
+      updateBridgeUi();
+    }, 2500);
   } catch (err) {
     wasmBadge.textContent = "WASM: Error";
     wasmBadge.className = "badge badge-muted";
     appendUsbLog(`Failed to load tp_engine.wasm: ${err.message}`, true);
   }
-  updateUsbUi();
+  updateBridgeUi();
 
   // Tabs
   document.querySelectorAll(".tab").forEach((btn) => {
@@ -441,49 +460,55 @@ async function init() {
     });
   });
 
-  // WebUSB Connect / Disconnect
-  document.getElementById("btn-usb-connect").addEventListener("click", async () => {
-    if (!usb) return;
-    busy = true;
-    updateUsbUi();
+  // Copy 1-line bridge command
+  document.getElementById("btn-copy-cmd").addEventListener("click", async () => {
+    const cmd = document.getElementById("bridge-cmd").textContent.trim();
     try {
-      const anyMs = document.getElementById("chk-any-usb").checked;
-      await usb.connect(anyMs);
-    } catch (err) {
-      appendUsbLog(`Connect error: ${err.message}`, true);
-    } finally {
-      busy = false;
-      updateUsbUi();
+      await navigator.clipboard.writeText(cmd);
+      const btn = document.getElementById("btn-copy-cmd");
+      const orig = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => (btn.textContent = orig), 1500);
+    } catch {
+      prompt("Copy and paste this command into your terminal:", cmd);
     }
   });
 
-  document.getElementById("btn-usb-disconnect").addEventListener("click", async () => {
-    if (!usb) return;
-    await usb.disconnect();
-    appendUsbLog("Disconnected cleanly.");
-    updateUsbUi();
-  });
+  // Manual check / re-probe
+  const doProbe = async (force) => {
+    if (!bridge || busy) return;
+    busy = true;
+    updateBridgeUi();
+    try {
+      await bridge.pollStatus(force);
+    } finally {
+      busy = false;
+      updateBridgeUi();
+    }
+  };
+  document.getElementById("btn-bridge-check").addEventListener("click", () => doProbe(true));
+  document.getElementById("btn-reprobe").addEventListener("click", () => doProbe(true));
 
   // Upload current questions & set English
   document.getElementById("btn-usb-upload").addEventListener("click", async () => {
-    if (!usb || !usb.connected) return;
+    if (!bridge || !bridge.handheldReady) return;
     const locale = document.getElementById("locale-select").value;
     busy = true;
-    updateUsbUi();
+    updateBridgeUi();
     try {
-      await usb.uploadQuestionsAndEnglish(categories, locale, setUsbProgress);
+      await bridge.uploadQuestionsAndEnglish(categories, locale, setUsbProgress);
     } catch (err) {
       appendUsbLog(`Upload failed: ${err.message}`, true);
       setUsbProgress(0, `Error: ${err.message}`);
     } finally {
       busy = false;
-      updateUsbUi();
+      updateBridgeUi();
     }
   });
 
-  // One-Click: Load All 6 Classic Categories & Upload
+  // One-Click: Load All 6 Classic Categories (120 Q) & Upload
   document.getElementById("btn-usb-auto-classic").addEventListener("click", async () => {
-    if (!usb || !usb.connected) return;
+    if (!bridge || !bridge.handheldReady) return;
     categories = clone(CLASSIC_TOPICS_OFFLINE);
     selectedIndex = 0;
     saveToLocalStorage();
@@ -491,56 +516,64 @@ async function init() {
 
     const locale = document.getElementById("locale-select").value;
     busy = true;
-    updateUsbUi();
+    updateBridgeUi();
     try {
-      appendUsbLog(`Loaded all 12 classic Trivial Pursuit categories (120 questions). Starting upload...`);
-      await usb.uploadQuestionsAndEnglish(categories, locale, setUsbProgress);
+      appendUsbLog("Loaded all 12 classic Trivial Pursuit English categories (120 questions). Starting flash...");
+      await bridge.uploadQuestionsAndEnglish(categories, locale, setUsbProgress);
     } catch (err) {
       appendUsbLog(`Auto-upload failed: ${err.message}`, true);
       setUsbProgress(0, `Error: ${err.message}`);
     } finally {
       busy = false;
-      updateUsbUi();
+      updateBridgeUi();
     }
   });
 
   // Backup Sector 7 (64 KB)
   document.getElementById("btn-usb-backup-sec7").addEventListener("click", async () => {
-    if (!usb || !usb.connected) return;
+    if (!bridge || !bridge.handheldReady) return;
     busy = true;
-    updateUsbUi();
+    updateBridgeUi();
     try {
-      appendUsbLog("Reading Sector 7 (0x040000, 64 KB) from handheld...");
-      const sec7 = await usb.readFlashRange(0x040000, 0x10000, (w, t) =>
-        setUsbProgress(Math.round((w / t) * 100), `Reading Sector 7 (${(w / 1024).toFixed(0)}/64 KB)...`)
-      );
+      setUsbProgress(25, "Reading Sector 7 (64 KB) from handheld...");
+      appendUsbLog("Backing up Sector 7 (0x040000, 64 KB)...");
+      const sec7 = await bridge.readFlash(0x040000, 0x10000);
+      setUsbProgress(100, "Sector 7 backup downloaded!");
       downloadBlob(new Blob([sec7], { type: "application/octet-stream" }), "tp_handheld_sector7_backup.bin");
-      appendUsbLog("Saved tp_handheld_sector7_backup.bin (65,536 bytes).");
+      appendUsbLog("Downloaded tp_handheld_sector7_backup.bin (65,536 bytes).");
     } catch (err) {
       appendUsbLog(`Backup failed: ${err.message}`, true);
+      setUsbProgress(0, `Error: ${err.message}`);
     } finally {
       busy = false;
-      updateUsbUi();
+      updateBridgeUi();
     }
   });
 
   // Backup Full 2 MB Flash
   document.getElementById("btn-usb-backup-full").addEventListener("click", async () => {
-    if (!usb || !usb.connected) return;
+    if (!bridge || !bridge.handheldReady) return;
     busy = true;
-    updateUsbUi();
+    updateBridgeUi();
     try {
-      appendUsbLog("Reading full 2 MB flash (0x000000..0x1FFFFF) from handheld...");
-      const full = await usb.readFlashRange(0x000000, 0x200000, (w, t) =>
-        setUsbProgress(Math.round((w / t) * 100), `Backing up flash (${(w / 1024).toFixed(0)}/2048 KB)...`)
-      );
+      appendUsbLog("Backing up full 2 MB flash in 256 KB chunks...");
+      const full = new Uint8Array(0x200000);
+      const step = 0x40000; // 256 KB per request for smooth progress bar
+      for (let off = 0; off < 0x200000; off += step) {
+        const pct = Math.round((off / 0x200000) * 100);
+        setUsbProgress(pct, `Backing up flash (${off / 1024}/2048 KB)...`);
+        const chunk = await bridge.readFlash(off, step);
+        full.set(chunk, off);
+      }
+      setUsbProgress(100, "Full 2 MB flash backup downloaded!");
       downloadBlob(new Blob([full], { type: "application/octet-stream" }), "tp_handheld_full_2mb_backup.bin");
-      appendUsbLog("Saved tp_handheld_full_2mb_backup.bin (2,097,152 bytes).");
+      appendUsbLog("Downloaded tp_handheld_full_2mb_backup.bin (2,097,152 bytes).");
     } catch (err) {
       appendUsbLog(`Full backup failed: ${err.message}`, true);
+      setUsbProgress(0, `Error: ${err.message}`);
     } finally {
       busy = false;
-      updateUsbUi();
+      updateBridgeUi();
     }
   });
 

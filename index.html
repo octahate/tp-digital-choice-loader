@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TP Digital Choice — WebUSB + WASM Loader &amp; Question Studio</title>
+  <title>TP Digital Choice — Live Browser Loader &amp; Classic Topic Studio</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -13,29 +13,30 @@
         <div class="pie-logo" aria-hidden="true"></div>
         <div>
           <h1>Trivial Pursuit: Digital Choice</h1>
-          <p class="subtitle">Chrome WebUSB + WebAssembly Direct Flasher &amp; Classic Topic Studio</p>
+          <p class="subtitle">WebAssembly Flash Engine + Live Local USB Bridge &amp; Auto-Topic Studio</p>
         </div>
       </div>
       <div class="header-badges">
         <span class="badge" id="wasm-badge">WASM: Loading…</span>
-        <span class="badge badge-muted" id="usb-badge">USB: Disconnected</span>
+        <span class="badge badge-muted" id="bridge-badge">Bridge: Waiting…</span>
+        <span class="badge badge-muted" id="usb-badge">Handheld: Not detected</span>
       </div>
     </div>
     <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="usb" role="tab">USB Device &amp; Auto-Upload</button>
+      <button class="tab active" data-tab="usb" role="tab">Connect &amp; Auto-Upload</button>
       <button class="tab" data-tab="editor" role="tab">Question Editor</button>
       <button class="tab" data-tab="patcher" role="tab">Offline .bin / Export</button>
-      <button class="tab" data-tab="guide" role="tab">Setup &amp; Protocol</button>
+      <button class="tab" data-tab="guide" role="tab">Protocol &amp; Flash Map</button>
     </nav>
   </header>
 
   <main class="container">
-    <!-- TAB 1: USB DEVICE & AUTO-UPLOAD -->
+    <!-- TAB 1: LIVE BRIDGE & AUTO-UPLOAD -->
     <section id="tab-usb" class="tab-panel active">
       <div class="two-col">
         <div class="panel">
           <div class="panel-head">
-            <h2>1. Connect Handheld via Chrome WebUSB</h2>
+            <h2>1. Connect Handheld in Browser</h2>
             <select id="locale-select" class="compact-select" aria-label="Device English locale">
               <option value="en-US" selected>English (US)</option>
               <option value="en-GB">English (UK)</option>
@@ -43,33 +44,42 @@
               <option value="en-CA">English (CA)</option>
             </select>
           </div>
-          <p class="muted">
-            Plug your <strong>Trivial Pursuit: Digital Choice</strong> unit into USB and power it on.
-            WebAssembly (<code>tp_engine.wasm</code>) handles SCSI Bulk-Only packets and the 2 MB Sitronix flash layout directly in Chrome.
-          </p>
 
           <div class="device-box" id="device-box">
             <div class="device-row">
               <span class="dot" id="usb-dot"></span>
-              <strong id="usb-status-title">No handheld connected</strong>
+              <strong id="usb-status-title">Waiting for local bridge…</strong>
             </div>
             <div class="muted small" id="usb-status-sub">
-              Target USB ID: <code>VID 0x3078 / PID 0xC081</code> (Sitronix UStorage)
+              Target handheld: <code>3078:c081</code> (Sitronix UStorage) · auto-checking <code>127.0.0.1:47307</code>
             </div>
           </div>
 
-          <div class="btn-row">
-            <button id="btn-usb-connect" class="btn btn-primary">Connect USB Handheld</button>
-            <button id="btn-usb-disconnect" class="btn btn-ghost hidden">Disconnect</button>
-            <label class="checkbox-inline">
-              <input type="checkbox" id="chk-any-usb" />
-              Show all Mass Storage devices
-            </label>
+          <!-- Quick Start Box (auto-hides once bridge + handheld are connected!) -->
+          <div class="bridge-setup" id="bridge-setup">
+            <p class="muted small" style="margin-top:0">
+              <strong>Why a 1-time helper?</strong> Chrome/Vivaldi blocks websites from opening USB Mass Storage drives directly.
+              Start the tiny localhost helper once — this page will <strong>auto-connect immediately</strong>:
+            </p>
+            <div class="cmd-box">
+              <code id="bridge-cmd">curl -fsSLO https://octahate.github.io/tp-digital-choice-loader/tp_bridge.py &amp;&amp; sudo python3 tp_bridge.py</code>
+            </div>
+            <div class="btn-row" style="margin-top:0.55rem">
+              <button id="btn-copy-cmd" class="btn btn-primary btn-sm">Copy 1-Line Command</button>
+              <a href="./tp_bridge.py" download="tp_bridge.py" class="btn btn-secondary btn-sm" style="text-decoration:none">
+                Download <code>tp_bridge.py</code>
+              </a>
+              <button id="btn-bridge-check" class="btn btn-ghost btn-sm">Check Now</button>
+            </div>
           </div>
 
           <hr class="sep" />
 
-          <h3>Direct Device Actions</h3>
+          <div class="panel-head" style="margin-bottom:0.35rem">
+            <h3 style="margin:0">Direct Browser Actions</h3>
+            <button id="btn-reprobe" class="btn btn-ghost btn-sm" disabled>Re-Probe</button>
+          </div>
+
           <div class="btn-group-stack">
             <button id="btn-usb-upload" class="btn btn-primary" disabled>
               Upload Current Questions &amp; Set Device to English
@@ -92,32 +102,14 @@
             <div class="progress-text" id="usb-progress-text">Starting…</div>
           </div>
 
-          <div id="usb-log" class="log-box">Ready. Plug in your handheld and click "Connect USB Handheld".</div>
-
-          <details class="driver-note" open>
-            <summary>Linux / Chrome WebUSB note (Why "No compatible devices found"?)</summary>
-            <p class="muted small">
-              Chromium/Chrome/Vivaldi blocks WebUSB access to <strong>USB Mass Storage (class 0x08)</strong> devices by spec,
-              and Linux restricts <code>/dev/bus/usb</code> to root — so even when <code>lsusb</code> shows <code>3078:c081 Hasbro Trivial Pursuit</code>,
-              the browser picker stays empty.
-            </p>
-            <ul class="info-list small">
-              <li><strong>Linux (Easiest — works immediately, no driver changes):</strong>
-                Build &amp; download your 2 MB English image in the <em>Offline .bin / Export</em> tab, then run in your terminal:<br />
-                <code>curl -fsSLO https://octahate.github.io/tp-digital-choice-loader/tp_flash.py</code><br />
-                <code>sudo python3 tp_flash.py probe</code><br />
-                <code>sudo python3 tp_flash.py flash ~/Downloads/tp_custom_en-US_2mb.bin</code>
-              </li>
-              <li><strong>Windows (WebUSB):</strong> Open <a href="https://zadig.akeo.ie/" target="_blank" rel="noopener">Zadig</a> → <em>Options → List All Devices</em> → select <code>UStorage Drive</code> (<code>3078:C081</code>) → replace driver with <strong>WinUSB</strong>, then re-plug.</li>
-            </ul>
-          </details>
+          <div id="usb-log" class="log-box">Ready. Start tp_bridge.py in your terminal and this page will auto-detect your handheld.</div>
         </div>
 
         <div class="panel">
           <h2>2. Automatic Classic Trivial Pursuit Topics</h2>
           <p class="muted">
             Automatically populate all <strong>6 classic Trivial Pursuit Digital Choice categories</strong>
-            (English) — ready to upload straight to your wiped device:
+            (English) — ready to upload straight to your wiped handheld:
           </p>
 
           <div class="topic-pills">
@@ -170,7 +162,7 @@
             <div><strong id="usb-stat-valid">OK</strong><span>Validation</span></div>
           </div>
           <p class="muted small" style="margin-top:0.6rem;">
-            Safe Flash Mode writes <strong>only</strong> Sector 1 (flags), Sector 7 (English UI + menu tree + pointers, preserving Instant Play bytes), Sectors 11+ (Q&amp;A data), and Sector 34 (<code>A5 5A 54 50</code>). Bootloader (Sector 0), Device ID (Sector 2), and Firmware (Sectors 3–6) are <strong>never overwritten</strong>.
+            Safe Flash Mode writes <strong>only</strong> Sector 1 (flags), Sector 7 (English UI + menu tree + pointers, preserving Instant Play bytes), Sectors 11+ (Q&amp;A data), and Sector 34 (<code>A5 5A 54 50</code>). Bootloader (Sector 0), Device ID (Sector 2), and Firmware (Sectors 3–6) are <strong>write-locked in the bridge</strong>.
           </p>
         </div>
       </div>
@@ -318,10 +310,10 @@
         <div class="panel">
           <h2>2 MB Flash Memory Map (35 Sectors)</h2>
           <ul class="info-list">
-            <li><strong>Sector 0</strong> (<code>0x000000</code>, 16 KB): Sitronix 6502 bootloader <em>(untouched)</em></li>
+            <li><strong>Sector 0</strong> (<code>0x000000</code>, 16 KB): Sitronix 6502 bootloader <em>(protected)</em></li>
             <li><strong>Sector 1</strong> (<code>0x004000</code>, 8 KB): 96 × 7-byte question usage bitmasks (<code>0xFF</code> = unused)</li>
-            <li><strong>Sector 2</strong> (<code>0x006000</code>, 8 KB): Hardware Device ID <em>(untouched)</em></li>
-            <li><strong>Sectors 3–6</strong> (<code>0x008000</code>–<code>0x03FFFF</code>): Firmware, fonts &amp; UI graphics <em>(untouched)</em></li>
+            <li><strong>Sector 2</strong> (<code>0x006000</code>, 8 KB): Hardware Device ID <em>(protected)</em></li>
+            <li><strong>Sectors 3–6</strong> (<code>0x008000</code>–<code>0x03FFFF</code>): Firmware, fonts &amp; UI graphics <em>(protected)</em></li>
             <li><strong>Sector 7</strong> (<code>0x040000</code>, 64 KB): 28 English UI strings (<code>en-US.lng</code>), 6 master categories, color IDs (<code>0x040FF0</code>), menu navigation tree (<code>0x041000</code>), 96-cat pointer table (<code>0x042000</code>)</li>
             <li><strong>Sectors 11–33</strong> (<code>0x080000</code>–<code>0x1EFFFF</code>): Custom Q&amp;A blocks starting at <code>0x083D18</code> (1-byte count + 50 × 3-byte pointers + <code>Q\x1DA\x1D</code> records)</li>
             <li><strong>Sector 34</strong> (<code>0x1F0000</code>, 64 KB): <code>0xFF</code> padded + magic <code>A5 5A 54 50</code> at <code>0x1FFFFC</code></li>
@@ -333,7 +325,7 @@
 
   <footer class="app-footer">
     <p>
-      100% client-side WebAssembly + WebUSB clean-room tool for <em>Trivial Pursuit: Digital Choice</em> (2008).
+      100% local WebAssembly + localhost bridge clean-room tool for <em>Trivial Pursuit: Digital Choice</em> (2008).
       No proprietary Hasbro firmware or copyrighted question banks are hosted here.
     </p>
   </footer>
