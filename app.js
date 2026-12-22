@@ -1,6 +1,17 @@
-/* Trivial Pursuit: Digital Choice — Custom Question Studio
- * 100% client-side clean-room builder & appbase.bin patcher.
+/*
+ * Trivial Pursuit: Digital Choice — WebUSB + WASM Studio Application
  */
+
+import {
+  TPWasmEngine,
+  TPUsbDevice,
+  makeEnglishLngLines,
+  toAsciiBytes,
+} from "./usb.js";
+import {
+  CLASSIC_TOPICS_OFFLINE,
+  fetchAutoTopicsFromOpenTDB,
+} from "./topics.js";
 
 const LIMITS = {
   MIN_CATS: 6,
@@ -8,13 +19,6 @@ const LIMITS = {
   MAX_CAT_NAME: 12,
   MAX_QS_PER_CAT: 50,
   MAX_QA_COMBINED: 160,
-  BASE_IMAGE_SIZE: 0x084800, // 542,720 bytes
-  TABLE_END: 0x042720,       // End of pointer table / start of Q&A records
-  DEFAULT_TABLE_START: 0x042220, // Stock dummy table start (80 x 16 bytes)
-  MIN_TABLE_START: 0x040000, // Start of question-bank flash sector
-  PTR_BASE: 0x400000,        // Verified 24-bit flash base in appbase.bin
-  FLAG_UNUSED: 0x75,         // 'u'
-  DELIM_GS: 0x1d,            // ASCII Group Separator
 };
 
 const MASTER_COLORS = {
@@ -26,139 +30,24 @@ const MASTER_COLORS = {
   6: "#8b5cf6",
 };
 
-const SAMPLE_PACK = [
-  {
-    name: "World Geo",
-    master: 2,
-    questions: [
-      { q: "What is the capital city of Hungary?", a: "Budapest" },
-      { q: "Which river flows through Vienna, Bratislava, and Budapest?", a: "The Danube" },
-      { q: "Which desert covers much of northern Africa?", a: "The Sahara" },
-      { q: "What is the smallest country in the world by area?", a: "Vatican City" },
-      { q: "Which ocean lies between Europe and North America?", a: "The Atlantic Ocean" },
-    ],
-  },
-  {
-    name: "Space",
-    master: 5,
-    questions: [
-      { q: "Which planet is known as the Red Planet?", a: "Mars" },
-      { q: "What is the largest planet in our Solar System?", a: "Jupiter" },
-      { q: "Which galaxy contains our Solar System?", a: "The Milky Way" },
-      { q: "How many minutes does sunlight take to reach Earth, roughly?", a: "About 8 minutes" },
-      { q: "Which spacecraft carried the first humans to the Moon?", a: "Apollo 11" },
-    ],
-  },
-  {
-    name: "Cinema",
-    master: 4,
-    questions: [
-      { q: "Who directed Jurassic Park and Schindler's List?", a: "Steven Spielberg" },
-      { q: "In what year was the original Star Wars film released?", a: "1977" },
-      { q: "Which animated film features a clownfish named Marlin?", a: "Finding Nemo" },
-      { q: "What is the fictional African nation in Black Panther?", a: "Wakanda" },
-      { q: "Which movie won the first Academy Award for Best Picture in 1929?", a: "Wings" },
-    ],
-  },
-  {
-    name: "History",
-    master: 3,
-    questions: [
-      { q: "In what year did the Berlin Wall fall?", a: "1989" },
-      { q: "Which ancient wonder stood in the harbor of Alexandria?", a: "The Lighthouse of Alexandria" },
-      { q: "Who invented the movable-type printing press in Europe?", a: "Johannes Gutenberg" },
-      { q: "Which empire built Machu Picchu in the 15th century?", a: "The Inca Empire" },
-      { q: "What treaty ended World War I in 1919?", a: "The Treaty of Versailles" },
-    ],
-  },
-  {
-    name: "Sports",
-    master: 1,
-    questions: [
-      { q: "How many players per team are on the field in soccer?", a: "11" },
-      { q: "In which city were the first modern Olympic Games held?", a: "Athens (1896)" },
-      { q: "What is the maximum score on a single turn in bowling?", a: "30 (a strike)" },
-      { q: "Which sport uses a shuttlecock?", a: "Badminton" },
-      { q: "How many rings are on the Olympic flag?", a: "5" },
-    ],
-  },
-  {
-    name: "Tech & Mix",
-    master: 6,
-    questions: [
-      { q: "What does CPU stand for?", a: "Central Processing Unit" },
-      { q: "Which company created the original Game Boy in 1989?", a: "Nintendo" },
-      { q: "In binary, what is the decimal value of 1010?", a: "10" },
-      { q: "What protocol secures standard HTTPS web traffic?", a: "TLS (Transport Layer Security)" },
-      { q: "How many bits are in one byte?", a: "8" },
-    ],
-  },
-];
-
-const EN_US_LNG = [
-  "Trivial Pursuit Digital Choice, en-US",
-  "en-US",
-  "Instant Play",
-  "Favorites",
-  "Choose & Play",
-  "Continue Game",
-  "New Game",
-  "To get",
-  "Choose & Play",
-  "mini-categories",
-  "visit",
-  "www.mytpchoice.com",
-  "READY TO PLAY",
-  "Play without Timer?",
-  "Play with Timer?",
-  "Easy",
-  "Hard",
-  "TIMER",
-  "Play Game",
-  "All questions have been used",
-  "Re-use?",
-  "Select another ^category?",
-  "End Game",
-  "Continue ^Game",
-  "End Game",
-  "Are you sure?",
-  "YES",
-  "NO",
-].join("\r\n") + "\r\n";
-
 // --- State ---
+let wasm = null;
+let usb = null;
 let categories = [];
 let selectedIndex = 0;
-let loadedBin = null;
+let loadedBaseBin = null;
+let busy = false;
 
-// --- Helpers ---
 function clone(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
 
-function toAsciiBytes(str) {
-  const bytes = [];
-  for (let i = 0; i < str.length; i++) {
-    let code = str.charCodeAt(i);
-    if (code > 127) {
-      // Replace smart quotes/dashes gracefully, otherwise '?'
-      const ch = str[i];
-      if (ch === "\u2018" || ch === "\u2019") code = 0x27;
-      else if (ch === "\u201c" || ch === "\u201d") code = 0x22;
-      else if (ch === "\u2013" || ch === "\u2014") code = 0x2d;
-      else if (ch === "\u2026") { bytes.push(0x2e, 0x2e, 0x2e); continue; }
-      else code = 0x3f;
-    }
-    if (code === LIMITS.DELIM_GS) code = 0x20;
-    bytes.push(code);
-  }
-  return bytes;
-}
-
 function validateCategoryName(name) {
-  const trimmed = name.trim();
+  const trimmed = (name || "").trim();
   if (!trimmed) return "Category name cannot be empty.";
-  if (trimmed.length > LIMITS.MAX_CAT_NAME) return `Max ${LIMITS.MAX_CAT_NAME} characters (currently ${trimmed.length}).`;
+  if (trimmed.length > LIMITS.MAX_CAT_NAME) {
+    return `Max ${LIMITS.MAX_CAT_NAME} characters (currently ${trimmed.length}).`;
+  }
   const longWord = trimmed.split(/\s+/).find((w) => w.length > LIMITS.MAX_CAT_NAME);
   if (longWord) return `Word "${longWord}" exceeds ${LIMITS.MAX_CAT_NAME} characters.`;
   return "";
@@ -175,10 +64,9 @@ function validateQuestion(item) {
   return "";
 }
 
-function computeBinaryStats() {
+function computeStats() {
   let totalQs = 0;
-  let ptrBytes = 0;
-  let recBytes = 0;
+  let qaBytes = 0;
   let issues = 0;
 
   if (categories.length < LIMITS.MIN_CATS || categories.length > LIMITS.MAX_CATS) {
@@ -187,25 +75,17 @@ function computeBinaryStats() {
 
   for (const cat of categories) {
     if (validateCategoryName(cat.name)) issues++;
-    if (cat.questions.length > LIMITS.MAX_QS_PER_CAT) issues++;
+    if (!cat.questions.length || cat.questions.length > LIMITS.MAX_QS_PER_CAT) issues++;
     totalQs += cat.questions.length;
-    ptrBytes += 1 + cat.questions.length * 3;
+    qaBytes += 151; // 1-byte count + 50 * 3-byte pointers
     for (const item of cat.questions) {
       if (validateQuestion(item)) issues++;
-      const qb = toAsciiBytes(item.q.trim()).length;
-      const ab = toAsciiBytes(item.a.trim()).length;
-      recBytes += 1 + qb + 1 + 1 + ab + 1;
+      qaBytes += toAsciiBytes((item.q || "").trim()).length + 1;
+      qaBytes += toAsciiBytes((item.a || "").trim()).length + 1;
     }
   }
 
-  return {
-    cats: categories.length,
-    totalQs,
-    ptrBytes,
-    recBytes,
-    totalBytes: ptrBytes + recBytes,
-    issues,
-  };
+  return { cats: categories.length, totalQs, qaBytes, issues };
 }
 
 function formatBytes(n) {
@@ -226,38 +106,98 @@ function downloadBlob(blob, filename) {
 
 function saveToLocalStorage() {
   try {
-    localStorage.setItem("tp_dc_categories_v1", JSON.stringify(categories));
+    localStorage.setItem("tp_dc_categories_v2", JSON.stringify(categories));
   } catch {
-    // ignore storage errors
+    // ignore
   }
 }
 
 function loadFromLocalStorage() {
   try {
-    const raw = localStorage.getItem("tp_dc_categories_v1");
+    const raw = localStorage.getItem("tp_dc_categories_v2");
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed) && parsed.length > 0) return parsed;
     }
   } catch {
-    // ignore parse errors
+    // ignore
   }
-  return clone(SAMPLE_PACK);
+  return clone(CLASSIC_TOPICS_OFFLINE);
+}
+
+function appendUsbLog(msg, isError = false) {
+  const box = document.getElementById("usb-log");
+  const ts = new Date().toLocaleTimeString();
+  box.textContent += `\n[${ts}] ${msg}`;
+  box.scrollTop = box.scrollHeight;
+  if (isError) box.classList.add("err");
+  else box.classList.remove("err");
+}
+
+function setUsbProgress(pct, text) {
+  const wrap = document.getElementById("usb-progress-wrap");
+  wrap.classList.remove("hidden");
+  document.getElementById("usb-progress-fill").style.width = `${Math.max(0, Math.min(100, pct))}%`;
+  document.getElementById("usb-progress-text").textContent = text;
+}
+
+function updateUsbUi() {
+  const connected = !!usb && usb.connected;
+  const stats = computeStats();
+  const packValid = stats.issues === 0;
+
+  const badge = document.getElementById("usb-badge");
+  const dot = document.getElementById("usb-dot");
+  const box = document.getElementById("device-box");
+  const title = document.getElementById("usb-status-title");
+  const sub = document.getElementById("usb-status-sub");
+
+  if (connected) {
+    badge.textContent = "USB: Connected";
+    badge.className = "badge badge-ok";
+    dot.className = "dot ok";
+    box.className = "device-box connected";
+    const dev = usb.device;
+    title.textContent = dev.productName || "Sitronix Trivial Pursuit Handheld";
+    sub.textContent =
+      `VID 0x${dev.vendorId.toString(16).padStart(4, "0").toUpperCase()} / ` +
+      `PID 0x${dev.productId.toString(16).padStart(4, "0").toUpperCase()}` +
+      (usb.deviceType ? ` · SITRONIXTM verified (type ${usb.deviceType})` : " · Connected (unverified boot sig)");
+    document.getElementById("btn-usb-connect").classList.add("hidden");
+    document.getElementById("btn-usb-disconnect").classList.remove("hidden");
+  } else {
+    badge.textContent = TPUsbDevice.isSupported() ? "USB: Disconnected" : "USB: Unsupported Browser";
+    badge.className = "badge badge-muted";
+    dot.className = "dot";
+    box.className = "device-box";
+    title.textContent = TPUsbDevice.isSupported()
+      ? "No handheld connected"
+      : "WebUSB requires Chrome or Edge";
+    sub.innerHTML = 'Target USB ID: <code>VID 0x3078 / PID 0xC081</code> (Sitronix UStorage)';
+    document.getElementById("btn-usb-connect").classList.remove("hidden");
+    document.getElementById("btn-usb-disconnect").classList.add("hidden");
+  }
+
+  document.getElementById("btn-usb-connect").disabled = busy || !wasm || !TPUsbDevice.isSupported();
+  document.getElementById("btn-usb-upload").disabled = busy || !connected || !wasm || !packValid;
+  document.getElementById("btn-usb-auto-classic").disabled = busy || !connected || !wasm;
+  document.getElementById("btn-usb-backup-sec7").disabled = busy || !connected || !wasm;
+  document.getElementById("btn-usb-backup-full").disabled = busy || !connected || !wasm;
 }
 
 // --- Rendering ---
 function updateStats() {
-  const s = computeBinaryStats();
+  const s = computeStats();
   document.getElementById("stat-cats").textContent = s.cats;
   document.getElementById("stat-qs").textContent = s.totalQs;
-  document.getElementById("stat-bytes").textContent = formatBytes(s.totalBytes);
+  document.getElementById("stat-bytes").textContent = formatBytes(s.qaBytes);
 
   const validEl = document.getElementById("stat-valid");
   const issuesEl = document.getElementById("stat-issues");
   if (s.issues === 0) {
     validEl.textContent = "OK";
     validEl.className = "stat-value ok";
-    issuesEl.textContent = "Ready to export";
+    issuesEl.textContent = "Ready to flash or export";
   } else {
     validEl.textContent = `${s.issues} issue${s.issues === 1 ? "" : "s"}`;
     validEl.className = "stat-value err";
@@ -269,11 +209,15 @@ function updateStats() {
         : "Check highlighted entries";
   }
 
+  document.getElementById("usb-stat-cats").textContent = s.cats;
+  document.getElementById("usb-stat-qs").textContent = s.totalQs;
+  document.getElementById("usb-stat-valid").textContent = s.issues === 0 ? "OK" : `${s.issues} err`;
+
   document.getElementById("sum-cats").textContent = s.cats;
   document.getElementById("sum-qs").textContent = s.totalQs;
-  document.getElementById("sum-ptrs").textContent = `${s.ptrBytes.toLocaleString()} B`;
-  document.getElementById("sum-recs").textContent = `${s.recBytes.toLocaleString()} B`;
-  document.getElementById("sum-total").textContent = `${s.totalBytes.toLocaleString()} B`;
+  document.getElementById("sum-total").textContent = `${s.qaBytes.toLocaleString()} B`;
+
+  updateUsbUi();
 }
 
 function renderCatList() {
@@ -283,6 +227,7 @@ function renderCatList() {
     const li = document.createElement("li");
     const hasErr =
       !!validateCategoryName(cat.name) ||
+      !cat.questions.length ||
       cat.questions.length > LIMITS.MAX_QS_PER_CAT ||
       cat.questions.some((q) => !!validateQuestion(q));
     li.className = `cat-item${idx === selectedIndex ? " active" : ""}${hasErr ? " has-err" : ""}`;
@@ -443,87 +388,48 @@ function importCsv(text) {
     const master = Number(cols[1]) >= 1 && Number(cols[1]) <= 6 ? Number(cols[1]) : 6;
     const q = cols[2].trim();
     const a = (cols[3] || "").trim();
-    if (!map.has(catName)) map.set(catName, { name: catName, master, questions: [] });
+    if (!map.has(catName)) map.set(catName, { name: catName, master, sub: "Custom", questions: [] });
     map.get(catName).questions.push({ q, a });
   }
   return Array.from(map.values());
 }
 
-// --- appbase.bin Patcher ---
-function buildPatchedAppbase(origBytes, cats, ptrBase = LIMITS.PTR_BASE) {
-  if (origBytes.length !== LIMITS.BASE_IMAGE_SIZE) {
-    throw new Error(
-      `Expected appbase.bin to be ${LIMITS.BASE_IMAGE_SIZE.toLocaleString()} bytes (0x084800), got ${origBytes.length.toLocaleString()} bytes.`
-    );
-  }
-  if (cats.length < LIMITS.MIN_CATS || cats.length > LIMITS.MAX_CATS) {
-    throw new Error(`Handheld requires between ${LIMITS.MIN_CATS} and ${LIMITS.MAX_CATS} categories (got ${cats.length}).`);
-  }
-
-  // Compute pointer table size
-  let tableSize = 0;
-  for (const cat of cats) {
-    if (cat.questions.length > LIMITS.MAX_QS_PER_CAT) {
-      throw new Error(`Category "${cat.name}" has ${cat.questions.length} questions (max ${LIMITS.MAX_QS_PER_CAT}).`);
-    }
-    tableSize += 1 + cat.questions.length * 3;
-  }
-
-  const tableStart = LIMITS.TABLE_END - tableSize;
-  if (tableStart < LIMITS.MIN_TABLE_START) {
-    throw new Error(`Pointer table (${tableSize} bytes) does not fit before 0x042720.`);
-  }
-
-  const out = new Uint8Array(origBytes.length);
-  out.set(origBytes);
-  // Clear question-bank region (keep firmware < tableStart untouched)
-  const clearFrom = Math.min(tableStart, LIMITS.DEFAULT_TABLE_START);
-  out.fill(0xff, clearFrom, out.length);
-
-  let tableCursor = tableStart;
-  let dataCursor = LIMITS.TABLE_END;
-  let totalQs = 0;
-
-  for (const cat of cats) {
-    out[tableCursor++] = cat.questions.length & 0xff;
-    for (const item of cat.questions) {
-      const err = validateQuestion(item);
-      if (err) throw new Error(`"${cat.name}": ${err}`);
-      const qBytes = toAsciiBytes(item.q.trim());
-      const aBytes = toAsciiBytes(item.a.trim());
-      const recLen = 1 + qBytes.length + 1 + 1 + aBytes.length + 1;
-      if (dataCursor + recLen > out.length) {
-        throw new Error("Question bank exceeds appbase.bin size (0x084800).");
-      }
-
-      const ptr = ptrBase + dataCursor;
-      out[tableCursor++] = ptr & 0xff;
-      out[tableCursor++] = (ptr >> 8) & 0xff;
-      out[tableCursor++] = (ptr >> 16) & 0xff;
-
-      out[dataCursor++] = LIMITS.FLAG_UNUSED;
-      for (const b of qBytes) out[dataCursor++] = b;
-      out[dataCursor++] = LIMITS.DELIM_GS;
-      out[dataCursor++] = LIMITS.FLAG_UNUSED;
-      for (const b of aBytes) out[dataCursor++] = b;
-      out[dataCursor++] = LIMITS.DELIM_GS;
-      totalQs++;
-    }
-  }
-
-  return {
-    bytes: out,
-    tableStart,
-    dataStart: LIMITS.TABLE_END,
-    dataEnd: dataCursor,
-    totalQs,
-  };
-}
-
-// --- Event Wiring ---
-function init() {
+// --- Init ---
+async function init() {
   categories = loadFromLocalStorage();
   renderAll();
+
+  // Load compiled WebAssembly engine
+  const wasmBadge = document.getElementById("wasm-badge");
+  try {
+    wasm = await TPWasmEngine.load("./tp_engine.wasm");
+    wasmBadge.textContent = "WASM: Ready (tp_engine.wasm)";
+    wasmBadge.className = "badge badge-ok";
+    usb = new TPUsbDevice(wasm, (msg) => appendUsbLog(msg));
+
+    // Listen for USB unplug events & try auto-reconnect to previously authorized handheld
+    if (TPUsbDevice.isSupported()) {
+      navigator.usb.addEventListener("disconnect", (ev) => {
+        if (usb && usb.device === ev.device) {
+          usb.device = null;
+          usb.deviceType = 0;
+          appendUsbLog("Handheld disconnected.");
+          updateUsbUi();
+        }
+      });
+      try {
+        const auto = await usb.tryReconnectAuthorized();
+        if (auto) appendUsbLog("Auto-reconnected to previously authorized handheld.");
+      } catch (e) {
+        appendUsbLog(`Auto-reconnect skipped: ${e.message}`);
+      }
+    }
+  } catch (err) {
+    wasmBadge.textContent = "WASM: Error";
+    wasmBadge.className = "badge badge-muted";
+    appendUsbLog(`Failed to load tp_engine.wasm: ${err.message}`, true);
+  }
+  updateUsbUi();
 
   // Tabs
   document.querySelectorAll(".tab").forEach((btn) => {
@@ -535,7 +441,153 @@ function init() {
     });
   });
 
-  // Add category
+  // WebUSB Connect / Disconnect
+  document.getElementById("btn-usb-connect").addEventListener("click", async () => {
+    if (!usb) return;
+    busy = true;
+    updateUsbUi();
+    try {
+      const anyMs = document.getElementById("chk-any-usb").checked;
+      await usb.connect(anyMs);
+    } catch (err) {
+      appendUsbLog(`Connect error: ${err.message}`, true);
+    } finally {
+      busy = false;
+      updateUsbUi();
+    }
+  });
+
+  document.getElementById("btn-usb-disconnect").addEventListener("click", async () => {
+    if (!usb) return;
+    await usb.disconnect();
+    appendUsbLog("Disconnected cleanly.");
+    updateUsbUi();
+  });
+
+  // Upload current questions & set English
+  document.getElementById("btn-usb-upload").addEventListener("click", async () => {
+    if (!usb || !usb.connected) return;
+    const locale = document.getElementById("locale-select").value;
+    busy = true;
+    updateUsbUi();
+    try {
+      await usb.uploadQuestionsAndEnglish(categories, locale, setUsbProgress);
+    } catch (err) {
+      appendUsbLog(`Upload failed: ${err.message}`, true);
+      setUsbProgress(0, `Error: ${err.message}`);
+    } finally {
+      busy = false;
+      updateUsbUi();
+    }
+  });
+
+  // One-Click: Load All 6 Classic Categories & Upload
+  document.getElementById("btn-usb-auto-classic").addEventListener("click", async () => {
+    if (!usb || !usb.connected) return;
+    categories = clone(CLASSIC_TOPICS_OFFLINE);
+    selectedIndex = 0;
+    saveToLocalStorage();
+    renderAll();
+
+    const locale = document.getElementById("locale-select").value;
+    busy = true;
+    updateUsbUi();
+    try {
+      appendUsbLog(`Loaded all 12 classic Trivial Pursuit categories (120 questions). Starting upload...`);
+      await usb.uploadQuestionsAndEnglish(categories, locale, setUsbProgress);
+    } catch (err) {
+      appendUsbLog(`Auto-upload failed: ${err.message}`, true);
+      setUsbProgress(0, `Error: ${err.message}`);
+    } finally {
+      busy = false;
+      updateUsbUi();
+    }
+  });
+
+  // Backup Sector 7 (64 KB)
+  document.getElementById("btn-usb-backup-sec7").addEventListener("click", async () => {
+    if (!usb || !usb.connected) return;
+    busy = true;
+    updateUsbUi();
+    try {
+      appendUsbLog("Reading Sector 7 (0x040000, 64 KB) from handheld...");
+      const sec7 = await usb.readFlashRange(0x040000, 0x10000, (w, t) =>
+        setUsbProgress(Math.round((w / t) * 100), `Reading Sector 7 (${(w / 1024).toFixed(0)}/64 KB)...`)
+      );
+      downloadBlob(new Blob([sec7], { type: "application/octet-stream" }), "tp_handheld_sector7_backup.bin");
+      appendUsbLog("Saved tp_handheld_sector7_backup.bin (65,536 bytes).");
+    } catch (err) {
+      appendUsbLog(`Backup failed: ${err.message}`, true);
+    } finally {
+      busy = false;
+      updateUsbUi();
+    }
+  });
+
+  // Backup Full 2 MB Flash
+  document.getElementById("btn-usb-backup-full").addEventListener("click", async () => {
+    if (!usb || !usb.connected) return;
+    busy = true;
+    updateUsbUi();
+    try {
+      appendUsbLog("Reading full 2 MB flash (0x000000..0x1FFFFF) from handheld...");
+      const full = await usb.readFlashRange(0x000000, 0x200000, (w, t) =>
+        setUsbProgress(Math.round((w / t) * 100), `Backing up flash (${(w / 1024).toFixed(0)}/2048 KB)...`)
+      );
+      downloadBlob(new Blob([full], { type: "application/octet-stream" }), "tp_handheld_full_2mb_backup.bin");
+      appendUsbLog("Saved tp_handheld_full_2mb_backup.bin (2,097,152 bytes).");
+    } catch (err) {
+      appendUsbLog(`Full backup failed: ${err.message}`, true);
+    } finally {
+      busy = false;
+      updateUsbUi();
+    }
+  });
+
+  // Offline Classic 12 loader
+  const loadClassicOffline = () => {
+    categories = clone(CLASSIC_TOPICS_OFFLINE);
+    selectedIndex = 0;
+    saveToLocalStorage();
+    renderAll();
+    appendUsbLog("Loaded 12 classic Trivial Pursuit English categories (120 questions).");
+  };
+  document.getElementById("btn-load-classic-offline").addEventListener("click", loadClassicOffline);
+  document.getElementById("btn-load-sample").addEventListener("click", loadClassicOffline);
+
+  // Live OpenTDB Auto-Topic Fetcher
+  document.getElementById("btn-fetch-opentdb").addEventListener("click", async () => {
+    const btn = document.getElementById("btn-fetch-opentdb");
+    const count = Number(document.getElementById("opentdb-count").value) || 15;
+    const wrap = document.getElementById("opentdb-progress-wrap");
+    const fill = document.getElementById("opentdb-progress-fill");
+    const text = document.getElementById("opentdb-progress-text");
+
+    btn.disabled = true;
+    wrap.classList.remove("hidden");
+    try {
+      const fetched = await fetchAutoTopicsFromOpenTDB(count, (done, total, msg) => {
+        fill.style.width = `${Math.round((done / total) * 100)}%`;
+        text.textContent = msg;
+      });
+      if (fetched.length < 6) {
+        throw new Error(`Only ${fetched.length} categories returned; need at least 6.`);
+      }
+      categories = fetched;
+      selectedIndex = 0;
+      saveToLocalStorage();
+      renderAll();
+      const totalQ = fetched.reduce((s, c) => s + c.questions.length, 0);
+      appendUsbLog(`Fetched ${fetched.length} fresh OpenTDB categories (${totalQ} English questions) across all 6 classic colors!`);
+    } catch (err) {
+      text.textContent = `Fetch error: ${err.message}`;
+      appendUsbLog(`OpenTDB fetch error: ${err.message}`, true);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // Editor actions
   document.getElementById("btn-add-cat").addEventListener("click", () => {
     if (categories.length >= LIMITS.MAX_CATS) {
       alert(`Maximum of ${LIMITS.MAX_CATS} mini-categories reached.`);
@@ -543,7 +595,8 @@ function init() {
     }
     categories.push({
       name: `Category ${categories.length + 1}`,
-      master: ((categories.length) % 6) + 1,
+      master: (categories.length % 6) + 1,
+      sub: "Custom",
       questions: [{ q: "Sample question?", a: "Sample answer" }],
     });
     selectedIndex = categories.length - 1;
@@ -551,7 +604,6 @@ function init() {
     renderAll();
   });
 
-  // Delete category
   document.getElementById("btn-del-cat").addEventListener("click", () => {
     if (!categories[selectedIndex]) return;
     categories.splice(selectedIndex, 1);
@@ -559,7 +611,6 @@ function init() {
     renderAll();
   });
 
-  // Category name & master
   document.getElementById("cat-name").addEventListener("input", (e) => {
     const cat = categories[selectedIndex];
     if (!cat) return;
@@ -582,7 +633,6 @@ function init() {
     renderCatList();
   });
 
-  // Add question
   document.getElementById("btn-add-q").addEventListener("click", () => {
     const cat = categories[selectedIndex];
     if (!cat) return;
@@ -595,15 +645,6 @@ function init() {
     renderAll();
   });
 
-  // Load sample
-  document.getElementById("btn-load-sample").addEventListener("click", () => {
-    categories = clone(SAMPLE_PACK);
-    selectedIndex = 0;
-    saveToLocalStorage();
-    renderAll();
-  });
-
-  // Import CSV/JSON
   document.getElementById("input-import").addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -649,24 +690,22 @@ function init() {
   });
 
   document.getElementById("btn-export-en-lng").addEventListener("click", () => {
-    downloadBlob(new Blob([EN_US_LNG], { type: "text/plain" }), "en-US.lng");
+    const locale = document.getElementById("locale-select").value;
+    const content = makeEnglishLngLines(locale).join("\r\n") + "\r\n";
+    downloadBlob(new Blob([content], { type: "text/plain" }), `${locale}.lng`);
   });
 
-  // Dropzone for appbase.bin
+  // Offline 2 MB WASM Flash Builder
   const dz = document.getElementById("bin-dropzone");
   const inputBin = document.getElementById("input-bin");
   const binStatus = document.getElementById("bin-status");
-  const patchBtn = document.getElementById("btn-patch-bin");
   const patchLog = document.getElementById("patch-log");
 
   const handleBinFile = async (file) => {
     if (!file) return;
-    const buf = await file.arrayBuffer();
-    loadedBin = new Uint8Array(buf);
+    loadedBaseBin = new Uint8Array(await file.arrayBuffer());
     dz.classList.add("loaded");
-    binStatus.innerHTML = `Loaded <code>${file.name}</code> (${loadedBin.length.toLocaleString()} bytes)`;
-    patchBtn.disabled = false;
-    patchLog.classList.add("hidden");
+    binStatus.innerHTML = `Base image loaded: <code>${file.name}</code> (${loadedBaseBin.length.toLocaleString()} bytes)`;
   };
 
   dz.addEventListener("click", () => inputBin.click());
@@ -682,22 +721,31 @@ function init() {
     handleBinFile(e.dataTransfer?.files?.[0]);
   });
 
-  patchBtn.addEventListener("click", () => {
-    if (!loadedBin) return;
+  document.getElementById("btn-patch-bin").addEventListener("click", () => {
+    if (!wasm) return;
     try {
-      const ptrBase = parseInt(document.getElementById("patch-mode").value, 16);
-      const result = buildPatchedAppbase(loadedBin, categories, ptrBase);
+      const locale = document.getElementById("locale-select").value;
+      if (loadedBaseBin) {
+        wasm.loadBaseImage(loadedBaseBin);
+      } else {
+        wasm.ex.flash_clear_all();
+      }
+      const res = wasm.buildFlashImage(categories, locale);
+      const outCopy = new Uint8Array(wasm.flashView);
+
       patchLog.className = "log-box";
       patchLog.textContent =
-        `Built appbase_custom_en.bin (${result.bytes.length.toLocaleString()} bytes)\n` +
-        `  Categories:    ${categories.length}\n` +
-        `  Questions:     ${result.totalQs}\n` +
-        `  Pointer table: 0x${result.tableStart.toString(16).padStart(6, "0")} .. 0x${(result.dataStart - 1).toString(16).padStart(6, "0")}\n` +
-        `  Q/A records:   0x${result.dataStart.toString(16).padStart(6, "0")} .. 0x${(result.dataEnd - 1).toString(16).padStart(6, "0")}\n` +
-        `  Free space:    ${(result.bytes.length - result.dataEnd).toLocaleString()} bytes (0xFF padded)`;
+        `Built tp_custom_${locale}_2mb.bin (2,097,152 bytes via tp_engine.wasm)\n` +
+        `  Locale:           ${locale} (28 UI strings + 6 master categories)\n` +
+        `  Mini-Categories:  ${res.activeMicros}\n` +
+        `  Total Questions:  ${res.totalQs}\n` +
+        `  Q&A Region:       0x083d18 .. 0x${(res.qaEndOffset - 1).toString(16)} (Sectors 11..${res.lastQaSector})\n` +
+        `  Sector 34 Magic:  0x1FFFFC = A5 5A 54 50 (${res.magicOk ? "VALID" : "MISSING"})\n` +
+        `  Base Firmware:    ${loadedBaseBin ? `Preserved from ${loadedBaseBin.length.toLocaleString()} B base file` : "0xFF (Q&A + English sectors only)"}`;
+
       downloadBlob(
-        new Blob([result.bytes], { type: "application/octet-stream" }),
-        "appbase_custom_en.bin"
+        new Blob([outCopy], { type: "application/octet-stream" }),
+        `tp_custom_${locale}_2mb.bin`
       );
     } catch (err) {
       patchLog.className = "log-box err";

@@ -3,37 +3,176 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TP Digital Choice — Custom Question Studio</title>
+  <title>TP Digital Choice — WebUSB + WASM Loader &amp; Question Studio</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
-        <div class="pie-logo" aria-hidden="true">
-          <span class="w w1"></span><span class="w w2"></span><span class="w w3"></span>
-          <span class="w w4"></span><span class="w w5"></span><span class="w w6"></span>
-        </div>
+        <div class="pie-logo" aria-hidden="true"></div>
         <div>
           <h1>Trivial Pursuit: Digital Choice</h1>
-          <p class="subtitle">Custom English Question Studio &amp; <code>appbase.bin</code> Patcher</p>
+          <p class="subtitle">Chrome WebUSB + WebAssembly Direct Flasher &amp; Classic Topic Studio</p>
         </div>
       </div>
       <div class="header-badges">
-        <span class="badge">English (<code>en-US</code>)</span>
-        <span class="badge badge-muted">USB <code>3078:C081</code></span>
+        <span class="badge" id="wasm-badge">WASM: Loading…</span>
+        <span class="badge badge-muted" id="usb-badge">USB: Disconnected</span>
       </div>
     </div>
     <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="editor" role="tab">Question Editor</button>
-      <button class="tab" data-tab="patcher" role="tab">Export &amp; .bin Patcher</button>
-      <button class="tab" data-tab="guide" role="tab">English &amp; Device Guide</button>
+      <button class="tab active" data-tab="usb" role="tab">USB Device &amp; Auto-Upload</button>
+      <button class="tab" data-tab="editor" role="tab">Question Editor</button>
+      <button class="tab" data-tab="patcher" role="tab">Offline .bin / Export</button>
+      <button class="tab" data-tab="guide" role="tab">Setup &amp; Protocol</button>
     </nav>
   </header>
 
   <main class="container">
-    <!-- TAB 1: QUESTION EDITOR -->
-    <section id="tab-editor" class="tab-panel active">
+    <!-- TAB 1: USB DEVICE & AUTO-UPLOAD -->
+    <section id="tab-usb" class="tab-panel active">
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>1. Connect Handheld via Chrome WebUSB</h2>
+            <select id="locale-select" class="compact-select" aria-label="Device English locale">
+              <option value="en-US" selected>English (US)</option>
+              <option value="en-GB">English (UK)</option>
+              <option value="en-AU">English (AU)</option>
+              <option value="en-CA">English (CA)</option>
+            </select>
+          </div>
+          <p class="muted">
+            Plug your <strong>Trivial Pursuit: Digital Choice</strong> unit into USB and power it on.
+            WebAssembly (<code>tp_engine.wasm</code>) handles SCSI Bulk-Only packets and the 2 MB Sitronix flash layout directly in Chrome.
+          </p>
+
+          <div class="device-box" id="device-box">
+            <div class="device-row">
+              <span class="dot" id="usb-dot"></span>
+              <strong id="usb-status-title">No handheld connected</strong>
+            </div>
+            <div class="muted small" id="usb-status-sub">
+              Target USB ID: <code>VID 0x3078 / PID 0xC081</code> (Sitronix UStorage)
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="btn-usb-connect" class="btn btn-primary">Connect USB Handheld</button>
+            <button id="btn-usb-disconnect" class="btn btn-ghost hidden">Disconnect</button>
+            <label class="checkbox-inline">
+              <input type="checkbox" id="chk-any-usb" />
+              Show all Mass Storage devices
+            </label>
+          </div>
+
+          <hr class="sep" />
+
+          <h3>Direct Device Actions</h3>
+          <div class="btn-group-stack">
+            <button id="btn-usb-upload" class="btn btn-primary" disabled>
+              Upload Current Questions &amp; Set Device to English
+            </button>
+            <button id="btn-usb-auto-classic" class="btn btn-success" disabled>
+              One-Click: Load All 6 Classic Categories (120 Q) &amp; Upload
+            </button>
+            <div class="btn-row">
+              <button id="btn-usb-backup-sec7" class="btn btn-secondary btn-sm" disabled>
+                Backup Sector 7 (64 KB)
+              </button>
+              <button id="btn-usb-backup-full" class="btn btn-secondary btn-sm" disabled>
+                Backup Full Flash (2 MB)
+              </button>
+            </div>
+          </div>
+
+          <div id="usb-progress-wrap" class="progress-wrap hidden">
+            <div class="progress-bar"><div class="progress-fill" id="usb-progress-fill"></div></div>
+            <div class="progress-text" id="usb-progress-text">Starting…</div>
+          </div>
+
+          <div id="usb-log" class="log-box">Ready. Plug in your handheld and click "Connect USB Handheld".</div>
+
+          <details class="driver-note">
+            <summary>Windows / Linux driver note for Chrome WebUSB</summary>
+            <p class="muted small">
+              Because the unit enumerates as a USB Mass Storage device, the OS built-in mass-storage driver normally claims Interface 0.
+              If Chrome reports <em>"Unable to claim interface"</em>:
+            </p>
+            <ul class="info-list small">
+              <li><strong>Windows:</strong> Open <a href="https://zadig.akeo.ie/" target="_blank" rel="noopener">Zadig</a> → <em>Options → List All Devices</em> → select <code>UStorage Drive</code> (<code>3078:C081</code>) → replace driver with <strong>WinUSB</strong>. Re-plug and connect here! (You can uninstall WinUSB in Device Manager anytime to restore the stock mass-storage driver.)</li>
+              <li><strong>Linux:</strong> Unbind <code>usb-storage</code> from the device interface and add a udev rule granting user access to <code>ATTR{idVendor}=="3078", ATTR{idProduct}=="c081"</code>.</li>
+              <li><strong>No driver changes?</strong> Switch to the <em>Offline .bin / Export</em> tab to build and download the exact 2 MB <code>.bin</code> image in WebAssembly instead.</li>
+            </ul>
+          </details>
+        </div>
+
+        <div class="panel">
+          <h2>2. Automatic Classic Trivial Pursuit Topics</h2>
+          <p class="muted">
+            Automatically populate all <strong>6 classic Trivial Pursuit Digital Choice categories</strong>
+            (English) — ready to upload straight to your wiped device:
+          </p>
+
+          <div class="topic-pills">
+            <span class="pill" style="--c:#e87a24">Sports &amp; Leisure</span>
+            <span class="pill" style="--c:#2b82d9">People &amp; Places</span>
+            <span class="pill" style="--c:#e3c12b">History</span>
+            <span class="pill" style="--c:#d94c8e">Entertainment</span>
+            <span class="pill" style="--c:#35a853">Science &amp; Nature</span>
+            <span class="pill" style="--c:#8b5cf6">Wild</span>
+          </div>
+
+          <div class="topic-card">
+            <h3>Instant Offline Classic Bank (120 Questions)</h3>
+            <p class="muted small">
+              12 curated English mini-categories (2 per Trivial Pursuit color: <em>World Sports, Olympics, World Geo, Capitals, World Hist, Ancient Era, Classic Film, Music Hits, Space, Nature &amp; Sci, Tech &amp; Mix, Food &amp; Arts</em>). Zero API wait, guaranteed within every hardware limit.
+            </p>
+            <button id="btn-load-classic-offline" class="btn btn-primary btn-sm">
+              Load 12 Classic Categories (120 Q) into Editor
+            </button>
+          </div>
+
+          <div class="topic-card">
+            <h3>Auto-Fetch Fresh Questions (Open Trivia DB)</h3>
+            <p class="muted small">
+              Pulls brand-new English trivia live from <code>opentdb.com</code> across all 6 Trivial Pursuit colors
+              (<em>Sports, Geography, History, Film, Music, Science, Computers, General</em>), automatically filtering to fit the 160-character screen limit.
+            </p>
+            <div class="btn-row">
+              <select id="opentdb-count" class="compact-select" aria-label="Questions per topic">
+                <option value="10">10 Q / topic (~80 Q)</option>
+                <option value="15" selected>15 Q / topic (~120 Q)</option>
+                <option value="25">25 Q / topic (~200 Q)</option>
+                <option value="40">40 Q / topic (~320 Q)</option>
+              </select>
+              <button id="btn-fetch-opentdb" class="btn btn-secondary btn-sm">
+                Fetch Fresh 6-Category Pack
+              </button>
+            </div>
+            <div id="opentdb-progress-wrap" class="progress-wrap hidden">
+              <div class="progress-bar"><div class="progress-fill" id="opentdb-progress-fill"></div></div>
+              <div class="progress-text" id="opentdb-progress-text">Fetching…</div>
+            </div>
+          </div>
+
+          <hr class="sep" />
+          <h3>Current Pack Ready to Flash</h3>
+          <div class="mini-stats">
+            <div><strong id="usb-stat-cats">0</strong><span>Mini-Categories</span></div>
+            <div><strong id="usb-stat-qs">0</strong><span>Questions</span></div>
+            <div><strong id="usb-stat-valid">OK</strong><span>Validation</span></div>
+          </div>
+          <p class="muted small" style="margin-top:0.6rem;">
+            Safe Flash Mode writes <strong>only</strong> Sector 1 (flags), Sector 7 (English UI + menu tree + pointers, preserving Instant Play bytes), Sectors 11+ (Q&amp;A data), and Sector 34 (<code>A5 5A 54 50</code>). Bootloader (Sector 0), Device ID (Sector 2), and Firmware (Sectors 3–6) are <strong>never overwritten</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUESTION EDITOR -->
+    <section id="tab-editor" class="tab-panel">
       <div class="stats-bar">
         <div class="stat">
           <span class="stat-label">Mini-Categories</span>
@@ -46,9 +185,9 @@
           <span class="stat-hint">max 50 / category</span>
         </div>
         <div class="stat">
-          <span class="stat-label">Est. Binary Size</span>
+          <span class="stat-label">Est. Q&amp;A Region</span>
           <span class="stat-value" id="stat-bytes">0 B</span>
-          <span class="stat-hint">region starts <code>0x042220</code></span>
+          <span class="stat-hint">starts <code>0x083d18</code> (Sector 11)</span>
         </div>
         <div class="stat">
           <span class="stat-label">Validation</span>
@@ -64,7 +203,7 @@
             <button id="btn-add-cat" class="btn btn-primary btn-sm">+ Add</button>
           </div>
           <div class="sidebar-tools">
-            <button id="btn-load-sample" class="btn btn-ghost btn-sm">Load Sample</button>
+            <button id="btn-load-sample" class="btn btn-ghost btn-sm">Reset Classic 12</button>
             <label class="btn btn-ghost btn-sm file-label">
               Import CSV/JSON
               <input id="input-import" type="file" accept=".csv,.json,text/csv,application/json" hidden />
@@ -109,14 +248,14 @@
       </div>
     </section>
 
-    <!-- TAB 2: EXPORT & PATCHER -->
+    <!-- TAB 3: OFFLINE EXPORT & 2MB BIN BUILDER -->
     <section id="tab-patcher" class="tab-panel">
       <div class="two-col">
         <div class="panel">
-          <h2>1. Export Trivia Pack</h2>
+          <h2>1. Export Trivia Pack &amp; Language File</h2>
           <p class="muted">
-            Save your editable English trivia bank for backups, spreadsheets, or loading into
-            the desktop companion app (<code>Create My Own Questions</code>).
+            Export your custom English trivia bank for backups, editing in Excel/Sheets, or
+            configuring the original desktop companion software.
           </p>
           <div class="btn-group-stack">
             <button id="btn-export-json" class="btn btn-primary">Download JSON Pack</button>
@@ -124,94 +263,63 @@
             <button id="btn-export-en-lng" class="btn btn-secondary">Download <code>en-US.lng</code></button>
           </div>
           <hr class="sep" />
-          <h3>Binary Format Summary</h3>
+          <h3>Binary Summary</h3>
           <ul class="info-list">
             <li>Categories: <strong id="sum-cats">0</strong> (handheld requires 6–96)</li>
             <li>Total Q/A pairs: <strong id="sum-qs">0</strong></li>
-            <li>Pointer table bytes: <strong id="sum-ptrs">0 B</strong></li>
-            <li>Question record bytes: <strong id="sum-recs">0 B</strong></li>
-            <li>Combined size: <strong id="sum-total">0 B</strong> / 270,560 B max</li>
+            <li>Q&amp;A payload estimate: <strong id="sum-total">0 B</strong> / 1,557,224 B available in Sectors 11–33</li>
           </ul>
         </div>
 
         <div class="panel">
-          <h2>2. Client-Side <code>appbase.bin</code> Patcher</h2>
+          <h2>2. WebAssembly 2 MB Flash Image Builder</h2>
           <p class="muted">
-            Drop your own local <code>appbase.bin</code> (542,720 bytes) below. Processing runs
-            <strong>100% in your browser</strong> — your file never leaves your computer.
+            Optionally drop your local <code>appbase.bin</code> (542 KB) or a 2 MB flash backup to keep its
+            Sectors 0–6 firmware &amp; Instant Play region, or build a standalone Q&amp;A+English image directly in <code>tp_engine.wasm</code>.
           </p>
           <div class="dropzone" id="bin-dropzone">
-            <p id="bin-status">Drop <code>appbase.bin</code> here or click to select</p>
+            <p id="bin-status">Optional: Drop <code>appbase.bin</code> or 2 MB backup here (or build Q&amp;A sectors directly)</p>
             <input id="input-bin" type="file" accept=".bin" hidden />
           </div>
-          <div class="field inline-field">
-            <label for="patch-mode">Pointer base address</label>
-            <select id="patch-mode">
-              <option value="0x400000" selected>0x400000 + offset (verified in appbase.bin)</option>
-            </select>
-          </div>
           <div class="btn-group-stack">
-            <button id="btn-patch-bin" class="btn btn-primary" disabled>
-              Build &amp; Download Patched <code>appbase_custom_en.bin</code>
+            <button id="btn-patch-bin" class="btn btn-primary">
+              Build &amp; Download 2 MB Flash Image (<code>tp_custom_en_2mb.bin</code>)
             </button>
           </div>
           <div id="patch-log" class="log-box hidden"></div>
           <p class="disclaimer">
-            <strong>Safety note:</strong> Always keep a backup of your original
-            <code>appbase.bin</code>. The firmware bytes <code>0x000000</code>–<code>0x04211f</code>
-            are preserved unchanged; only the question-bank region (<code>0x042220+</code>) is rebuilt.
-            No proprietary Hasbro firmware or copyrighted question banks are hosted in this repository.
+            Built 100% locally in WebAssembly (<code>tp_engine.wasm</code>): Sector 1 usage flags, Sector 7 English UI
+            strings + menu tree + 96-cat pointers, Sectors 11–33 Q&amp;A blocks starting at <code>0x083d18</code>,
+            and Sector 34 tail magic <code>A5 5A 54 50</code> at <code>0x1FFFFC</code>.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: GUIDE -->
+    <!-- TAB 4: SETUP & PROTOCOL -->
     <section id="tab-guide" class="tab-panel">
       <div class="two-col">
         <div class="panel">
-          <h2>Setting the Device to English</h2>
-          <p class="muted">
-            The original Windows installer (<code>TPDigitalChoiceSetup.exe</code>) supports US, UK,
-            Australian, and Canadian English out of the box:
-          </p>
-          <ol class="steps-list">
-            <li>
-              <strong>Desktop app language:</strong> Set the registry value
-              <code>HLanguage</code> to <code>en-US</code> (or <code>en-GB</code> / <code>en-AU</code> /
-              <code>en-CA</code>) under:<br />
-              <code>HKCU\Software\Hasbro\Trivial Pursuit Choice</code>
-            </li>
-            <li>
-              <strong>Handheld UI strings:</strong> Place <code>en-US.lng</code> (downloadable in the
-              Export tab) inside:<br />
-              <code>%APPDATA%\Hasbro\Trivial Pursuit Choice\languages\en-US.lng</code>
-            </li>
-            <li>
-              <strong>Category names:</strong> Ensure <code>cats.def</code> contains the English row
-              (Sports &amp; Leisure, People &amp; Places, History, Entertainment, Science &amp; Nature, Wild).
-            </li>
-          </ol>
+          <h2>Reverse-Engineered Sitronix USB Protocol</h2>
+          <ul class="info-list">
+            <li><strong>USB ID:</strong> <code>VID 0x3078 / PID 0xC081</code> (Bulk-Only Mass Storage, 512-byte sectors)</li>
+            <li><strong>Boot signature:</strong> <code>READ(10)</code> LBA <code>0x00</code> → <code>"SITRONIXTM"</code> at offset <code>0x2B..0x34</code></li>
+            <li><strong>Command window:</strong> <code>WRITE(10)</code> 512 bytes to LBA <code>0x31</code>: <code>[cmd, be32(param1), be32(param2), 0...]</code></li>
+            <li><strong>Flash write:</strong> <code>cmd 0x80</code> → <code>cmd 0x2A (sectorNum, sectorSize)</code> → 8 KB chunks to LBA <code>0x33</code> → <code>cmd 0x81</code></li>
+            <li><strong>Flash read:</strong> <code>cmd 0x80</code> → <code>cmd 0x28 (page512, 0x2000)</code> → read 8 KB from LBA <code>0x58</code> (+4 header) → <code>cmd 0x81</code></li>
+          </ul>
         </div>
 
         <div class="panel">
-          <h2>Hardware &amp; Binary Format Notes</h2>
+          <h2>2 MB Flash Memory Map (35 Sectors)</h2>
           <ul class="info-list">
-            <li><strong>USB ID:</strong> <code>USB\VID_3078&amp;PID_C081</code> (Bulk-Only Mass Storage, <code>UStorage Drive</code>)</li>
-            <li><strong>MCU / Firmware:</strong> Sitronix 6502 (<code>Trivial Pursuit 0.01</code>, <code>SITRONIXTM</code>)</li>
-            <li><strong>Image Size:</strong> <code>542,720</code> bytes (<code>0x084800</code>)</li>
-            <li><strong>Pointer Table:</strong> Starts at <code>0x042220</code> (80 × 16-byte blocks in stock dummy image; room from <code>0x042120</code> for up to 96)</li>
-            <li><strong>Block Layout:</strong> 1-byte question count + <code>N</code> × 3-byte little-endian pointers (<code>0x400000 + file_offset</code>)</li>
-            <li><strong>Q/A Record:</strong> <code>0x75</code> (<code>'u'</code>) + ASCII question + <code>0x1D</code> + <code>0x75</code> + ASCII answer + <code>0x1D</code></li>
-            <li><strong>Unused space:</strong> Padded with <code>0xFF</code> to <code>0x084800</code></li>
-          </ul>
-          <hr class="sep" />
-          <h3>Enforced Handheld Limits</h3>
-          <ul class="info-list">
-            <li>Category name: max <strong>12 characters</strong> (no word &gt; 12 chars)</li>
-            <li>Question + Answer combined: max <strong>160 characters</strong></li>
-            <li>Questions per category: max <strong>50</strong></li>
-            <li>Mini-categories on handheld: <strong>6 minimum, 96 maximum</strong></li>
+            <li><strong>Sector 0</strong> (<code>0x000000</code>, 16 KB): Sitronix 6502 bootloader <em>(untouched)</em></li>
+            <li><strong>Sector 1</strong> (<code>0x004000</code>, 8 KB): 96 × 7-byte question usage bitmasks (<code>0xFF</code> = unused)</li>
+            <li><strong>Sector 2</strong> (<code>0x006000</code>, 8 KB): Hardware Device ID <em>(untouched)</em></li>
+            <li><strong>Sectors 3–6</strong> (<code>0x008000</code>–<code>0x03FFFF</code>): Firmware, fonts &amp; UI graphics <em>(untouched)</em></li>
+            <li><strong>Sector 7</strong> (<code>0x040000</code>, 64 KB): 28 English UI strings (<code>en-US.lng</code>), 6 master categories, color IDs (<code>0x040FF0</code>), menu navigation tree (<code>0x041000</code>), 96-cat pointer table (<code>0x042000</code>)</li>
+            <li><strong>Sectors 11–33</strong> (<code>0x080000</code>–<code>0x1EFFFF</code>): Custom Q&amp;A blocks starting at <code>0x083D18</code> (1-byte count + 50 × 3-byte pointers + <code>Q\x1DA\x1D</code> records)</li>
+            <li><strong>Sector 34</strong> (<code>0x1F0000</code>, 64 KB): <code>0xFF</code> padded + magic <code>A5 5A 54 50</code> at <code>0x1FFFFC</code></li>
           </ul>
         </div>
       </div>
@@ -220,11 +328,11 @@
 
   <footer class="app-footer">
     <p>
-      100% client-side clean-room tool for preserving and customizing
-      <em>Trivial Pursuit: Digital Choice</em> (2008). Not affiliated with Hasbro.
+      100% client-side WebAssembly + WebUSB clean-room tool for <em>Trivial Pursuit: Digital Choice</em> (2008).
+      No proprietary Hasbro firmware or copyrighted question banks are hosted here.
     </p>
   </footer>
 
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
