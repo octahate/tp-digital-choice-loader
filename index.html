@@ -94,16 +94,21 @@
 
           <div id="usb-log" class="log-box">Ready. Plug in your handheld and click "Connect USB Handheld".</div>
 
-          <details class="driver-note">
-            <summary>Windows / Linux driver note for Chrome WebUSB</summary>
+          <details class="driver-note" open>
+            <summary>Linux / Chrome WebUSB note (Why "No compatible devices found"?)</summary>
             <p class="muted small">
-              Because the unit enumerates as a USB Mass Storage device, the OS built-in mass-storage driver normally claims Interface 0.
-              If Chrome reports <em>"Unable to claim interface"</em>:
+              Chromium/Chrome/Vivaldi blocks WebUSB access to <strong>USB Mass Storage (class 0x08)</strong> devices by spec,
+              and Linux restricts <code>/dev/bus/usb</code> to root — so even when <code>lsusb</code> shows <code>3078:c081 Hasbro Trivial Pursuit</code>,
+              the browser picker stays empty.
             </p>
             <ul class="info-list small">
-              <li><strong>Windows:</strong> Open <a href="https://zadig.akeo.ie/" target="_blank" rel="noopener">Zadig</a> → <em>Options → List All Devices</em> → select <code>UStorage Drive</code> (<code>3078:C081</code>) → replace driver with <strong>WinUSB</strong>. Re-plug and connect here! (You can uninstall WinUSB in Device Manager anytime to restore the stock mass-storage driver.)</li>
-              <li><strong>Linux:</strong> Unbind <code>usb-storage</code> from the device interface and add a udev rule granting user access to <code>ATTR{idVendor}=="3078", ATTR{idProduct}=="c081"</code>.</li>
-              <li><strong>No driver changes?</strong> Switch to the <em>Offline .bin / Export</em> tab to build and download the exact 2 MB <code>.bin</code> image in WebAssembly instead.</li>
+              <li><strong>Linux (Easiest — works immediately, no driver changes):</strong>
+                Build &amp; download your 2 MB English image in the <em>Offline .bin / Export</em> tab, then run in your terminal:<br />
+                <code>curl -fsSLO https://octahate.github.io/tp-digital-choice-loader/tp_flash.py</code><br />
+                <code>sudo python3 tp_flash.py probe</code><br />
+                <code>sudo python3 tp_flash.py flash ~/Downloads/tp_custom_en-US_2mb.bin</code>
+              </li>
+              <li><strong>Windows (WebUSB):</strong> Open <a href="https://zadig.akeo.ie/" target="_blank" rel="noopener">Zadig</a> → <em>Options → List All Devices</em> → select <code>UStorage Drive</code> (<code>3078:C081</code>) → replace driver with <strong>WinUSB</strong>, then re-plug.</li>
             </ul>
           </details>
         </div>
